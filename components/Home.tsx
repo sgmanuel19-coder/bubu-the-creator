@@ -288,11 +288,11 @@ export default function Home() {
           className="hm-vsl-wrap"
         >
           <div className="hm-vsl-frame">
-            {/* VSL general: los ocho servicios y por cuál empezar (la misma de /servicios) */}
+            {/* VSL de la home (2 min, papel cortado). La general de 11 min sigue en /servicios */}
             <video
-              src="/videos/vsl/vsl-09-servicios.mp4"
-              poster="/images/vsl/vsl-09-servicios.jpg"
-              title="Resuelto — Los ocho servicios en video"
+              src="/videos/vsl/vsl-12-home.mp4"
+              poster="/images/vsl/vsl-12-home.jpg"
+              title="Resuelto — Hacemos ver lo que no se puede filmar"
               controls
               playsInline
               preload="none"
