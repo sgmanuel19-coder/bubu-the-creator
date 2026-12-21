@@ -1,18 +1,31 @@
-# RESUELTO
+# Resuelto
 
-> Agencia de comunicación comercial premium en Lima, Perú. Especializada en sistemas audiovisuales de autoridad y automatización con IA para empresas técnicas e industriales B2B en LATAM.
-> Fundada en 2023 por Manuel Severo. Clientes activos: WIN Internet, Livoltek.
+> Agencia de marketing y publicidad con inteligencia artificial en Lima, Perú (RESUELTO SMART SOLUTIONS S.A.C.). Producimos spots publicitarios con IA, diseñamos páginas web y gestionamos Google Ads para empresas. Atendemos empresas en el Perú y en Latinoamérica.
 
-## Páginas principales
+Tres socios: Manuel Severo (dirección creativa y producción IA), Julio Peña (dirección de arte y desarrollo) y Roberth Reyes (estrategia digital y eventos).
 
-- [Inicio](https://resueltoagency.com): Landing principal. Sistemas de comunicación comercial para empresas B2B: estrategia, producción audiovisual e IA aplicada.
-- [Sistema IA — Agente WhatsApp](https://resueltoagency.com/sistemas-ia): Super Agente IA para WhatsApp Business. Responde leads, califica prospectos, agenda citas y hace seguimiento automático 24/7. Instalación en ≤10 días. Garantía 30 días. Planes desde S/1,500 PEN.
-- [Sobre Manuel Severo](https://resueltoagency.com/sobre-mi): Fundador y director. 5+ años en comunicación estratégica. Ex Fahrenheit DDB, TBWA Perú, Quanticofilms.
-- [Servicios](https://resueltoagency.com/servicios): Sistema Audiovisual de Autoridad (S/4,200/mes) y RESUELTO Automation (bots IA, webs, prospección automática).
-- [Casos de estudio](https://resueltoagency.com/casos): Resultados reales — WIN Internet (+2.5M vistas TikTok/año), Livoltek (ExpoSolar 2025), Wong/Cencosud, Redondos.
+## Servicios principales
+
+- [Spot publicitario con IA](https://www.resueltoagency.com/servicios/spot-publicitario-ia): el spot de una campaña, dirigido plano por plano, sin set ni rodaje. Incluye concepto, guion, storyboard, generación, edición, color, sonido y versiones para TV, YouTube, Meta y vertical. Desde USD 1,500.
+- [Diseño de páginas web](https://www.resueltoagency.com/servicios/diseno-paginas-web): landings y webs corporativas con SEO desde el código y contactos medidos. Landing page desde USD 350. Web corporativa desde USD 1,200.
+- [Google Ads](https://www.resueltoagency.com/servicios/google-ads): estrategia, palabras clave, medición, supervisión e informe de resultados. Desde USD 500 al mes; la pauta se paga aparte, directo a Google.
+
+## Otros servicios
+
+- [Posicionamiento SEO](https://www.resueltoagency.com/servicios/posicionamiento-seo)
+- [Tienda virtual](https://www.resueltoagency.com/servicios/tienda-virtual)
+- [Eventos corporativos y ferias](https://www.resueltoagency.com/servicios/eventos-corporativos)
+- [Videojuegos a medida](https://www.resueltoagency.com/servicios/videojuegos-a-medida)
+- [Capacitación en IA para empresas](https://www.resueltoagency.com/servicios/capacitacion-ia)
+
+## Casos
+
+- [Casos y portafolio](https://www.resueltoagency.com/casos): Wellmax, WIN Internet, Wong (Cencosud), Redondos, Livoltek y otros, publicados con permiso del cliente.
 
 ## Contacto
 
+- Cotizar: https://www.resueltoagency.com/cotizar
 - WhatsApp: https://wa.me/51936529753
-- Email: resueltoagency@gmail.com
-- Calendly: https://calendly.com/sgmanuel19/30min
+- Correo: roberth@resueltoagency.com
+
+Los precios no incluyen IGV salvo que se indique.

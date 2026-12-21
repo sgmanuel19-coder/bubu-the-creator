@@ -180,7 +180,7 @@ export default function LegalNotice() {
         </p>
         <p>
           <strong>Precios y propuestas.</strong> Los precios mostrados son
-          referenciales, están expresados en soles y no incluyen IGV salvo que se
+          referenciales, están expresados en soles o en dólares, según se indique, y no incluyen IGV salvo que se
           indique lo contrario. Pueden variar según el alcance de cada proyecto. Toda
           contratación se formaliza mediante una propuesta o contrato específico, cuyos
           términos prevalecen sobre lo publicado aquí.

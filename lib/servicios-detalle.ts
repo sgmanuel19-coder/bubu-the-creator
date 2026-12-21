@@ -39,6 +39,7 @@ export type Paquete = {
   base?: string; // "Todo lo del Nivel 1, más:"
   incluye: string[];
   recomendado?: boolean;
+  precio?: string; // "desde USD 350". Sin precio, se muestra "a cotizar"
 };
 
 export type Variable = { id: string; label: string; opciones: string[]; multiple?: boolean };
@@ -235,7 +236,9 @@ export const DETALLE: Record<string, DetalleServicio> = {
         nivel: 1,
         nombre: "Arranque medido",
         para: "Una campaña de búsqueda bien medida, para empezar sin gastar a ciegas.",
+        precio: "desde USD 500 al mes, pauta aparte",
         incluye: [
+          "Estrategia y palabras clave con intención de compra",
           "Medición de conversiones configurada antes de lanzar",
           "Una campaña de búsqueda",
           "Revisión diaria las dos primeras semanas",
@@ -591,6 +594,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
         nivel: 1,
         nombre: "Landing page",
         para: "Una página para una campaña o un servicio, lista para recibir anuncios.",
+        precio: "desde USD 350",
         incluye: [
           "Una página con un solo objetivo",
           "Textos orientados a conversión",
@@ -602,6 +606,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
         nivel: 2,
         nombre: "Web corporativa",
         para: "Tu empresa completa, con una página por servicio lista para posicionar.",
+        precio: "desde USD 1,200",
         base: "Todo lo del Nivel 1, más:",
         incluye: [
           "Estrategia: arquitectura de contenido y palabras clave",
@@ -849,13 +854,13 @@ export const DETALLE: Record<string, DetalleServicio> = {
   // 05 · SPOT PUBLICITARIO CON IA
   // ════════════════════════════════════════════════════════════
   "spot-publicitario-ia": {
-    h1: "Spot publicitario con IA:",
+    h1: "Spot publicitario con inteligencia artificial:",
     h1Acento: "productora audiovisual en Lima",
-    tituloSeo: "Spot publicitario con IA: productora audiovisual Lima",
+    tituloSeo: "Spot con inteligencia artificial: productora audiovisual Lima",
     descripcionSeo:
-      "Spots con acabado de cine y el contenido del mes que los acompaña, sin set ni rodaje. Dirigidos plano por plano y entregados en semanas.",
+      "Spots con inteligencia artificial y acabado de cine, más el contenido del mes, sin set ni rodaje. Dirigidos plano por plano y entregados en semanas.",
     bajada:
-      "Spots con acabado de cine y el contenido del mes que los acompaña, sin set ni rodaje. Dirigidos plano por plano y entregados en semanas.",
+      "Spots hechos con inteligencia artificial, con acabado de cine y el contenido del mes que los acompaña, sin set ni rodaje. Dirigidos plano por plano y entregados en semanas.",
     pregunta: "¿Por qué un spot publicitario tradicional cuesta tanto y tarda meses?",
     cierre: "¿Vendes lo mismo que tu competencia y no se nota la diferencia?",
     lidera: ["manuel", "julio"],
@@ -952,7 +957,8 @@ export const DETALLE: Record<string, DetalleServicio> = {
       {
         nivel: 1,
         nombre: "Spot",
-        para: "Un spot dirigido plano por plano, listo para cada canal.",
+        para: "No es un video suelto: es el spot de una campaña, dirigido plano por plano y listo para cada canal.",
+        precio: "desde USD 1,500",
         incluye: [
           "Concepto, guion, storyboard y shot list",
           "Generación plano por plano con consistencia de personaje",

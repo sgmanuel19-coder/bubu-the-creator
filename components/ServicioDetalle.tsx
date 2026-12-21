@@ -434,6 +434,7 @@ export default function ServicioDetalle({
                     Cotizar →
                   </Link>
                   <a className="sd-btn-ghost" href="#acto-3">Ver paquetes</a>
+                  <a className="sd-btn-ghost" href="tel:+51936529753" data-call="hero">Llamar al 936 529 753</a>
                 </div>
                 <div className="sd-lidera">
                   <span className="sd-mono">Lidera</span>
@@ -671,7 +672,7 @@ export default function ServicioDetalle({
                 {pq.incluye.map((x) => <li key={x}><i aria-hidden>+</i>{x}</li>)}
               </ul>
               <footer>
-                <span className="sd-mono">Inversión · a cotizar</span>
+                <span className="sd-mono">Inversión · {pq.precio ?? "a cotizar"}</span>
                 <button type="button" onClick={() => irAConfigurador(pq.nivel)}>Armar este nivel →</button>
               </footer>
             </article>
@@ -753,7 +754,7 @@ export default function ServicioDetalle({
             </dl>
             <div className="sd-orden-total">
               <span>Inversión</span>
-              <b>A cotizar en la propuesta</b>
+              <b>{paquete.precio ? `${paquete.precio.charAt(0).toUpperCase()}${paquete.precio.slice(1)}` : "A cotizar en la propuesta"}</b>
             </div>
             <a
               className="sd-orden-btn"
