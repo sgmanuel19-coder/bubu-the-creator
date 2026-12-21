@@ -42,6 +42,16 @@ export default function WhatsAppMeasurement() {
       } catch {
         return;
       }
+      // Clic para llamar (tel:): se cuenta como intención de contacto, igual que WhatsApp.
+      if (url.protocol === "tel:") {
+        window.gtag?.("event", "llamada_click", {
+          page_path: window.location.pathname,
+          servicio: servicioDeBoton(anchor.dataset.service, window.location.pathname).key,
+          ubicacion_boton: anchor.dataset.call || "sin_ubicacion",
+          transport_type: "beacon",
+        });
+        return;
+      }
       if (url.hostname !== "wa.me" || url.pathname !== `/${RESUELTO_PHONE}`) return;
 
       const pagePath = window.location.pathname;
