@@ -2,7 +2,8 @@
 
 import { useEffect } from "react";
 import {
-  codigosWhatsApp,
+  conOrigen,
+  fraseServicio,
   mensajePorDefecto,
   registrarOrigen,
   servicioDeBoton,
@@ -23,8 +24,8 @@ const RESUELTO_PHONE = "51936529753";
  *
  * - `data-wa="cotizar"` marca los botones que piden precio o propuesta;
  *   el resto cuenta como consulta.
- * - Cada clic agrega al mensaje el código del servicio ([SPOT-IA]) y, si
- *   la visita vino de una campaña, el de origen ([G-SPOT]).
+ * - Si la visita vino de una campaña, el mensaje lo dice en una frase:
+ *   «Vi su anuncio en Google Argentina.»
  * - `whatsapp_click` se mantiene en todos los botones durante la
  *   transición (brief del 2-nov-2026): se retira a las 2 semanas.
  */
@@ -60,10 +61,10 @@ export default function WhatsAppMeasurement() {
       const tipo: TipoWhatsApp = anchor.dataset.wa === "cotizar" ? "cotizar" : "consulta";
 
       // Mensaje: el texto original del botón (se guarda la primera vez para
-      // no repetir códigos si hacen clic dos veces) + los códigos.
+      // no repetir la frase si hacen clic dos veces) + el origen.
       if (anchor.dataset.waBase === undefined) anchor.dataset.waBase = url.searchParams.get("text") ?? "";
-      const base = anchor.dataset.waBase || mensajePorDefecto(tipo, servicio.label);
-      url.searchParams.set("text", `${base} ${codigosWhatsApp(servicio.codigo, servicio.corto)}`);
+      const base = anchor.dataset.waBase || mensajePorDefecto(tipo, fraseServicio(servicio.key));
+      url.searchParams.set("text", conOrigen(base));
       anchor.href = url.toString();
 
       // El clic describe una intención de contacto; no prueba que se envió el mensaje.

@@ -25,7 +25,7 @@ import { eventoMeta } from "@/lib/meta/evento";
 import { ServicioIcon } from "@/components/Servicios";
 import ServicioMockup, { PanelMockup } from "@/components/ServicioMockup";
 import { AREAS, SERVICIOS, type Servicio } from "@/lib/servicios";
-import { cotizarHref } from "@/lib/cotizacion";
+import { cotizarHref, fraseServicio } from "@/lib/cotizacion";
 import {
   LIDERES,
   MOSTRAR_PENDIENTES,
@@ -364,7 +364,7 @@ export default function ServicioDetalle({
   const desde = d.paquetes.find((p) => p.precio)?.precio;
   const definidas = d.variables.filter((v) => (sel[v.id] ?? []).length > 0);
   const mensaje = [
-    `Hola, quiero cotizar ${s.title}.`,
+    `Hola, quiero cotizar ${fraseServicio(s.id, s.title)}.`,
     `Nivel: ${paquete.nombre}`,
     ...definidas.map((v) => `• ${v.label}: ${sel[v.id].join(", ")}`),
     definidas.length < d.variables.length ? "Lo demás lo vemos en la llamada." : "",
@@ -789,7 +789,7 @@ export default function ServicioDetalle({
             <p className="sd-faq-sub">¿Tu duda no está aquí? Escríbenos: te respondemos en el día.</p>
             <a
               className="sd-btn-ghost"
-              href={waLink(`Hola, tengo una pregunta sobre ${s.title}.`)}
+              href={waLink(`Hola, tengo una pregunta sobre ${fraseServicio(s.id, s.title)}.`)}
               data-loc="faq"
               data-service={s.id}
               target="_blank"
@@ -850,7 +850,7 @@ export default function ServicioDetalle({
             </Link>
             <a
               className="sd-btn-ghost"
-              href={waLink(`Hola, tengo una consulta sobre ${s.title}.`)}
+              href={waLink(`Hola, tengo una consulta sobre ${fraseServicio(s.id, s.title)}.`)}
               data-loc="cierre"
               data-service={s.id}
               target="_blank"
