@@ -36,7 +36,7 @@ const BASE_URL = "https://www.resueltoagency.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
-  title: `${SITE.brandName} — Agencia de marketing y publicidad con IA en Lima`,
+  title: `${SITE.brandName} | Agencia de marketing y publicidad con IA en Lima`,
   description:
     "Spots y contenido con IA, eventos y ferias, páginas web, tiendas virtuales, Google Ads y SEO para empresas en Lima. Precio cerrado y entrega en semanas.",
   keywords: [
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   authors: [{ name: SITE.visibleName }],
   creator: SITE.brandName,
   openGraph: {
-    title: `${SITE.brandName} — Agencia de marketing y publicidad con IA en Lima`,
+    title: `${SITE.brandName} | Agencia de marketing y publicidad con IA en Lima`,
     description: "Spots y contenido con IA, eventos y ferias, páginas web, tiendas virtuales, Google Ads y SEO para empresas en Lima. Precio cerrado y entrega en semanas.",
     url: BASE_URL,
     siteName: SITE.brandName,
@@ -65,13 +65,13 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: `${SITE.brandName} — Agencia de marketing y publicidad con IA en Lima`,
+        alt: `${SITE.brandName} | Agencia de marketing y publicidad con IA en Lima`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.brandName} — Agencia de marketing y publicidad con IA en Lima`,
+    title: `${SITE.brandName} | Agencia de marketing y publicidad con IA en Lima`,
     description: "Spots y contenido con IA, eventos y ferias, páginas web, tiendas virtuales, Google Ads y SEO para empresas en Lima. Precio cerrado y entrega en semanas.",
     images: ["/opengraph-image"],
   },
