@@ -758,7 +758,7 @@ export default function Portafolio() {
               { v: "5M+", l: "vistas generadas" },
               { v: "20+", l: "marcas trabajadas" },
               { v: "2000+", l: "piezas producidas" },
-              { v: "5+", l: "años de experiencia" },
+              { v: "7+", l: "años de experiencia" },
             ].map((s) => (
               <div key={s.l}><b>{s.v}</b><span>{s.l}</span></div>
             ))}
