@@ -5,7 +5,7 @@ import { SITE } from "@/lib/constants";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: `Política de Privacidad — ${SITE.brandName}`,
+  title: `Política de Privacidad | ${SITE.brandName}`,
   description:
     "Cómo RESUELTO SMART SOLUTIONS S.A.C. trata los datos personales recogidos en resueltoagency.com, conforme a la Ley N.º 29733.",
   alternates: { canonical: "https://www.resueltoagency.com/privacidad" },
