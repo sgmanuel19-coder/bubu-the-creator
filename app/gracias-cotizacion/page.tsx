@@ -4,7 +4,7 @@ import { SITE } from "@/lib/constants";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: `Pedido recibido — ${SITE.brandName}`,
+  title: `Pedido recibido | ${SITE.brandName}`,
   robots: { index: false, follow: false },
 };
 
