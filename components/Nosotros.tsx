@@ -103,8 +103,8 @@ export default function Nosotros() {
           </motion.div>
 
           <h1 className="ns-h1">
-            <LineReveal delay={0.2}>Agencia de publicidad con IA:</LineReveal>
-            <LineReveal delay={0.34}><em>quiénes somos.</em></LineReveal>
+            <LineReveal delay={0.2}>Agencia de</LineReveal>
+            <LineReveal delay={0.34}><em>publicidad con IA.</em></LineReveal>
           </h1>
 
           <motion.p
