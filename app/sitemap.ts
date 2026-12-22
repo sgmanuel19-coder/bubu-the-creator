@@ -17,6 +17,7 @@ const BASE = 'https://www.resueltoagency.com';
  *  - /trap-bot           honeypot
  *  - /masterclass        noindex a propósito (landing de pauta)
  *  - /empezar            noindex a propósito (embudo de pauta)
+ *  - /lp/[slug]          noindex a propósito (destino de la pauta fuera del Perú)
  *  - /appstudio          app (RESUELTO IA Studio), no contenido
  *
  * La Academy vive en Skool desde 2026-10: el portal /taller se eliminó.

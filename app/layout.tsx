@@ -104,7 +104,9 @@ const orgSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "@id": "https://www.resueltoagency.com/#organization",
-  "name": "RESUELTO",
+  "name": "Resuelto",
+  "alternateName": "Resuelto Agency",
+  "legalName": "RESUELTO SMART SOLUTIONS S.A.C.",
   "url": "https://www.resueltoagency.com",
   "logo": {
     "@type": "ImageObject",
@@ -120,7 +122,7 @@ const orgSchema = {
     "addressLocality": "Lima",
     "addressCountry": "PE",
   },
-  "areaServed": "PE",
+  "areaServed": ["PE", "CL", "AR", "MX", "CO"],
   "contactPoint": {
     "@type": "ContactPoint",
     "contactType": "customer service",
@@ -128,21 +130,36 @@ const orgSchema = {
     "url": "https://wa.me/51936529753",
   },
   "sameAs": [
-    "https://www.instagram.com/bubu_thecreator",
-    "https://www.tiktok.com/@bubuthecreator",
-    "https://www.linkedin.com/in/manuel-severo",
+    "https://www.instagram.com/resueltoagency",
+    "https://www.linkedin.com/company/resuelto-agency",
+    "https://www.facebook.com/resueltoagency",
+    "https://www.youtube.com/@ResueltoAgency",
   ],
-  "founder": {
-    "@type": "Person",
-    "@id": "https://www.resueltoagency.com/#founder",
-    "name": "Manuel Severo",
-    "jobTitle": "Fundador y Director",
-    "url": "https://www.resueltoagency.com/sobre-mi",
-    "sameAs": [
-      "https://www.linkedin.com/in/manuel-severo",
-      "https://www.instagram.com/bubu_thecreator",
-    ],
-  },
+  "founder": [
+    {
+      "@type": "Person",
+      "@id": "https://www.resueltoagency.com/#founder",
+      "name": "Manuel Severo",
+      "jobTitle": "Socio fundador, dirección creativa",
+      "url": "https://www.resueltoagency.com/sobre-mi",
+      "sameAs": [
+        "https://www.linkedin.com/in/manuel-severo",
+        "https://www.instagram.com/bubu_thecreator",
+      ],
+    },
+    {
+      "@type": "Person",
+      "name": "Julio Peña",
+      "jobTitle": "Socio fundador, dirección de arte IA",
+      "url": "https://www.resueltoagency.com/sobre-mi",
+    },
+    {
+      "@type": "Person",
+      "name": "Roberth Reyes",
+      "jobTitle": "Socio fundador, marketing y estrategia digital",
+      "url": "https://www.resueltoagency.com/sobre-mi",
+    },
+  ],
 };
 
 const websiteSchema = {
