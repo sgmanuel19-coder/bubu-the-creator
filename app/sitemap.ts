@@ -1,5 +1,4 @@
 import { MetadataRoute } from 'next';
-import { SECCIONES } from '@/lib/noticias/fuentes';
 import { SITE } from '@/lib/constants';
 import { SERVICIOS } from '@/lib/servicios';
 
@@ -12,8 +11,7 @@ const BASE = 'https://www.resueltoagency.com';
  *  - /energia            landing de cold email: se llega por link directo, no por búsqueda
  *  - /sistemas-ia        redirect 308 a /servicios
  *  - /ia-content-system  portal privado tras login
- *  - /noticias/buscar    página funcional, sin contenido propio
- *  - /noticias/baja      baja del newsletter
+ *  - /noticias           eliminada el 2026-12-21 (redirige a /)
  *  - /trap-bot           honeypot
  *  - /masterclass        noindex a propósito (landing de pauta)
  *  - /empezar            noindex a propósito (embudo de pauta)
@@ -41,17 +39,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'monthly' as const,
     priority: 0.8,
   }));
-
-  // ── Las cinco secciones de La noticIA. Cada una ataca cola larga
-  //    ("herramientas de IA", "IA en publicidad") que la portada no gana ────
-  const seccionesNoticias: MetadataRoute.Sitemap = Object.values(SECCIONES).map(
-    (s) => ({
-      url: `${BASE}/noticias/${s.slug}`,
-      lastModified: new Date(),
-      changeFrequency: 'daily' as const,
-      priority: 0.8,
-    }),
-  );
 
   return [
     // ── Núcleo comercial ──────────────────────────────────────────────────
@@ -92,24 +79,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date('2026-10-20'),
       changeFrequency: 'yearly',
       priority: 0.2,
-    },
-
-    // ── La noticIA: lo más fresco del sitio ───────────────────────────────
-    {
-      // Se regenera solo cada día.
-      url: `${BASE}/noticias`,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    ...seccionesNoticias,
-    {
-      // No respeta la ventana de 7 días: lee del archivo, así que
-      // acumula en vez de rotar. Cambia más lento que las secciones.
-      url: `${BASE}/noticias/plataformas`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
     },
   ];
 }

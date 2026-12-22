@@ -13,9 +13,7 @@ const navLinks = [
   { label: "Portafolio", href: "/casos" },
   { label: "Servicios", href: "/servicios" },
   // Academy: vive en Skool desde 2026-10 (el portal /taller se eliminó).
-  // La noticIA: portal de noticias con cabecera propia (otra vertical), pero
-  // con entrada desde el menú principal además del menú de la Academy.
-  { label: "La noticIA", href: "/noticias" },
+  // La noticIA (/noticias) se eliminó el 2026-12-21: redirige a /.
 ];
 
 export default function Navbar({ minimal = false }: { minimal?: boolean }) {

@@ -5,6 +5,8 @@ import { useState } from "react";
 const CASOS_EXITO = [
   { slug: "win-huawei", client: "WIN × Huawei", title: "Naufragar", sub: "Un salvavidas naranja que es fibra óptica." },
   { slug: "acceso-smart", client: "Acceso Smart Perú", title: "¡Ábreme!", sub: "El comercial IA completo y cómo se hizo." },
+  // Al medio de la lista, no primero (pedido de Manuel, 2026-12-21).
+  { slug: "livoltek-hexing", client: "Livoltek × Hexing", title: "La energía no se ve", sub: "Si no se ve, no existe. ExpoSolar Lima y XII CEDELEF Cusco." },
   { slug: "zlink", client: "ZLink × ExpoAgua", title: "Medir lo invisible", sub: "Lo que el agua no deja ver, medido." },
   { slug: "wellmax", client: "Wellmax", title: "Encender una idea", sub: "Una luz que se enciende y una grilla que vuelve encendida." },
   { slug: "hikaru", client: "Hikaru", title: "La primera luz", sub: "La iluminación japonesa llega a Perú." },

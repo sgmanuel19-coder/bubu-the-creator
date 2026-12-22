@@ -23,8 +23,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: [
           '/trap-bot',
           '/ia-content-system',
-          '/noticias/baja',
-          '/noticias/buscar',
           '/api/',
         ],
       },

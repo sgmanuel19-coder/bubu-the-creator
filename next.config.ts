@@ -120,6 +120,9 @@ const nextConfig: NextConfig = {
       // Permanente (308) para que Google no la trate como página pendiente;
       // si luego se crea /contacto, basta con quitar esta línea.
       { source: "/contacto", destination: "/servicios", permanent: true },
+      // La noticIA se eliminó el 2026-12-21: sus URLs indexadas van al inicio.
+      { source: "/noticias", destination: "/", permanent: true },
+      { source: "/noticias/:path*", destination: "/", permanent: true },
     ];
   },
   async headers() {

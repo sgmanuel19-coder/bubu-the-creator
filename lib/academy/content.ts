@@ -2316,7 +2316,7 @@ export const TALLER = {
       },
       {
         q: "¿Qué pasa cada mes? ¿Por qué es suscripción y no pago único?",
-        a: "Porque el material se mueve: cada mes entran guías nuevas a la bóveda, se publican artículos del proceso, y hay una sesión en vivo donde reviso piezas de los alumnos. Además el portal trae La noticIA, que se actualiza todos los días con lo que cambió en las herramientas. Un pago único te daría una foto; la suscripción te da el sistema mientras sigue vivo.",
+        a: "Porque el material se mueve: cada mes entran guías nuevas a la bóveda, se publican artículos del proceso, y hay una sesión en vivo donde reviso piezas de los alumnos. Un pago único te daría una foto; la suscripción te da el sistema mientras sigue vivo.",
       },
       {
         q: "¿Necesito saber de publicidad?",

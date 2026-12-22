@@ -3,12 +3,13 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import CasosReel from "@/components/CasosReel";
+import PortafolioInteractivas from "@/components/PortafolioInteractivas";
+import PortafolioWebs from "@/components/PortafolioWebs";
 import { SITE } from "@/lib/constants";
 import { CLIENTES, logoAlto } from "@/lib/clientes";
 import {
   CHAPTERS,
   TRADITIONAL_CHAPTERS,
-  CASE_IMAGES,
   DESIGN_IMAGES,
   embedSrc,
   isVideoFile,
@@ -21,11 +22,7 @@ import {
 
 // sizes tuned a la grilla densa de 5/4/3/2 columnas (ver breakpoints en globals.css)
 const GRID_SIZES = "(max-width:560px) 50vw, (max-width:900px) 33vw, (max-width:1100px) 25vw, 20vw";
-const FILMSTRIP_SIZES = "(max-width:900px) 70vw, 420px";
 const DESIGN_SIZES = "(max-width:560px) 45vw, (max-width:900px) 30vw, 250px";
-
-// Cada capítulo se queda en pantalla este tiempo antes de pasar al siguiente.
-const ROTATE_MS = 11000;
 
 const BLUE = "#1A80FF";
 
@@ -473,11 +470,11 @@ function agruparPorMarca(pieces: Piece[]) {
   return orden.map((marca) => ({ marca, piezas: mapa.get(marca)! }));
 }
 
-// ── Carrusel de capítulos: los grupos pasan solos, con barra de progreso.
-//    Se frena solo cuando el visitante pasa el mouse por la grilla, cuando
-//    la sección no está a la vista, con la pestaña en segundo plano o con
-//    el lightbox abierto — nunca se le mueve el piso al que está mirando. ──
-function ChapterCarousel({
+// ── Capítulos en acordeón: cada categoría es un recuadro grande que se
+//    toca entero (no pastillas chicas que nadie entiende que se presionan).
+//    Uno abierto a la vez; el resto queda como una lista limpia que se
+//    escanea de arriba abajo: número, nombre, una línea y la vista previa. ──
+function ChapterAccordion({
   chapters,
   onOpen,
   iaBadge = true,
@@ -485,8 +482,6 @@ function ChapterCarousel({
   paused = false,
   eyebrow,
   title,
-  showDesc = true,
-  intervalMs = ROTATE_MS,
 }: {
   chapters: Chapter[];
   onOpen: (p: Piece) => void;
@@ -495,60 +490,26 @@ function ChapterCarousel({
   paused?: boolean;
   eyebrow?: string;
   title?: ReactNode;
-  showDesc?: boolean;
-  intervalMs?: number;
 }) {
-  const [idx, setIdx] = useState(0);
-  const [auto, setAuto] = useState(true);
-  const [hover, setHover] = useState(false);
-  const [tabVisible, setTabVisible] = useState(true);
-  const lite = useLiteMode();
+  const [abierto, setAbierto] = useState<string | null>(chapters[0]?.id ?? null);
+  const refs = useRef<Record<string, HTMLElement | null>>({});
 
-  // threshold 0: la grilla es mucho más alta que la ventana, así que un
-  // porcentaje del propio elemento nunca se alcanzaría en pantallas chicas.
-  const { ref: wrapRef, inView } = useInView<HTMLDivElement>(0);
-  const barRef = useRef<HTMLElement | null>(null);
-  const accRef = useRef(0);
-
-  const active = chapters[idx];
-  const running = auto && !hover && !paused && inView && tabVisible && !lite;
-
-  useEffect(() => {
-    const onVis = () => setTabVisible(!document.hidden);
-    document.addEventListener("visibilitychange", onVis);
-    return () => document.removeEventListener("visibilitychange", onVis);
-  }, []);
-
-  const go = useCallback((n: number) => {
-    accRef.current = 0;
-    setIdx(((n % chapters.length) + chapters.length) % chapters.length);
-  }, [chapters.length]);
-
-  // Progreso pintado con rAF directo sobre el DOM: la barra y el salto de
-  // capítulo comparten el mismo reloj, y no re-renderiza la grilla 60 veces
-  // por segundo con decenas de videos corriendo.
-  useEffect(() => {
-    if (barRef.current) barRef.current.style.transform = `scaleX(${accRef.current / intervalMs})`;
-    if (!running) return;
-    let raf = 0;
-    let last = performance.now();
-    const tick = (now: number) => {
-      accRef.current += now - last;
-      last = now;
-      const p = Math.min(accRef.current / intervalMs, 1);
-      if (barRef.current) barRef.current.style.transform = `scaleX(${p})`;
-      if (p >= 1) {
-        accRef.current = 0;
-        setIdx((i) => (i + 1) % chapters.length);
-        return;
+  const toggle = useCallback((id: string) => {
+    setAbierto((cur) => {
+      const next = cur === id ? null : id;
+      if (next) {
+        // Al abrir, el encabezado sube a la vista para que el contenido no
+        // aparezca fuera de pantalla cuando se cierra uno más largo arriba.
+        requestAnimationFrame(() => {
+          const el = refs.current[next];
+          if (el && el.getBoundingClientRect().top < 60) {
+            window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: "smooth" });
+          }
+        });
       }
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [running, idx, intervalMs, chapters.length]);
-
-  const grupos = agruparPorMarca(active.pieces);
+      return next;
+    });
+  }, []);
 
   return (
     <>
@@ -558,82 +519,79 @@ function ChapterCarousel({
             <span className={`pf-eyebrow${cream ? " pf-eyebrow-cream" : ""}`}>{eyebrow}</span>
             {title && <h2>{title}</h2>}
           </div>
-          {showDesc && <p className="pf-gal-desc" key={active.id}>{active.desc}</p>}
         </div>
       )}
 
-      <div
-        className="pf-carousel"
-        ref={wrapRef}
-        onMouseEnter={() => setHover(true)}
-        onMouseLeave={() => setHover(false)}
-      >
-        <div className={`pf-tabs${cream ? " pf-tabs-cream" : ""}`} role="tablist" aria-label="Capítulos del portafolio">
-          {chapters.map((ch, i) => (
-            <button
+      <div className={`pf-acc${cream ? " pf-acc-cream" : ""}`}>
+        {chapters.map((ch) => {
+          const on = abierto === ch.id;
+          const grupos = agruparPorMarca(ch.pieces);
+          // Vista previa variada: primero una pieza por marca, luego el resto.
+          const primeras = grupos.map((g) => g.piezas[0]);
+          const vistas = [...primeras, ...ch.pieces.filter((p) => !primeras.includes(p))]
+            .map((p) => autoThumb(p)).filter(Boolean).slice(0, 4) as string[];
+          const marcas = grupos.length;
+          return (
+            <section
+              className={`pf-acc-item${on ? " on" : ""}`}
               key={ch.id}
-              role="tab"
-              aria-selected={idx === i}
-              className={`pf-tab${idx === i ? " on" : ""}`}
-              onClick={() => go(i)}
+              ref={(el) => { refs.current[ch.id] = el; }}
             >
-              <span className="n">{ch.n}</span>
-              {ch.title}
-              {idx === i && (
-                <span className="pf-tab-prog" aria-hidden="true">
-                  <i ref={(el) => { barRef.current = el; }} />
+              <button
+                type="button"
+                className="pf-acc-head"
+                aria-expanded={on}
+                aria-controls={`pf-acc-${ch.id}`}
+                onClick={() => toggle(ch.id)}
+              >
+                <span className="pf-acc-n">{ch.n}</span>
+                <span className="pf-acc-txt">
+                  <b>{ch.title}</b>
+                  <span>{ch.desc}</span>
                 </span>
-              )}
-            </button>
-          ))}
-        </div>
-
-        <div className="pf-carousel-ctl">
-          <span className="pf-cnum">
-            <b>{String(idx + 1).padStart(2, "0")}</b> / {String(chapters.length).padStart(2, "0")}
-          </span>
-          <span className="pf-cdots" aria-hidden="true">
-            {chapters.map((ch, i) => (
-              <i key={ch.id} className={idx === i ? "on" : undefined} />
-            ))}
-          </span>
-          <button className="pf-cbtn" onClick={() => go(idx - 1)} aria-label="Capítulo anterior">‹</button>
-          <button
-            className="pf-cbtn"
-            onClick={() => setAuto((a) => !a)}
-            aria-label={auto ? "Pausar el paso automático" : "Reanudar el paso automático"}
-          >
-            {auto ? "❚❚" : "▶"}
-          </button>
-          <button className="pf-cbtn" onClick={() => go(idx + 1)} aria-label="Capítulo siguiente">›</button>
-          <span className="pf-cmeta">{active.pieces.length} piezas</span>
-        </div>
-
-        {grupos.length > 1 ? (
-          <div className="pf-marcas" key={active.id}>
-            {grupos.map((g) => (
-              <section className="pf-marca" key={g.marca}>
-                <header className="pf-marca-head">
-                  <b>{g.marca}</b>
-                  <span>{g.piezas.length} {g.piezas.length === 1 ? "pieza" : "piezas"}</span>
-                </header>
-                {/* Miniaturas del mismo tamaño; el formato original se conserva al abrir. */}
-                <div className="pf-marca-tiras">
-                  {g.piezas.map((p, i) => (
-                    <GalleryCard key={`${active.id}-${g.marca}-${i}`} piece={p} index={i}
-                      onOpen={onOpen} iaBadge={iaBadge} paused={paused} />
+                <span className="pf-acc-meta">
+                  {ch.pieces.length} piezas{marcas > 1 ? ` · ${marcas} marcas` : ""}
+                </span>
+                <span className="pf-acc-thumbs" aria-hidden="true">
+                  {vistas.map((src, i) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img key={i} src={src} alt="" loading="lazy" />
                   ))}
+                </span>
+                <span className="pf-acc-ico" aria-hidden="true">{on ? "−" : "+"}</span>
+              </button>
+
+              {on && (
+                <div className="pf-acc-body" id={`pf-acc-${ch.id}`}>
+                  {grupos.length > 1 ? (
+                    <div className="pf-marcas">
+                      {grupos.map((g) => (
+                        <section className="pf-marca" key={g.marca}>
+                          <header className="pf-marca-head">
+                            <b>{g.marca}</b>
+                            <span>{g.piezas.length} {g.piezas.length === 1 ? "pieza" : "piezas"}</span>
+                          </header>
+                          <div className="pf-marca-tiras">
+                            {g.piezas.map((p, i) => (
+                              <GalleryCard key={`${ch.id}-${g.marca}-${i}`} piece={p} index={i}
+                                onOpen={onOpen} iaBadge={iaBadge} paused={paused} />
+                            ))}
+                          </div>
+                        </section>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="pf-marca-tiras pf-tiras-solas">
+                      {ch.pieces.map((p, i) => (
+                        <GalleryCard key={`${ch.id}-${i}`} piece={p} index={i} onOpen={onOpen} iaBadge={iaBadge} paused={paused} />
+                      ))}
+                    </div>
+                  )}
                 </div>
-              </section>
-            ))}
-          </div>
-        ) : (
-          <div className="pf-marca-tiras pf-tiras-solas" key={active.id}>
-            {active.pieces.map((p, i) => (
-              <GalleryCard key={`${active.id}-${i}`} piece={p} index={i} onOpen={onOpen} iaBadge={iaBadge} paused={paused} />
-            ))}
-          </div>
-        )}
+              )}
+            </section>
+          );
+        })}
       </div>
     </>
   );
@@ -699,10 +657,82 @@ function ImageLightbox({ piece, onClose }: { piece: ImagePiece; onClose: () => v
   );
 }
 
+/* ── Los tres portafolios. El de audiovisual es el que ya existía; los otros
+   dos se diseñan después (por ahora muestran un panel "en preparación"). ── */
+type PortafolioId = "audiovisual" | "interactivas" | "web";
+
+const PORTAFOLIOS: { id: PortafolioId; n: string; title: string; desc: string; tags: string[] }[] = [
+  {
+    id: "audiovisual",
+    n: "01",
+    title: "Producción audiovisual IA",
+    desc: "Comerciales, spots, video de producto, UGC y diseño gráfico hechos con IA.",
+    tags: ["Spots IA", "Video de producto", "UGC"],
+  },
+  {
+    id: "interactivas",
+    n: "02",
+    title: "Soluciones interactivas",
+    desc: "Juegos, experiencias para stands y piezas que el público toca y usa.",
+    tags: ["Juegos de marca", "Stands", "Activaciones"],
+  },
+  {
+    id: "web",
+    n: "03",
+    title: "Webs, catálogos y marketplace",
+    desc: "Sitios, landings, catálogos digitales y tiendas que venden.",
+    tags: ["Sitios web", "Catálogos", "Marketplace"],
+  },
+];
+
+function PortafolioSelector({ active, onSelect }: { active: PortafolioId; onSelect: (id: PortafolioId) => void }) {
+  return (
+    <section className="container-base pf-sel-wrap" id="portafolios" aria-label="Elige un portafolio">
+      <span className="pf-eyebrow">Elige un portafolio</span>
+      <div className="pf-sel" role="tablist">
+        {PORTAFOLIOS.map((p) => (
+          <button
+            key={p.id}
+            type="button"
+            role="tab"
+            aria-selected={active === p.id}
+            aria-controls={`pf-panel-${p.id}`}
+            className={`pf-sel-card${active === p.id ? " on" : ""}`}
+            onClick={() => onSelect(p.id)}
+          >
+            <span className="pf-sel-n">{p.n}</span>
+            <b>{p.title}</b>
+            <p>{p.desc}</p>
+            <span className="pf-sel-tags">
+              {p.tags.map((t) => <i key={t}>{t}</i>)}
+            </span>
+            <span className="pf-sel-go">{active === p.id ? "Viendo ahora" : "Ver portafolio →"}</span>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function Portafolio() {
   const [open, setOpen] = useState<Piece | null>(null);
   const [openImage, setOpenImage] = useState<ImagePiece | null>(null);
   const anyOpen = Boolean(open || openImage);
+  const [activo, setActivo] = useState<PortafolioId>("audiovisual");
+
+  // Permite enlazar directo a un portafolio: /casos?portafolio=web
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("portafolio");
+    if (q && PORTAFOLIOS.some((p) => p.id === q)) setActivo(q as PortafolioId);
+  }, []);
+
+  const elegir = useCallback((id: PortafolioId) => {
+    setActivo(id);
+    const url = new URL(window.location.href);
+    if (id === "audiovisual") url.searchParams.delete("portafolio");
+    else url.searchParams.set("portafolio", id);
+    window.history.replaceState(null, "", url);
+  }, []);
 
   return (
     <div className="pf">
@@ -718,7 +748,7 @@ export default function Portafolio() {
             Casos de spot con IA<br /><span className="pf-ia-text">y campañas.</span>
           </h1>
           <p className="pf-sub">
-            Comerciales, video de producto, UGC y storytelling producidos con IA generativa,
+            Producción audiovisual con IA, soluciones interactivas y webs que venden —
             sobre <strong>7+ años de ejecución real</strong> para las marcas más grandes del Perú.
           </p>
 
@@ -736,6 +766,42 @@ export default function Portafolio() {
         </div>
       </header>
 
+      {/* ── CLIENTES — los mismos logos reales del inicio (lib/clientes.ts),
+          antes de todo el trabajo ── */}
+      <div className="container-base pf-clientes-wrap">
+        <p className="pf-clientes-title">Nuestros clientes</p>
+        <div className="hm-clientes pf-clientes" aria-label="Nuestros clientes">
+          {CLIENTES.map((l) => (
+            <span key={l.name} className="hm-cliente">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={l.src} alt={l.name} style={{ "--h": `${logoAlto(l)}px` } as React.CSSProperties} />
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* ── CASOS DE ÉXITO — comunes a los tres portafolios, antes del selector ── */}
+      <section className="hm container-base pf-gallery" id="casos-de-exito" aria-labelledby="casos-de-exito-title">
+        <div className="hm-section-head">
+          <div>
+            <span className="hm-eyebrow">Casos de éxito</span>
+            <h2 id="casos-de-exito-title">
+              Spots y campañas con IA<br />
+              <span className="hm-grad">para marcas reales.</span>
+            </h2>
+          </div>
+          <p>Cada caso cuenta la idea, la ejecución y cómo se hizo. Elige uno de la lista para verlo.</p>
+        </div>
+        <CasosReel />
+      </section>
+
+      {/* ── SELECTOR — los tres portafolios ── */}
+      <PortafolioSelector active={activo} onSelect={elegir} />
+
+      {activo === "interactivas" && <PortafolioInteractivas />}
+      {activo === "web" && <PortafolioWebs />}
+
+      {activo === "audiovisual" && (<div id="pf-panel-audiovisual" role="tabpanel">
       {/* ── MARQUEE DE CATEGORÍAS ── */}
       <div className="pf-marquee" aria-hidden="true">
         <div className="pf-marquee-inner">
@@ -751,38 +817,9 @@ export default function Portafolio() {
         </div>
       </div>
 
-      {/* ── CLIENTES — los mismos logos reales del inicio (lib/clientes.ts),
-          antes de todo el trabajo ── */}
-      <div className="container-base pf-clientes-wrap">
-        <p className="pf-clientes-title">Nuestros clientes</p>
-        <div className="hm-clientes pf-clientes" aria-label="Nuestros clientes">
-          {CLIENTES.map((l) => (
-            <span key={l.name} className="hm-cliente">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={l.src} alt={l.name} style={{ "--h": `${logoAlto(l)}px` } as React.CSSProperties} />
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* ── CASOS DE ÉXITO — los mismos casos y reproductor del inicio ── */}
-      <section className="hm container-base pf-gallery" id="casos-de-exito" aria-labelledby="casos-de-exito-title">
-        <div className="hm-section-head">
-          <div>
-            <span className="hm-eyebrow">Casos de éxito</span>
-            <h2 id="casos-de-exito-title">
-              Spots y campañas con IA<br />
-              <span className="hm-grad">para marcas reales.</span>
-            </h2>
-          </div>
-          <p>Cada caso cuenta la idea, la ejecución y cómo se hizo. Elige uno de la lista para verlo.</p>
-        </div>
-        <CasosReel />
-      </section>
-
       {/* ── GALERÍA — capítulos que pasan solos, todo reproduciéndose ── */}
       <section className="container-base pf-gallery" id="trabajo">
-        <ChapterCarousel
+        <ChapterAccordion
           chapters={CHAPTERS}
           onOpen={setOpen}
           paused={anyOpen}
@@ -823,26 +860,9 @@ export default function Portafolio() {
             retail premium, FMCG, banca y cine — dentro de agencias globales top-tier.
           </p>
 
-          {/* Carrusel animado — casos de éxito, clic para agrandar */}
-          <div className="pf-filmstrip pf-filmstrip-archive" aria-label="Casos de éxito — clic para agrandar">
-            <div className="pf-filmstrip-inner">
-              {[...CASE_IMAGES, ...CASE_IMAGES].map((img, i) => (
-                <button
-                  type="button"
-                  className="pf-fs-item"
-                  key={i}
-                  onClick={() => setOpenImage(img)}
-                  aria-label={`Ver caso de éxito: ${img.label}`}
-                >
-                  <Image src={img.src as string} alt={img.label} fill sizes={FILMSTRIP_SIZES}
-                    style={{ objectFit: "cover" }} />
-                  <span>{img.label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <ChapterCarousel
+          {/* 2026-12-21: se quitó la tira de láminas de casos con texto
+              descriptivo (Wong, Livoltek…): nadie las leía. */}
+          <ChapterAccordion
             chapters={TRADITIONAL_CHAPTERS}
             onOpen={setOpen}
             paused={anyOpen}
@@ -858,6 +878,7 @@ export default function Portafolio() {
           </div>
         </div>
       </section>
+      </div>)}
 
       {/* ── TESTIMONIOS ── */}
       <section className="container-base pf-testi">
@@ -878,7 +899,7 @@ export default function Portafolio() {
         <div className="pf-glow-cta" />
         <div className="container-base" style={{ position: "relative", zIndex: 2 }}>
           <h2>Tu marca puede<br />producir así.</h2>
-          <p>Contenido, comerciales y video de producto con IA — con el criterio de años produciendo para marcas líderes.</p>
+          <p>Video con IA, experiencias interactivas y webs que venden — con el criterio de años produciendo para marcas líderes.</p>
           <a className="pf-btn" href={SITE.links.whatsapp} data-loc="cierre" target="_blank" rel="noopener noreferrer">
             Hablemos por WhatsApp →
           </a>

@@ -59,8 +59,7 @@ export function PrivacidadContenido() {
 
       <p>
         <strong>Qué datos recogemos.</strong> Solo los que nos entregas
-        voluntariamente al contactarnos, registrarte o suscribirte al boletín de La
-        noticIA (resueltoagency.com/noticias): nombre, correo electrónico,
+        voluntariamente al contactarnos o registrarte: nombre, correo electrónico,
         número de teléfono/WhatsApp, empresa y el contenido de tu mensaje. De forma
         automática registramos datos técnicos de navegación (dirección IP,
         navegador, dispositivo, páginas visitadas) mediante herramientas de análisis
@@ -87,8 +86,7 @@ export function PrivacidadContenido() {
 
       <p>
         <strong>Integración con LinkedIn.</strong> Usamos la API oficial de LinkedIn
-        únicamente para publicar contenidos propios (como el resumen diario de La
-        noticIA) en nuestra página de empresa, Resuelto Agency. Esa herramienta es
+        únicamente para publicar contenidos propios en nuestra página de empresa, Resuelto Agency. Esa herramienta es
         interna, solo la usan los administradores de nuestra página y no lee,
         guarda ni muestra datos de miembros de LinkedIn (perfiles, comentarios o
         mensajes). El token de acceso se guarda de forma privada en nuestros

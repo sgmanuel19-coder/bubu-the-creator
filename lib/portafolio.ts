@@ -43,18 +43,18 @@ export const CHAPTERS: Chapter[] = [
     title: "Comerciales IA",
     desc: "Spots y campañas generados con IA: nivel de producción cinematográfica sin rodaje ni set.",
     pieces: [
-      { url: "/videos/comercial-04.mp4", label: "Content · Fibrin", client: "WIN Internet · Content · Fibrin", wide: true },
-      { url: "/videos/comercial-05.mp4", label: "Content · Fibrin", client: "WIN Internet · Content · Fibrin", wide: true },
-      { url: "/videos/comercial-06.mp4", label: "Content · Fibrin", client: "WIN Internet · Content · Fibrin", wide: true },
-      { url: "/videos/comercial-07.mp4", label: "Content · Fibrin", client: "WIN Internet · Content · Fibrin", wide: true },
-      // Vertical de origen; su póster ya viene compuesto a 16:9 con relleno
-      // desenfocado, así la miniatura no recorta nada.
-      { url: "/videos/comercial-09.mp4", label: "Content · Fibrin", client: "WIN Internet · Content · Fibrin", wide: true },
+      // 2026-12-21: se quitaron 04 (Fibrín de la tribuna a la cancha), 07
+      // (columpiándose entre edificios), 09 (el ogro) y dos de fútbol
+      // (05 y 06, Copa Mundial) para no saturar de Fibrín.
       { url: "/videos/win-fibrin-l1max.mp4", label: "Fibrin · Torneo Clausura L1MAX", client: "WIN Internet · Content · Fibrin" },
       { url: "/videos/win-fibrin-0915.mp4", label: "Content · Fibrin", client: "WIN Internet · Content · Fibrin" },
       { url: "/videos/win-fibrin-halloween.mp4", label: "Fibrin · Halloween", client: "WIN Internet · Content · Fibrin" },
       { url: "/videos/win-huawei-naufrago.mp4", label: "Huawei × WIN · El náufrago", client: "WIN Internet · Comerciales de branding", wide: true },
       { url: "/videos/win-huawei-branding.mp4", label: "Huawei × WIN · Cobranding", client: "WIN Internet · Comerciales de branding", wide: true },
+      { url: "/videos/resuelto-set-que-no-existe.mp4", label: "Comercial IA · El set que no existe", client: "Resuelto" },
+      { url: "/videos/payphone-no-te-congeles.mp4", label: "Comercial IA · No te congeles", client: "Payphone", wide: true },
+      // 4:3 de origen (752×560), compuesto a 16:9 con relleno desenfocado.
+      { url: "/videos/corona-tsunami.mp4", label: "Comercial IA · El tsunami", client: "Corona Cero", wide: true },
       { url: "/videos/comercial-01.mp4", label: "Comercial IA", client: "Smart System Perú", wide: true },
       // 4:3 de origen, póster y clip compuestos a 16:9 con relleno desenfocado.
       { url: "/videos/comercial-11.mp4", label: "Comercial IA", client: "Red Wing", wide: true },
