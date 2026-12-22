@@ -232,8 +232,8 @@ export default function Servicios() {
         );
       })}
 
-      <p className="container-base sv-acc-hint sv-hint-desktop" aria-hidden="true">Pasa el mouse por cada panel — clic para entrar al servicio</p>
-      <p className="container-base sv-acc-hint sv-hint-mobile" aria-hidden="true">Toca un servicio para desplegarlo — vuelve a tocar para entrar</p>
+      <p className="container-base sv-acc-hint sv-hint-desktop" aria-hidden="true">Pasa el mouse por cada panel y haz clic para entrar al servicio</p>
+      <p className="container-base sv-acc-hint sv-hint-mobile" aria-hidden="true">Toca un servicio para desplegarlo y vuelve a tocar para entrar</p>
 
       {/* ── SEGÚN TU SITUACIÓN ── */}
       <section className="container-base sv-sit">

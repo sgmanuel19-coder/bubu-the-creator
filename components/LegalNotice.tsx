@@ -53,7 +53,7 @@ export function PrivacidadContenido() {
         <p>
         <strong>{LEGAL.razonSocial}</strong> (RUC {LEGAL.ruc}), con domicilio en{" "}
         {LEGAL.domicilio}, es responsable del tratamiento de los datos personales
-        recogidos a través de este sitio web, conforme a la Ley N.º 29733 — Ley de
+        recogidos a través de este sitio web, conforme a la Ley N.º 29733, Ley de
         Protección de Datos Personales del Perú y su Reglamento.
       </p>
 
@@ -70,7 +70,7 @@ export function PrivacidadContenido() {
         <strong>Para qué los usamos.</strong> Para responder tus consultas, enviarte
         propuestas comerciales, gestionar el acceso a nuestros programas de
         formación, medir el rendimiento del sitio y de nuestras campañas
-        publicitarias, y —solo si lo autorizas— enviarte comunicaciones sobre
+        publicitarias, y (solo si lo autorizas) enviarte comunicaciones sobre
         servicios y contenidos. No vendemos ni alquilamos tus datos a terceros.
       </p>
 

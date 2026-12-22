@@ -104,7 +104,7 @@ export const SERVICIOS: Servicio[] = [
     tagline: "¿Tu competencia aparece en Google y tú no? Posicionamos las búsquedas que traen clientes.",
     problema:
       "Tu cliente busca exactamente lo que vendes y encuentra a tu competencia. Tu web existe, pero Google no la entiende o no la considera la mejor respuesta, y cada mes pierdes consultas que ni sabes que existieron.",
-    desc: "Empezamos por las búsquedas que hace tu cliente antes de comprar y por el estado técnico de tu web. Corregimos lo que impide que Google la entienda —velocidad, estructura, títulos, datos estructurados— y le damos a cada servicio o producto una página preparada para la búsqueda que le corresponde. Después medimos qué visitas desde Google terminan en un contacto, no solo cuántas llegan.",
+    desc: "Empezamos por las búsquedas que hace tu cliente antes de comprar y por el estado técnico de tu web. Corregimos lo que impide que Google la entienda (velocidad, estructura, títulos, datos estructurados) y le damos a cada servicio o producto una página preparada para la búsqueda que le corresponde. Después medimos qué visitas desde Google terminan en un contacto, no solo cuántas llegan.",
     resultado: [
       "Visitas que llegan buscando lo que vendes, no tráfico de relleno",
       "Una web que Google puede leer, sin errores técnicos que la frenen",
@@ -211,7 +211,7 @@ export const SERVICIOS: Servicio[] = [
     tagline: "¿Cómo destacar cuando vendes lo mismo que tus competidores? Con un spot que nadie más tiene.",
     problema:
       "Con producción tradicional un spot cuesta entre $10,000 y $100,000 y tarda meses: casting, locación, equipo y postproducción. Y cuando por fin sale, no hay presupuesto para el contenido que lo acompaña el resto del mes.",
-    desc: "Producimos el spot y el contenido del mes con el mismo criterio de dirección. El comercial se dirige plano por plano —guion, storyboard, shot list, consistencia de personaje— y el contenido mensual sale de esa misma línea visual, así que todo se reconoce como tu marca. La diferencia entre un video hecho con IA y un comercial es la dirección, y eso es lo que ponemos.",
+    desc: "Producimos el spot y el contenido del mes con el mismo criterio de dirección. El comercial se dirige plano por plano (guion, storyboard, shot list, consistencia de personaje) y el contenido mensual sale de esa misma línea visual, así que todo se reconoce como tu marca. La diferencia entre un video hecho con IA y un comercial es la dirección, y eso es lo que ponemos.",
     resultado: [
       "Lo que no se puede filmar, visto: procesos internos, escalas y lugares imposibles",
       "Un comercial en semanas, sin rodaje, locación ni casting",
@@ -231,7 +231,7 @@ export const SERVICIOS: Servicio[] = [
       { paso: "Acabado", texto: "Edición, color, sonido y exportación por formato. Se entrega el paquete completo, no piezas sueltas." },
     ],
     paraQuien:
-      "Marcas con un momento comercial concreto —lanzamiento, temporada alta, reposicionamiento— que necesitan verse a la altura de lo que cobran.",
+      "Marcas con un momento comercial concreto (lanzamiento, temporada alta, reposicionamiento) que necesitan verse a la altura de lo que cobran.",
     factores: ["Duración del spot", "Personajes y sincronía labial", "Volumen de contenido mensual", "Locución y música"],
     precio: null,
     stack: ["Higgsfield", "Kling 3.0", "Seedance 2.0", "Nano Banana Pro", "ElevenLabs", "HeyGen", "Suno", "CapCut Pro", "DaVinci Resolve"],
@@ -246,7 +246,7 @@ export const SERVICIOS: Servicio[] = [
     tagline: "¿Tu stand deja de rendir cuando termina la feria? Cobertura, activación y contenido para semanas.",
     problema:
       "Pagaste el stand, el montaje y tres días de feria. Al día siguiente queda una carpeta de fotos sin editar, ningún video que valga la pena publicar y todo el impacto se fue con los que pasaron por ahí.",
-    desc: "Cubrimos el evento de punta a punta: montaje, días de feria y desmontaje, con fotografía y video editado. Si lo necesitas, también armamos la activación de marca en el stand —barra, demostración en vivo del producto o un videojuego hecho a medida— coordinando a los proveedores. Todo se piensa desde el inicio como contenido, así que cuando la feria cierra te queda material para semanas de comunicación.",
+    desc: "Cubrimos el evento de punta a punta: montaje, días de feria y desmontaje, con fotografía y video editado. Si lo necesitas, también armamos la activación de marca en el stand (barra, demostración en vivo del producto o un videojuego hecho a medida) coordinando a los proveedores. Todo se piensa desde el inicio como contenido, así que cuando la feria cierra te queda material para semanas de comunicación.",
     resultado: [
       "Un stand que la gente recuerda, no un salón con tu logo pegado",
       "Piezas editadas y entregadas, no una carpeta sin procesar",
@@ -281,7 +281,7 @@ export const SERVICIOS: Servicio[] = [
     tagline: "¿Y si tu cliente entendiera tu producto jugando? Juegos para tu stand, tu marca o tu equipo.",
     problema:
       "En la feria la gente pasa de largo frente al stand, y en la capacitación interna el equipo hace clic hasta el final sin retener nada. El material está bien hecho, pero nadie participa porque nada le pide participar.",
-    desc: "Desarrollamos experiencias interactivas a medida —juegos de marca, dinámicas para stands, simuladores y capacitación gamificada— que funcionan en navegador, pantalla táctil o celular. La mecánica se diseña alrededor de tu objetivo: captar datos en una feria, enseñar un procedimiento o hacer que alguien entienda tu producto jugando.",
+    desc: "Desarrollamos experiencias interactivas a medida (juegos de marca, dinámicas para stands, simuladores y capacitación gamificada) que funcionan en navegador, pantalla táctil o celular. La mecánica se diseña alrededor de tu objetivo: captar datos en una feria, enseñar un procedimiento o hacer que alguien entienda tu producto jugando.",
     resultado: [
       "Gente que se detiene en tu stand y participa",
       "Tu producto entendido sin leer un folleto",
@@ -327,10 +327,10 @@ export const SERVICIOS: Servicio[] = [
     ],
     incluye: [
       "4 sesiones en vivo de 3.5 horas, personalizadas a tu marca",
-      "Sesión 1 — Pensar: insight, concepto y estructuras narrativas",
-      "Sesión 2 — El sistema: el Cerebro Creativo IA de la marca",
-      "Sesión 3 — Crear: producción de una pieza real",
-      "Sesión 4 — Operar: flujo de trabajo, calidad y grilla mensual",
+      "Sesión 1. Pensar: insight, concepto y estructuras narrativas",
+      "Sesión 2. El sistema: el Cerebro Creativo IA de la marca",
+      "Sesión 3. Crear: producción de una pieza real",
+      "Sesión 4. Operar: flujo de trabajo, calidad y grilla mensual",
     ],
     proceso: [
       { paso: "Diagnóstico", texto: "Revisamos qué produce hoy el equipo, con qué herramientas y dónde se rompe el resultado." },

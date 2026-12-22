@@ -5,7 +5,7 @@ import { SITE } from "@/lib/constants";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: `Libro de Reclamaciones — ${SITE.brandName}`,
+  title: `Libro de Reclamaciones | ${SITE.brandName}`,
   description:
     "Libro de Reclamaciones virtual de RESUELTO SMART SOLUTIONS S.A.C., conforme al Código de Protección y Defensa del Consumidor.",
   alternates: { canonical: "https://www.resueltoagency.com/libro-de-reclamaciones" },

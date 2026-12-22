@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "RESUELTO — Comunicación Comercial Premium";
+export const alt = "RESUELTO | Comunicación Comercial Premium";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

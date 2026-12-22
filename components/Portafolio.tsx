@@ -184,11 +184,11 @@ function GalleryCard({
         animationDelay: `${(index % 5) * 0.05}s`,
       }}
       onClick={() => clickable && onOpen(piece)}
-      aria-label={clickable ? `Reproducir: ${piece.label} — ${piece.client}` : "Espacio disponible"}
+      aria-label={clickable ? `Reproducir: ${piece.label} · ${piece.client}` : "Espacio disponible"}
     >
       {iaBadge && <span className="pf-ia">Hecho con IA</span>}
       {thumb ? (
-        <Image src={thumb} alt={`${piece.label} — ${piece.client}`} fill sizes={GRID_SIZES}
+        <Image src={thumb} alt={`${piece.label} · ${piece.client}`} fill sizes={GRID_SIZES}
           style={{ objectFit: "cover" }} loading="lazy" />
       ) : clickable ? (
         <div className="pf-card-grad" />
@@ -391,7 +391,7 @@ function EscalaExactitud() {
           aria-controls="escala-precio"
         >
           <span>Cómo se cotiza</span>
-          <em>$500 — +$10,000</em>
+          <em>$500 a +$10,000</em>
           <i aria-hidden="true" />
         </button>
       </div>
@@ -403,7 +403,7 @@ function EscalaExactitud() {
           <p className="pf-scale-lead">
             Todo empieza igual: la idea, el guion y la dirección los ponemos nosotros. Si en las
             primeras generaciones ya sale lo que buscabas, ahí queda. Cada cambio o cada agregado
-            son generaciones nuevas — <strong>y eso es lo único que mueve el precio</strong>.
+            son generaciones nuevas, <strong>y eso es lo único que mueve el precio</strong>.
           </p>
 
           {/* Eje de exactitud. Ata las tres piezas: los puntos usan la MISMA
@@ -743,12 +743,12 @@ export default function Portafolio() {
           autoPlay muted loop playsInline preload="metadata" />
         <div className="pf-hero-shade" />
         <div className="container-base" style={{ position: "relative", zIndex: 2 }}>
-          <span className="pf-eyebrow">Portafolio — Resuelto Agency</span>
+          <span className="pf-eyebrow">Portafolio · Resuelto Agency</span>
           <h1 className="pf-h1">
             Casos de spot con IA<br /><span className="pf-ia-text">y campañas.</span>
           </h1>
           <p className="pf-sub">
-            Producción audiovisual con IA, soluciones interactivas y webs que venden —
+            Producción audiovisual con IA, soluciones interactivas y webs que venden,
             sobre <strong>7+ años de ejecución real</strong> para las marcas más grandes del Perú.
           </p>
 
@@ -856,8 +856,8 @@ export default function Portafolio() {
           <span className="pf-eyebrow pf-eyebrow-cream">El archivo</span>
           <h2>Antes de la IA,<br /><span>años de cancha.</span></h2>
           <p className="pf-lead">
-            El criterio no salió de un prompt. Salió de producir para las marcas más exigentes del país —
-            retail premium, FMCG, banca y cine — dentro de agencias globales top-tier.
+            El criterio no salió de un prompt. Salió de producir para las marcas más exigentes del país (
+            retail premium, FMCG, banca y cine) dentro de agencias globales top-tier.
           </p>
 
           {/* 2026-12-21: se quitó la tira de láminas de casos con texto
@@ -899,7 +899,7 @@ export default function Portafolio() {
         <div className="pf-glow-cta" />
         <div className="container-base" style={{ position: "relative", zIndex: 2 }}>
           <h2>Tu marca puede<br />producir así.</h2>
-          <p>Video con IA, experiencias interactivas y webs que venden — con el criterio de años produciendo para marcas líderes.</p>
+          <p>Video con IA, experiencias interactivas y webs que venden, con el criterio de años produciendo para marcas líderes.</p>
           <a className="pf-btn" href={SITE.links.whatsapp} data-loc="cierre" target="_blank" rel="noopener noreferrer">
             Hablemos por WhatsApp →
           </a>

@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 // Vista previa al compartir /sobre-mi (WhatsApp, Meta, etc.).
 // Se genera en el edge con la identidad del sitio — sin assets externos.
-export const alt = "Manuel Severo — Estratega de contenido · RESUELTO";
+export const alt = "Manuel Severo | Estratega de contenido · RESUELTO";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -54,7 +54,7 @@ export default function Image() {
             }}
           >
             Estratega de contenido. +7 años con las marcas más exigentes del
-            Perú — de agencias top-tier a sistemas propios con IA.
+            Perú, de agencias top-tier a sistemas propios con IA.
           </div>
         </div>
 

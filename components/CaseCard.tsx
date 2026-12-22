@@ -32,7 +32,7 @@ export const CASE_VISUAL: Record<string, {
   "wellmax": {
     mainValue: 100,
     mainSuffix: "%",
-    mainLabel: "producción con IA — sin rodajes",
+    mainLabel: "producción con IA, sin rodajes",
     bars: [
       { label: "Velocidad de entrega", value: 95 },
       { label: "Ahorro vs equipo tradicional", value: 90 },
