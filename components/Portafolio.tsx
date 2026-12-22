@@ -715,10 +715,10 @@ export default function Portafolio() {
         <div className="container-base" style={{ position: "relative", zIndex: 2 }}>
           <span className="pf-eyebrow">Portafolio — Resuelto Agency</span>
           <h1 className="pf-h1">
-            Portafolio<br /><span className="pf-ia-text">Creativo.</span>
+            Casos de spot con IA<br /><span className="pf-ia-text">y campañas.</span>
           </h1>
           <p className="pf-sub">
-            Comerciales, video de producto, UGC y storytelling producidos con IA generativa —
+            Comerciales, video de producto, UGC y storytelling producidos con IA generativa,
             sobre <strong>7+ años de ejecución real</strong> para las marcas más grandes del Perú.
           </p>
 
@@ -771,8 +771,8 @@ export default function Portafolio() {
           <div>
             <span className="hm-eyebrow">Casos de éxito</span>
             <h2 id="casos-de-exito-title">
-              Ideas que se vieron.<br />
-              <span className="hm-grad">Marcas que las dirigieron.</span>
+              Spots y campañas con IA<br />
+              <span className="hm-grad">para marcas reales.</span>
             </h2>
           </div>
           <p>Cada caso cuenta la idea, la ejecución y cómo se hizo. Elige uno de la lista para verlo.</p>

@@ -307,12 +307,15 @@ export default function ServicioDetalle({
   total,
   siguiente,
   revision,
+  exterior = false,
 }: {
   s: Servicio;
   d: DetalleServicio;
   total: number;
   siguiente: Servicio;
   revision: boolean;
+  /** Página para pauta fuera del Perú (/lp): sin botón para llamar al número de Lima. */
+  exterior?: boolean;
 }) {
   const raiz = useRef<HTMLDivElement>(null);
   const rail = useRef<HTMLElement>(null);
@@ -357,6 +360,8 @@ export default function ServicioDetalle({
       return { ...prev, [v.id]: cur[0] === op ? [] : [op] };
     });
   const paquete = d.paquetes[nivel - 1];
+  // Precio de entrada en el hero: el mismo «desde» que dice el anuncio.
+  const desde = d.paquetes.find((p) => p.precio)?.precio;
   const definidas = d.variables.filter((v) => (sel[v.id] ?? []).length > 0);
   const mensaje = [
     `Hola, quiero cotizar ${s.title}.`,
@@ -429,12 +434,13 @@ export default function ServicioDetalle({
                 <ul className="sd-hero-tags">
                   {s.tags.map((t) => <li key={t}>{t}</li>)}
                 </ul>
+                {desde && <p className="sd-hero-precio">Inversión {desde}</p>}
                 <div className="sd-hero-cta">
                   <Link className="sv-btn sd-btn" href={cotizarHref(s.id)}>
                     Cotizar →
                   </Link>
                   <a className="sd-btn-ghost" href="#acto-3">Ver paquetes</a>
-                  <a className="sd-btn-ghost" href="tel:+51936529753" data-call="hero">Llamar al 936 529 753</a>
+                  {!exterior && <a className="sd-btn-ghost" href="tel:+51936529753" data-call="hero">Llamar al 936 529 753</a>}
                 </div>
                 <div className="sd-lidera">
                   <span className="sd-mono">Lidera</span>
