@@ -114,14 +114,14 @@ function PrincipioIcon({ id }: { id: string }) {
 }
 
 const PRINCIPIOS = [
-  { id: "velocidad", n: "01", title: "Velocidad real", text: "De la idea a la entrega en semanas, no meses. Los cambios se regeneran — no exigen re-rodaje." },
+  { id: "velocidad", n: "01", title: "Velocidad real", text: "De la idea a la entrega en semanas, no meses. Los cambios se regeneran, no exigen re-rodaje." },
   { id: "logistica", n: "02", title: "Cero logística", text: "Sin cámaras, luces, set, locación ni cast. Toda la producción es dirección + IA." },
-  { id: "motores", n: "03", title: "Motores de frontera", text: "Higgsfield, Kling 3.0, Seedance 2.0, ElevenLabs, HeyGen y Suno — lo más avanzado en imagen, video y sonido." },
+  { id: "motores", n: "03", title: "Motores de frontera", text: "Higgsfield, Kling 3.0, Seedance 2.0, ElevenLabs, HeyGen y Suno: lo más avanzado en imagen, video y sonido." },
   { id: "respaldo", n: "04", title: "Respaldo real", text: "Marcas de consumo y de lanzamiento ya producen sus campañas con nosotros. Esto no es un experimento." },
 ];
 
 const METODO = [
-  { n: "I", title: "Dirección y concepto", text: "Idea, guion, storyboard y definición del look. La visión que hace que la pieza se sienta de marca — no genérica. Esta capa es 100% humana." },
+  { n: "I", title: "Dirección y concepto", text: "Idea, guion, storyboard y definición del look. La visión que hace que la pieza se sienta de marca, no genérica. Esta capa es 100% humana." },
   { n: "II", title: "Generación", text: "Cada plano se genera y regenera decenas de veces hasta lograr consistencia, encuadre y movimiento de nivel cinematográfico." },
   { n: "III", title: "Acabado", text: "Edición, color grade, diseño sonoro y música. Lo que convierte generaciones sueltas en una pieza pulcra y coherente." },
 ];
@@ -209,7 +209,7 @@ function DiferenciaServicios() {
 }
 
 const PUERTAS = [
-  { n: "01", href: "/casos", title: "Portafolio", sub: "El trabajo habla primero. Comerciales, contenido, diseño y todo lo producido — con IA y antes de ella.", video: "/videos/portafolio-hero-v2.mp4" },
+  { n: "01", href: "/casos", title: "Portafolio", sub: "El trabajo habla primero. Comerciales, contenido, diseño y todo lo producido, con IA y antes de ella.", video: "/videos/portafolio-hero-v2.mp4" },
   { n: "02", href: "/servicios", title: "Servicios", sub: "Ocho servicios en tres áreas: marketing digital y ventas online, publicidad con IA y eventos, y capacitación en IA para tu equipo." },
   // Academy: vive en Skool desde 2026-10 (el portal /taller se eliminó).
 ];
@@ -293,7 +293,7 @@ export default function Home() {
             <video
               src="/videos/vsl/vsl-12-home.mp4"
               poster="/images/vsl/vsl-12-home.jpg"
-              title="Resuelto — Hacemos ver lo que no se puede filmar"
+              title="Resuelto · Hacemos ver lo que no se puede filmar"
               controls
               playsInline
               preload="none"

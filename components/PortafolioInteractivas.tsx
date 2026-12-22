@@ -192,7 +192,7 @@ export default function PortafolioInteractivas() {
             ))}
           </div>
         </div>
-        <Clip src={`${BASE}/apps-interactivas.mp4`} poster={`${BASE}/apps-interactivas.jpg`} label="Soluciones interactivas — Resuelto" sound />
+        <Clip src={`${BASE}/apps-interactivas.mp4`} poster={`${BASE}/apps-interactivas.jpg`} label="Soluciones interactivas · Resuelto" sound />
       </section>
 
       {/* ── PROYECTOS — misma ficha visual para todos ── */}

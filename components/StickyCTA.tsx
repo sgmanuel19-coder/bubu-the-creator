@@ -51,7 +51,7 @@ export default function StickyCTA() {
             <span className="flex-shrink-0 w-2 h-2 rounded-full bg-neon-green" />
             <p className="font-body text-xs text-muted truncate">
               <span className="text-neon-green font-semibold">Producción 100% remota con IA</span>
-              <span className="hidden sm:inline"> — nivel de agencia, velocidad de IA</span>
+              <span className="hidden sm:inline">: nivel de agencia, velocidad de IA</span>
             </p>
           </div>
 
