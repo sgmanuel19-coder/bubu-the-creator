@@ -55,7 +55,7 @@ export default function Navbar({ minimal = false }: { minimal?: boolean }) {
           : // Arriba de todo el menú va sobre la foto del hero. Un degradado
             // oscuro corto lo hace legible sobre fotos claras (cielo de /casos)
             // sin tapar la imagen. Al hacer scroll manda el fondo sólido de abajo.
-            "bg-gradient-to-b from-bg/70 via-bg/30 to-transparent"
+            "bg-gradient-to-b from-bg/90 via-bg/60 to-transparent"
       }`}
       style={{
         transform: navVisible || menuOpen ? "translateY(0)" : "translateY(-100%)",
