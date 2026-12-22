@@ -1,12 +1,12 @@
 // ============================================================
-// COTIZACIÓN — servicios, tramos y códigos de WhatsApp
+// COTIZACIÓN — servicios, tramos y mensajes de WhatsApp
 //
 // Fuente única para el formulario /cotizar, la página de gracias y la
 // medición de los botones de WhatsApp (components/WhatsAppMeasurement).
 // Brief de Roberth del 2-nov-2026: separar cotización de consulta y medir
 // cotizaciones reales para pasar las campañas a «Maximizar conversiones».
 //
-// Nada de esto lleva datos personales: los códigos y parámetros solo
+// Nada de esto lleva datos personales: los mensajes y parámetros solo
 // dicen servicio, ubicación del botón y origen de la visita.
 // ============================================================
 
@@ -26,19 +26,17 @@ type ServicioCotizable = {
   key: ServicioKey; // valor del parámetro `servicio` en GA4
   slug: string; // ?servicio= de /cotizar
   pagina: string; // id de /servicios/[id]
-  codigo: string; // código del mensaje de WhatsApp: [SPOT-IA]
-  corto: string; // código de origen: [G-SPOT]
 };
 
 const BASE: ServicioCotizable[] = [
-  { key: "spot_ia", slug: "spot-ia", pagina: "spot-publicitario-ia", codigo: "SPOT-IA", corto: "SPOT" },
-  { key: "paginas_web", slug: "paginas-web", pagina: "diseno-paginas-web", codigo: "WEB", corto: "WEB" },
-  { key: "eventos", slug: "eventos", pagina: "eventos-corporativos", codigo: "EVENTOS", corto: "EVENTOS" },
-  { key: "ecommerce", slug: "ecommerce", pagina: "tienda-virtual", codigo: "ECOM", corto: "ECOM" },
-  { key: "videojuegos", slug: "videojuegos", pagina: "videojuegos-a-medida", codigo: "JUEGOS", corto: "JUEGOS" },
-  { key: "google_ads", slug: "google-ads", pagina: "google-ads", codigo: "GADS", corto: "GADS" },
-  { key: "seo", slug: "seo", pagina: "posicionamiento-seo", codigo: "SEO", corto: "SEO" },
-  { key: "capacitacion_ia", slug: "capacitacion-ia", pagina: "capacitacion-ia", codigo: "CAPACITA-IA", corto: "CAPACITA" },
+  { key: "spot_ia", slug: "spot-ia", pagina: "spot-publicitario-ia" },
+  { key: "paginas_web", slug: "paginas-web", pagina: "diseno-paginas-web" },
+  { key: "eventos", slug: "eventos", pagina: "eventos-corporativos" },
+  { key: "ecommerce", slug: "ecommerce", pagina: "tienda-virtual" },
+  { key: "videojuegos", slug: "videojuegos", pagina: "videojuegos-a-medida" },
+  { key: "google_ads", slug: "google-ads", pagina: "google-ads" },
+  { key: "seo", slug: "seo", pagina: "posicionamiento-seo" },
+  { key: "capacitacion_ia", slug: "capacitacion-ia", pagina: "capacitacion-ia" },
 ];
 
 export const SERVICIOS_COTIZAR = BASE.map((s) => ({
@@ -134,24 +132,24 @@ export function telefonoValido(pais: string, numero: string): string | null {
   return `+${p.cod}${digitos}`;
 }
 
-// ── WhatsApp: tipo de botón, servicio y códigos ──────────────
+// ── WhatsApp: tipo de botón, servicio y mensaje ──────────────
 export type TipoWhatsApp = "cotizar" | "consulta";
 
 // Páginas que no son de servicio pero tienen su propio embudo.
-const OTRAS: { prefijo: string; key: string; codigo: string; corto: string }[] = [
-  { prefijo: "/masterclass", key: "academy", codigo: "ACADEMY", corto: "ACAD" },
-  { prefijo: "/empezar", key: "academy", codigo: "ACADEMY", corto: "ACAD" },
-  { prefijo: "/energia", key: "venta_visual", codigo: "VISUAL", corto: "VISUAL" },
-  { prefijo: "/produccion-ia", key: "produccion_ia", codigo: "PROD-IA", corto: "PROD" },
+const OTRAS: { prefijo: string; key: string }[] = [
+  { prefijo: "/masterclass", key: "academy" },
+  { prefijo: "/empezar", key: "academy" },
+  { prefijo: "/energia", key: "venta_visual" },
+  { prefijo: "/produccion-ia", key: "produccion_ia" },
 ];
 
 /** Servicio de un botón: su data-service o, si no, la página donde está. */
 export function servicioDeBoton(dataService: string | undefined, pathname: string) {
-  const s = servicioPor(dataService) ?? servicioPor(pathname.match(/^\/servicios\/([^/]+)/)?.[1]);
-  if (s) return { key: s.key as string, codigo: s.codigo, corto: s.corto, label: s.label };
+  const s = servicioPor(dataService) ?? servicioPor(pathname.match(/^\/(?:servicios|lp)\/([^/]+)/)?.[1]);
+  if (s) return { key: s.key as string, label: s.label };
   const o = OTRAS.find((x) => pathname.startsWith(x.prefijo));
-  if (o) return { key: o.key, codigo: o.codigo, corto: o.corto, label: "" };
-  return { key: "general", codigo: "GENERAL", corto: "GEN", label: "" };
+  if (o) return { key: o.key, label: "" };
+  return { key: "general", label: "" };
 }
 
 /** data-loc de cada botón → hero, cuerpo, cierre, flotante o menu. */
@@ -231,13 +229,43 @@ export function leerOrigen(): Origen | null {
   }
 }
 
-/** «[SPOT-IA]» y, si la visita vino de una campaña, «[G-SPOT]». */
-export function codigosWhatsApp(codigo: string, corto: string): string {
+/** Servicio dicho en una frase: «quiero cotizar un spot publicitario con IA». */
+const FRASES: Record<ServicioKey, string> = {
+  spot_ia: "un spot publicitario con IA",
+  paginas_web: "una página web",
+  eventos: "un evento o feria",
+  ecommerce: "una tienda virtual",
+  videojuegos: "un videojuego a medida",
+  google_ads: "una campaña de Google Ads",
+  seo: "posicionamiento SEO",
+  capacitacion_ia: "una capacitación en IA",
+};
+
+export const fraseServicio = (pagina: string | undefined, respaldo = ""): string => {
+  const s = servicioPor(pagina);
+  return s ? FRASES[s.key] : respaldo;
+};
+
+const PAIS_CAMPANA: Record<string, string> = { pe: "Perú", ar: "Argentina", cl: "Chile", mx: "México", co: "Colombia" };
+const RED: Record<string, string> = { G: "Google", M: "redes sociales", T: "TikTok" };
+
+/**
+ * Agrega al mensaje, en lenguaje natural, de qué anuncio vino la persona:
+ * «Vi su anuncio en Google Argentina.» El país sale del utm_campaign
+ * (spot-ia-ar-2027). Sin campaña, el mensaje no cambia.
+ * Sin emojis: wa.me convierte las banderas en «�» (probado el 22-dic-2026).
+ */
+export function conOrigen(base: string): string {
   const o = leerOrigen();
-  return `[${codigo}]${o ? ` [${o.letra}-${corto}]` : ""}`;
+  if (!o || !RED[o.letra]) return base;
+  const pais = o.campaign.toLowerCase().match(/(?:^|-)(pe|ar|cl|mx|co)(?:-|$)/)?.[1];
+  // «Vi su página web… Vi su anuncio» suena repetido: ahí cambia el verbo.
+  const verbo = /\bvi\b/i.test(base) ? "Llegué por" : "Vi";
+  const frase = `${verbo} su anuncio en ${RED[o.letra]}${pais ? `${o.letra === "M" ? " de" : ""} ${PAIS_CAMPANA[pais]}` : ""}.`;
+  return `${base}${base.includes("\n") ? "\n" : " "}${frase}`;
 }
 
-export function mensajePorDefecto(tipo: TipoWhatsApp, label: string): string {
-  if (tipo === "cotizar") return label ? `Hola, quiero cotizar ${label}.` : "Hola, quiero cotizar un proyecto.";
-  return label ? `Hola, tengo una consulta sobre ${label}.` : "Hola, tengo una consulta.";
+export function mensajePorDefecto(tipo: TipoWhatsApp, servicio: string): string {
+  if (tipo === "cotizar") return servicio ? `Hola, quiero cotizar ${servicio}.` : "Hola, quiero cotizar un proyecto.";
+  return servicio ? `Hola, tengo una consulta sobre ${servicio}.` : "Hola, tengo una consulta.";
 }
