@@ -52,6 +52,7 @@ export const CHAPTERS: Chapter[] = [
       { url: "/videos/win-huawei-naufrago.mp4", label: "Huawei × WIN · El náufrago", client: "WIN Internet · Comerciales de branding", wide: true },
       { url: "/videos/win-huawei-branding.mp4", label: "Huawei × WIN · Cobranding", client: "WIN Internet · Comerciales de branding", wide: true },
       { url: "/videos/resuelto-set-que-no-existe.mp4", label: "Comercial IA · El set que no existe", client: "Resuelto" },
+      { url: "/videos/resuelto-podria-ser-un-comercial.mp4", label: "Comercial IA · Esto podría ser un comercial", client: "Resuelto", wide: true },
       { url: "/videos/payphone-no-te-congeles.mp4", label: "Comercial IA · No te congeles", client: "Payphone", wide: true },
       // 4:3 de origen (752×560), compuesto a 16:9 con relleno desenfocado.
       { url: "/videos/corona-tsunami.mp4", label: "Comercial IA · El tsunami", client: "Corona Cero", wide: true },
@@ -71,6 +72,7 @@ export const CHAPTERS: Chapter[] = [
     title: "Video de Producto IA",
     desc: "Producto que se ve premium sin estudio: generación IA + criterio de dirección de arte.",
     pieces: [
+      { url: "/videos/hexing-cusco-medidores.mp4", label: "Video producto IA · Medidores", client: "Hexing · XII CEDELEF Cusco", wide: true },
       { url: "/videos/producto-01.mp4", label: "Video producto IA", client: "Resuelto Agency", wide: true },
       { url: "/videos/producto-02.mp4", label: "Video producto IA", client: "Resuelto Agency" },
       { url: "/videos/producto-03.mp4", label: "Video producto IA", client: "Resuelto Agency" },
@@ -201,6 +203,7 @@ export const TRADITIONAL_CHAPTERS: Chapter[] = [
     title: "Coberturas",
     desc: "Cobertura de eventos y rodajes grabada y producida de forma tradicional.",
     pieces: [
+      { url: "/videos/livoltek-exposolar-autosolar.mp4", label: "Cobertura · Entrevista AutoSolar", client: "Livoltek · ExpoSolar 2026" },
       { url: "/videos/cobertura-1002.mp4", label: "Cobertura de evento", client: "Resuelto Agency" },
       { url: "/videos/trad-coberturas-01.mp4", label: "Cobertura", client: "Resuelto Agency" },
       { url: "/videos/trad-coberturas-02.mp4", label: "Cobertura", client: "Resuelto Agency" },
