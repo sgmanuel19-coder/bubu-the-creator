@@ -2226,6 +2226,10 @@ body:has(.ics-root) .beams-bg{ display:none; }
 .pf-marca-head span{ font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--pf-muted);white-space:nowrap; }
 /* La marca con más piezas abre el capítulo y se marca en azul. */
 .pf-marca:first-child .pf-marca-head b{ color:#8fc0ff; }
+/* En celular el nombre de marca largo («WIN Internet · Comerciales de branding»)
+   no cabe en una línea: si no puede bajar, empuja el contador fuera de la
+   pantalla y el teléfono achica toda la página. */
+@media (max-width:600px){ .pf-marca-head{ flex-wrap:wrap;row-gap:4px; } .pf-marca-head b{ white-space:normal; } }
 
 .pf-marca-tiras{ display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;margin-top:14px; }
 /* Todas las miniaturas tienen el mismo ancho, sin depender del formato del video.
