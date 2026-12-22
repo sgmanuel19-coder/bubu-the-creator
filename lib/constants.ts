@@ -33,7 +33,7 @@ export const SITE = {
     eyebrow: "Done For You · B2B · Lima, Perú",
     headline: ["Instalamos tu sistema", "de contenido con IA."],
     subheadline:
-      "En 60 días tienes estrategia, producción y edición de contenido funcionando para tu empresa — 100% generado con IA, sin equipos de grabación, sin semanas de espera. El nivel visual de una producción tradicional de miles de dólares, entregado en días.",
+      "En 60 días tienes estrategia, producción y edición de contenido funcionando para tu empresa, 100% generado con IA, sin equipos de grabación, sin semanas de espera. El nivel visual de una producción tradicional de miles de dólares, entregado en días.",
     ctaPrimary: "Quiero el sistema",
     ctaSecondary: "o escríbeme directo",
     anchor: "Clientes activos: WIN Internet · Livoltek · Wellmax.",
@@ -56,8 +56,8 @@ export const SITE = {
         text: "Solo aparecen cuando hay proyecto, feria, lanzamiento o campaña. No construyen autoridad de forma sostenida. No convierten contenido en oportunidades.",
       },
       {
-        label: "Todos usan IA — pero sin criterio solo produce genérico",
-        text: "Tus competidores ya usan IA para crear contenido. El problema es que la IA sin dirección creativa produce lo mismo para todos. La diferencia no está en la herramienta — está en quién la dirige.",
+        label: "Todos usan IA, pero sin criterio solo produce genérico",
+        text: "Tus competidores ya usan IA para crear contenido. El problema es que la IA sin dirección creativa produce lo mismo para todos. La diferencia no está en la herramienta, está en quién la dirige.",
       },
     ],
     closing: "El problema no es la herramienta. Es la falta de criterio creativo detrás. IA sin dirección produce ruido. Criterio sin IA produce lento. La combinación correcta es lo que cambia cómo se percibe tu empresa.",
@@ -67,11 +67,11 @@ export const SITE = {
   about: {
     title: "Por qué estoy calificado para resolverlo",
     bio: [
-      "Pasé años dentro de las agencias donde los estándares no tienen margen para el error. Trabajé con las marcas más grandes del Perú — desde banca hasta retail — y vi de primera mano cómo la comunicación puede cambiar la percepción de un negocio por completo.",
+      "Pasé años dentro de las agencias donde los estándares no tienen margen para el error. Trabajé con las marcas más grandes del Perú (desde banca hasta retail) y vi de primera mano cómo la comunicación puede cambiar la percepción de un negocio por completo.",
       "Con el tiempo entendí que el problema real no es 'hacer contenido'. Es que la mayoría de negocios con ofertas valiosas comunican muy por debajo de lo que valen. Y cuando eso cambia, todo cambia: se ven mejor, atraen mejor cliente, convierten con menos fricción.",
-      "Hoy opero bajo RESUELTO en la intersección de cuatro disciplinas: pensamiento estratégico publicitario, producción audiovisual, IA generativa aplicada al negocio y sistemas de comunicación comercial. Y mi forma de trabajar evolucionó: hoy integro IA en cada fase del proceso de contenido —planeación, producción y postproducción— no para reemplazar el criterio, sino para explorar más rápido, producir más y elevar el nivel de cada pieza. La estrategia sigue siendo humana; la ejecución va potenciada con IA. Una combinación poco frecuente — y la que convierte tu marca en la opción obvia.",
+      "Hoy opero bajo RESUELTO en la intersección de cuatro disciplinas: pensamiento estratégico publicitario, producción audiovisual, IA generativa aplicada al negocio y sistemas de comunicación comercial. Y mi forma de trabajar evolucionó: hoy integro IA en cada fase del proceso de contenido (planeación, producción y postproducción) no para reemplazar el criterio, sino para explorar más rápido, producir más y elevar el nivel de cada pieza. La estrategia sigue siendo humana; la ejecución va potenciada con IA. Una combinación poco frecuente, y la que convierte tu marca en la opción obvia.",
     ],
-    timelineLabel: "Mi evolución — de ejecutar piezas a diseñar sistemas potenciados con IA",
+    timelineLabel: "Mi evolución: de ejecutar piezas a diseñar sistemas potenciados con IA",
     timeline: [
       {
         year: "2019",
@@ -113,7 +113,7 @@ export const SITE = {
         company: "RESUELTO",
         title: "El sistema completo, potenciado con IA",
         description:
-          "Todo lo anterior, aplicado a tu negocio e integrado con IA en cada fase: planeación, producción y postproducción de contenido. Más velocidad y más nivel — con el mismo criterio humano detrás.",
+          "Todo lo anterior, aplicado a tu negocio e integrado con IA en cada fase: planeación, producción y postproducción de contenido. Más velocidad y más nivel, con el mismo criterio humano detrás.",
       },
     ],
   },
@@ -127,7 +127,7 @@ export const SITE = {
       { value: 5, suffix: "+", label: "años en comunicación estratégica real" },
       { value: 2000, suffix: "+", label: "piezas de contenido producidas" },
       { value: 20, suffix: "+", label: "marcas y proyectos trabajados" },
-      { value: 2, suffix: "", label: "agencias globales top-tier — agencia global de disrupción y creatividad" },
+      { value: 2, suffix: "", label: "agencias globales top-tier: agencia global de disrupción y creatividad" },
     ],
     logos: [
       { name: "WIN Internet", src: null },
@@ -157,7 +157,7 @@ export const SITE = {
     paragraphs: [
       "La mayoría de empresas técnicas comunican de forma dispersa: un post cuando hay proyecto, un video cuando hay feria, un PDF cuando hay reunión. Todo por separado. Nada sostenido.",
       "El resultado es una marca que no se percibe al nivel real de lo que hace. Clientes que no entienden bien lo que ofrece. Contenido que no genera el tipo de confianza que abre oportunidades comerciales.",
-      "Un sistema audiovisual con IA cambia eso. No se trata de publicar más. Se trata de tener producción con nivel cinematográfico — generada con IA, entregada en días, a una fracción del costo de una producción tradicional — que posiciona la marca, explica lo técnico y sostiene autoridad.",
+      "Un sistema audiovisual con IA cambia eso. No se trata de publicar más. Se trata de tener producción con nivel cinematográfico (generada con IA, entregada en días, a una fracción del costo de una producción tradicional) que posiciona la marca, explica lo técnico y sostiene autoridad.",
     ],
     before: [
       "Mensajes sueltos sin dirección",
@@ -178,11 +178,11 @@ export const SITE = {
   // ── Servicios ──────────────────────────────────────────────
   services: {
     title: "La implementación",
-    subtitle: "No hacemos contenido por hacer. Construimos un sistema de contenido con IA —estrategia, producción generativa y automatización— para que tu empresa comunique con claridad, nivel y peso comercial.",
+    subtitle: "No hacemos contenido por hacer. Construimos un sistema de contenido con IA (estrategia, producción generativa y automatización) para que tu empresa comunique con claridad, nivel y peso comercial.",
 
     // ─── Escalera de 3 niveles (PricingTiers) ────────────────
     tiersTitle: "Tres formas de entrar",
-    tiersSubtitle: "Desde un video puntual hasta el sistema completo. Mismo nivel, mismo criterio — distinto alcance.",
+    tiersSubtitle: "Desde un video puntual hasta el sistema completo. Mismo nivel, mismo criterio, distinto alcance.",
     tiersAnchor: "Producción audiovisual tradicional equivalente: $5,000–$50,000 · 4–6 semanas",
     tiers: [
       {
@@ -199,7 +199,7 @@ export const SITE = {
           "Entrega en 5 días hábiles desde aprobación",
           "Dirección creativa + prompt engineering incluidos",
           "2 rondas de ajuste por video incluidas",
-          "Paquetes de 1 a 10 videos — precio por volumen",
+          "Paquetes de 1 a 10 videos, precio por volumen",
           "Formato horizontal o vertical, listo para pauta",
         ],
         comparison: "Equivalente tradicional: $3,000–$8,000 por pieza",
@@ -221,7 +221,7 @@ export const SITE = {
           "10 videos IA mensuales con dirección creativa",
           "Cerebro Creativo IA entrenado en tu marca",
           "3 posts estratégicos + 3 carruseles de autoridad",
-          "Guiones y captions con tu voz — nada genérico",
+          "Guiones y captions con tu voz, nada genérico",
           "Sin permanencia mínima forzada",
         ],
         comparison: "Equivalente tradicional: $8,000–$15,000 mensuales",
@@ -255,24 +255,24 @@ export const SITE = {
     core: {
       badge: "Audiovisual + Estrategia + IA · Done-For-You",
       name: "Sistema Audiovisual de Autoridad",
-      tagline: "Producción audiovisual tradicional: $5,000–$50,000 y semanas de espera. Con IA: el mismo nivel visual, entregado en días — a una fracción del costo.",
+      tagline: "Producción audiovisual tradicional: $5,000–$50,000 y semanas de espera. Con IA: el mismo nivel visual, entregado en días, a una fracción del costo.",
       target: "Para empresas B2B, técnicas e industriales que necesitan elevar cómo se ve y comunica su marca.",
       price: "S/ 4,500",
       priceNote: "/mes +IGV · incluye Cerebro Creativo IA",
       items: [
-        "10 videos IA mensuales — HiggsField.ai, Kling 3.0 y Seedance con dirección creativa humana",
-        "Cerebro Creativo IA — sistema entrenado en la lógica de tu marca e industria",
-        "3 posts estratégicos + 3 carruseles de autoridad — cada mes",
-        "Sin sesiones de grabación ni equipos externos — producción 100% IA",
-        "Piezas individuales disponibles sin retainer — se cotizan según proyecto",
+        "10 videos IA mensuales con HiggsField.ai, Kling 3.0 y Seedance, con dirección creativa humana",
+        "Cerebro Creativo IA: sistema entrenado en la lógica de tu marca e industria",
+        "3 posts estratégicos + 3 carruseles de autoridad, cada mes",
+        "Sin sesiones de grabación ni equipos externos, producción 100% IA",
+        "Piezas individuales disponibles sin retainer, se cotizan según proyecto",
       ],
       cta: "Quiero implementar el sistema",
 
       // ─── Contenido detallado del servicio ───────────────────
       pitch:
-        "Una producción audiovisual tradicional cuesta entre $5,000 y $50,000, requiere semanas de planificación y un equipo completo. Con IA, entregamos el mismo nivel visual en 5 días hábiles — a una fracción del costo. Tu empresa opera bien y tiene algo real que ofrecer. El problema es que la comunicación no lo refleja. Ahí entra Resuelto.",
+        "Una producción audiovisual tradicional cuesta entre $5,000 y $50,000, requiere semanas de planificación y un equipo completo. Con IA, entregamos el mismo nivel visual en 5 días hábiles, a una fracción del costo. Tu empresa opera bien y tiene algo real que ofrecer. El problema es que la comunicación no lo refleja. Ahí entra Resuelto.",
       whatItIs:
-        "Una implementación audiovisual y estratégica — 100% generada con IA — para que tu empresa se vea al nivel que opera, explique mejor lo complejo y tenga activos de comunicación reutilizables. Planifico con un Cerebro Creativo IA entrenado en tu marca, produzco con HiggsField.ai, Kling 3.0 y Seedance, y edito con herramientas asistidas por IA. Sin equipos de grabación, sin estudios, sin semanas de espera. El mismo nivel visual que una producción tradicional de $5,000–$50,000 — entregado en días y a una fracción del costo.",
+        "Una implementación audiovisual y estratégica (100% generada con IA) para que tu empresa se vea al nivel que opera, explique mejor lo complejo y tenga activos de comunicación reutilizables. Planifico con un Cerebro Creativo IA entrenado en tu marca, produzco con HiggsField.ai, Kling 3.0 y Seedance, y edito con herramientas asistidas por IA. Sin equipos de grabación, sin estudios, sin semanas de espera. El mismo nivel visual que una producción tradicional de $5,000–$50,000, entregado en días y a una fracción del costo.",
       pillars: [
         {
           num: 1,
@@ -317,20 +317,20 @@ export const SITE = {
         {
           num: 4,
           title: "Video caso / pieza principal con IA",
-          summary: "La pieza central de la empresa — generada con IA cinematográfica.",
+          summary: "La pieza central de la empresa, generada con IA cinematográfica.",
           detail: [
             "Puede tomar forma de video caso, pieza institucional o comercial",
             "Generación con IA de escenas, ambientes y secuencias a nivel publicitario",
             "Dirección creativa de cada clip: encuadre, paleta, ritmo y tono",
             "Iteraciones de prompt engineering hasta lograr calidad cinematográfica",
-            "Resultado equivalente a una producción tradicional — en días, no semanas",
+            "Resultado equivalente a una producción tradicional, en días, no semanas",
           ],
           receives: "Una pieza central capaz de elevar percepción y generar confianza antes de la primera reunión.",
         },
         {
           num: 5,
           title: "Videos de producto y marca con IA",
-          summary: "Tu producto o servicio visualizado con nivel publicitario — sin sesión de fotos ni equipo.",
+          summary: "Tu producto o servicio visualizado con nivel publicitario, sin sesión de fotos ni equipo.",
           detail: [
             "Videos de producto generados con IA a nivel comercial",
             "Visualización de servicios, procesos o conceptos técnicos",
@@ -343,7 +343,7 @@ export const SITE = {
         {
           num: 6,
           title: "Videos publicitarios para pauta",
-          summary: "Piezas diseñadas para convertir — no solo para verse bien.",
+          summary: "Piezas diseñadas para convertir, no solo para verse bien.",
           detail: [
             "Videos IA con enfoque publicitario para campañas pagadas",
             "Formatos horizontal y vertical optimizados por plataforma",
@@ -351,7 +351,7 @@ export const SITE = {
             "Entrega en 5 días hábiles desde la aprobación del concepto",
             "Costo por video: fracción de lo que costaría una producción tradicional equivalente",
           ],
-          receives: "Creativos de pauta con nivel de agencia — a velocidad y costo de IA.",
+          receives: "Creativos de pauta con nivel de agencia, a velocidad y costo de IA.",
         },
         {
           num: 7,
@@ -369,7 +369,7 @@ export const SITE = {
         {
           num: 8,
           title: "Edición integral del sistema audiovisual",
-          summary: "El material bruto se convierte en comunicación con criterio. No para decorar — para vender.",
+          summary: "El material bruto se convierte en comunicación con criterio. No para decorar, para vender.",
           detail: [
             "Selección de material y estructura de cada pieza",
             "Ritmo, consistencia visual y adaptación al objetivo de cada video",
@@ -378,7 +378,7 @@ export const SITE = {
             "Armado de piezas finales listas para uso",
             "Carruseles integrados al lenguaje visual general",
           ],
-          receives: "Contenido terminado que se siente más sólido, claro y profesional — producido en menos tiempo gracias a la IA.",
+          receives: "Contenido terminado que se siente más sólido, claro y profesional, producido en menos tiempo gracias a la IA.",
         },
         {
           num: 9,
@@ -419,19 +419,19 @@ export const SITE = {
       notIncluded: [
         "Community management o respuestas a mensajes",
         "Diseño diario o pauta gestionada",
-        "Iteraciones ilimitadas — cada ronda extra consume tokens de IA",
+        "Iteraciones ilimitadas, cada ronda extra consume tokens de IA",
         "Nuevos enfoques estratégicos después de aprobaciones previas",
         "Cambios de concepto creativo fuera del scope aprobado",
       ],
       revisionPolicy: {
         strategy: "1 ronda de ajustes al inicio sobre estrategia, enfoque y dirección de arte.",
-        videos: "Hasta 2 rondas de ajuste por video incluidas. Iteraciones adicionales generan consumo de tokens de IA — se cotizan por separado.",
+        videos: "Hasta 2 rondas de ajuste por video incluidas. Iteraciones adicionales generan consumo de tokens de IA, se cotizan por separado.",
       },
       conditions: [
-        "Producción 100% remota con IA — sin limitación geográfica",
+        "Producción 100% remota con IA, sin limitación geográfica",
         "El cliente debe designar un responsable de feedback y aprobación",
         "Retrasos en feedback o aprobación mueven el cronograma",
-        "Ajustes adicionales más allá de las 2 rondas incluidas generan consumo extra de tokens de IA — se cotizan por separado",
+        "Ajustes adicionales más allá de las 2 rondas incluidas generan consumo extra de tokens de IA, se cotizan por separado",
         "Nuevos requerimientos fuera del alcance se cotizan aparte",
       ],
       guarantee:
@@ -444,10 +444,10 @@ export const SITE = {
       target: "Empresas, startups y consultoras que quieren dejar de perder tiempo en tareas manuales y generar oportunidades de forma automática.",
       landingUrl: "/servicios",
       items: [
-        "Landing page y web con IA — diseñada y vibe-codeada para convertir",
-        "Base de datos automatizada — scraping inteligente de prospectos a escala",
-        "Prospección en frío automática — emails personalizados y masivos con IA",
-        "Superagente WhatsApp IA — atiende, agenda y vende por ti las 24 horas",
+        "Landing page y web con IA, diseñada y vibe-codeada para convertir",
+        "Base de datos automatizada: scraping inteligente de prospectos a escala",
+        "Prospección en frío automática: emails personalizados y masivos con IA",
+        "Superagente WhatsApp IA que atiende, agenda y vende por ti las 24 horas",
       ],
       cta: "Ver soluciones →",
     },
@@ -493,11 +493,11 @@ export const SITE = {
         icon: "💡",
         title: "B2B con capacidad no comunicada",
         description:
-          "Que hace cosas grandes pero todavía no se percibe así. El problema no es el valor — es cómo se ve.",
+          "Que hace cosas grandes pero todavía no se percibe así. El problema no es el valor, es cómo se ve.",
       },
     ],
     closing:
-      "No trabajamos con empresas sin capacidad de aprobar rápido ni sin presupuesto real para comunicación. Si tienes algo valioso que el mercado todavía no percibe bien — esto es para ti.",
+      "No trabajamos con empresas sin capacidad de aprobar rápido ni sin presupuesto real para comunicación. Si tienes algo valioso que el mercado todavía no percibe bien, esto es para ti.",
     notFor: [
       "Empresas sin un responsable de feedback y aprobación",
       "Equipos que no pueden aprobar rápido",
@@ -539,13 +539,13 @@ export const SITE = {
       },
       {
         number: "S5",
-        title: "Producción IA — piezas principales",
+        title: "Producción IA: piezas principales",
         description:
-          "Generación del video caso y piezas centrales con HiggsField.ai, Kling 3.0 y Seedance. Iteraciones de prompt engineering hasta lograr calidad cinematográfica. Se obtiene la pieza madre del sistema — en días, no semanas.",
+          "Generación del video caso y piezas centrales con HiggsField.ai, Kling 3.0 y Seedance. Iteraciones de prompt engineering hasta lograr calidad cinematográfica. Se obtiene la pieza madre del sistema, en días, no semanas.",
       },
       {
         number: "S6",
-        title: "Producción IA — contenido vertical y pauta",
+        title: "Producción IA: contenido vertical y pauta",
         description:
           "Generación de reels, videos de producto y piezas publicitarias con IA. Múltiples formatos y variaciones desde cada concepto. Se completa el banco visual del proyecto sin una sola sesión de grabación.",
       },
@@ -553,7 +553,7 @@ export const SITE = {
         number: "S7",
         title: "Edición y construcción con IA",
         description:
-          "Edición del video caso, reels verticales y videos con locución, asistida con IA para acelerar cortes, limpiar audio y sostener consistencia. Integración de tomas de apoyo y coherencia visual general. El material bruto se convierte en piezas con forma y nivel — en menos tiempo.",
+          "Edición del video caso, reels verticales y videos con locución, asistida con IA para acelerar cortes, limpiar audio y sostener consistencia. Integración de tomas de apoyo y coherencia visual general. El material bruto se convierte en piezas con forma y nivel, en menos tiempo.",
       },
       {
         number: "S8",
@@ -604,9 +604,9 @@ export const SITE = {
         status: "activo",
         iaCategories: ["video-producto", "ugc", "storytelling", "estrategia"],
         problem: "Marca de iluminación LED con producto técnico y catálogo amplio, pero sin un sistema de contenido que comunicara su valor ni sostuviera presencia comercial continua. El reto: producir volumen y nivel sin montar un equipo audiovisual completo.",
-        solution: "Sistema de producción 100% IA: video de producto generado con IA, UGC IA para prueba social, storytelling de marca y estrategia editorial con Cerebro Creativo entrenado en Wellmax. Todo el pipeline —idea, producción y edición— potenciado con IA y criterio humano encima.",
+        solution: "Sistema de producción 100% IA: video de producto generado con IA, UGC IA para prueba social, storytelling de marca y estrategia editorial con Cerebro Creativo entrenado en Wellmax. Todo el pipeline (idea, producción y edición) potenciado con IA y criterio humano encima.",
         result: "Cliente activo con sistema de IA completo en operación. Producción audiovisual continua sin rodajes, a una fracción del costo y tiempo de un equipo tradicional.",
-        iaRole: "Producción integral con IA: video producto, video UGC, storytelling y estrategia — todas las fases generadas y aceleradas con IA generativa.",
+        iaRole: "Producción integral con IA: video producto, video UGC, storytelling y estrategia, todas las fases generadas y aceleradas con IA generativa.",
       },
       {
         slug: "resuelto-ia",
@@ -618,7 +618,7 @@ export const SITE = {
         iaCategories: ["automatizacion", "generativo"],
         problem: "Demostrar en cabeza propia lo que vendo: sistemas de IA que producen contenido y automatizan operaciones. Mi propia marca es el laboratorio donde pruebo cada flujo antes de instalarlo en un cliente.",
         solution: "Flujos de automatización en N8N, bot de WhatsApp IA 24/7, prospección automatizada y piezas audiovisuales generadas con IA. Todo documentado y reutilizable como base para implementaciones de clientes.",
-        result: "Sistema propio en operación continua: automatizaciones, bot comercial y producción de contenido IA — la prueba viva del método RESUELTO.",
+        result: "Sistema propio en operación continua: automatizaciones, bot comercial y producción de contenido IA, la prueba viva del método RESUELTO.",
         iaRole: "IA de punta a punta: generación de contenido, automatización de procesos y orquestación de flujos con N8N.",
       },
       {
@@ -629,7 +629,7 @@ export const SITE = {
         era: "ia",
         industry: "telecom",
         iaCategories: ["estrategia", "storytelling"],
-        problem: "Mercado saturado y técnico donde las marcas hablan de velocidad pero los usuarios no entienden la diferencia real. WIN no necesitaba más contenido — necesitaba ordenar su comunicación para educar, diferenciarse y sostener confianza en el tiempo.",
+        problem: "Mercado saturado y técnico donde las marcas hablan de velocidad pero los usuarios no entienden la diferencia real. WIN no necesitaba más contenido, necesitaba ordenar su comunicación para educar, diferenciarse y sostener confianza en el tiempo.",
         solution: "+3 años de gestión integral de comunicación digital. Pilares como Winnerpedia, Q&A, trends adaptados a marca, campañas comerciales y cobertura de hitos con producción continua y narrativa consistente.",
         result: "+2.5M vistas orgánicas en TikTok por año · +99 piezas publicadas con consistencia editorial · WIN posicionada como autoridad digital en telecomunicaciones.",
         iaRole: "Planificación mensual asistida por IA: generación de ángulos editoriales, formatos y calendarios con Cerebro Creativo IA entrenado en la marca.",
@@ -641,7 +641,7 @@ export const SITE = {
         sector: "Retail Premium",
         era: "tradicional",
         industry: "retail",
-        problem: "Múltiples campañas simultáneas: nuevos productos, temporadas y activaciones especiales. El reto no era crear contenido bonito — era producir rápido sin perder el estándar premium de la marca.",
+        problem: "Múltiples campañas simultáneas: nuevos productos, temporadas y activaciones especiales. El reto no era crear contenido bonito, era producir rápido sin perder el estándar premium de la marca.",
         solution: "Sistema de producción ágil durante año y medio: lanzamientos de productos premium, campañas estacionales, comunicación orgánica + pauta, con estética limpia y alineada al nivel de marca.",
         result: "Productos que se agotaban en pocos días · Millones de vistas impulsados por pauta · +300 piezas creadas con sistemas de contenido estratégico.",
       },
@@ -664,7 +664,7 @@ export const SITE = {
         era: "ia",
         industry: "energia",
         iaCategories: ["generativo", "estrategia"],
-        problem: "Marca líder en soluciones energéticas con portafolio técnico avanzado. El reto no era visibilidad — era alinear su comunicación digital al nivel real de la marca y posicionarse como referente técnico y autoridad en el sector.",
+        problem: "Marca líder en soluciones energéticas con portafolio técnico avanzado. El reto no era visibilidad, era alinear su comunicación digital al nivel real de la marca y posicionarse como referente técnico y autoridad en el sector.",
         solution: "Video caso de su participación junto a BCP en ExpoSolar 2025, cobertura del evento y formato fake podcast. IA generativa para visualizar conceptos técnicos. Contenido diseñado para circular entre gerentes, directivos y áreas comerciales.",
         result: "Material reutilizable en presentaciones, ferias y procesos de venta · Base para apertura de nuevos mercados · Mejora sustancial en la percepción de marca en digital.",
         iaRole: "IA generativa para visualizar conceptos técnicos del sector energético y acelerar la producción de piezas B2B para ferias y ciclos de venta.",
@@ -676,7 +676,7 @@ export const SITE = {
         sector: "Entretenimiento / Cine",
         era: "tradicional",
         industry: "entretenimiento",
-        problem: "En un ecosistema saturado de estrenos, las películas compiten meses antes en redes. El reto era construir interés orgánico y narrativa de marca desde la producción — sin esperar al estreno.",
+        problem: "En un ecosistema saturado de estrenos, las películas compiten meses antes en redes. El reto era construir interés orgánico y narrativa de marca desde la producción, sin esperar al estreno.",
         solution: "Cobertura integral de rodaje: detrás de cámaras, momentos de producción, interacciones entre elenco e influencers (Philip Chujoy, Mayra Goñi, Flavia Laos). Contenido desplegado en la cuenta oficial y en las cuentas de los talentos involucrados.",
         result: "Posicionamiento del proyecto como narrativa relevante · Alto interés y conversación en redes desde la producción · Cientos de miles de vistas orgánicas · Construcción temprana de la marca de la película.",
       },
@@ -695,7 +695,7 @@ export const SITE = {
         company: "Livoltek",
       },
       {
-        text: "Resuelto es una pieza clave dentro del equipo de contenidos. Tiene la capacidad de entender exactamente lo que queremos comunicar y ejecutarlo con la precisión correcta — siempre en el timing justo. No necesitas explicarle dos veces: lo resuelve.",
+        text: "Resuelto es una pieza clave dentro del equipo de contenidos. Tiene la capacidad de entender exactamente lo que queremos comunicar y ejecutarlo con la precisión correcta, siempre en el timing justo. No necesitas explicarle dos veces: lo resuelve.",
         name: "Jefe de Contenidos",
         role: "Jefe de Contenidos",
         company: "TBWA Perú",
@@ -704,7 +704,7 @@ export const SITE = {
 
     // ── Experiencia por industria (rango de sectores) ──────────
     industriesTitle: "Experiencia que cruza industrias",
-    industriesSubtitle: "20+ marcas en 10 sectores. Retail, B2B técnico, banca, FMCG y más — el criterio se construye atravesando rubros, no repitiendo uno.",
+    industriesSubtitle: "20+ marcas en 10 sectores. Retail, B2B técnico, banca, FMCG y más: el criterio se construye atravesando rubros, no repitiendo uno.",
     industries: [
       { key: "telecom", icon: "📡", label: "Telecomunicaciones", brands: ["WIN Internet"], highlight: true },
       { key: "energia", icon: "⚡", label: "Energía / Solar", brands: ["Livoltek"], highlight: true },
@@ -720,7 +720,7 @@ export const SITE = {
 
     // ── Sistema Content IA — fases ─────────────────────────────
     systemTitle: "El sistema Content IA",
-    systemSubtitle: "No es una herramienta suelta. La IA atraviesa las cuatro fases del trabajo — el criterio sigue siendo humano; la velocidad y el nivel, potenciados.",
+    systemSubtitle: "No es una herramienta suelta. La IA atraviesa las cuatro fases del trabajo: el criterio sigue siendo humano; la velocidad y el nivel, potenciados.",
     systemClosing: "IA en cada fase. Criterio humano encima de todo.",
     system: [
       {
@@ -746,7 +746,7 @@ export const SITE = {
       {
         n: "03",
         title: "Edición / Post IA",
-        lead: "El material bruto se vuelve pieza terminada — más rápido.",
+        lead: "El material bruto se vuelve pieza terminada, más rápido.",
         points: [
           "Cortes asistidos y limpieza de audio con IA",
           "Motion, efectos y consistencia entre piezas",
@@ -768,7 +768,7 @@ export const SITE = {
 
   // ── CTA Final ─────────────────────────────────────────────
   cta: {
-    title: ["Si tu empresa tiene valor", "pero todavía no se percibe así", "— hablemos."],
+    title: ["Si tu empresa tiene valor", "pero todavía no se percibe así", "hablemos."],
     body: "No prometemos viralidad. Prometemos un sistema de comunicación instalado que convierte la complejidad de tu empresa en claridad, autoridad y oportunidades de negocio reales.",
     disclaimer: "Sin compromiso. Solo una conversación para entender si tiene sentido trabajar juntos.",
     ctaPrimary: "Quiero implementar el sistema",

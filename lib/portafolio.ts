@@ -123,7 +123,7 @@ export const CHAPTERS: Chapter[] = [
     n: "05",
     id: "content-ia",
     title: "Avatar IA",
-    desc: "Avatares generados con IA que presentan, explican y venden — una cara digital consistente para la marca, sin cámara ni actor.",
+    desc: "Avatares generados con IA que presentan, explican y venden, una cara digital consistente para la marca, sin cámara ni actor.",
     pieces: [
       { url: "/videos/avatar-1014.mp4", label: "Avatar IA", client: "Resuelto Agency", wide: true },
       { url: "/videos/avatar-01.mp4", label: "Avatar IA", client: "Resuelto Agency" },

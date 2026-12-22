@@ -165,7 +165,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
     vsl: { src: "/videos/vsl/vsl-01-google-ads.mp4", poster: "/images/vsl/vsl-01-google-ads.jpg", titulo: "El rastro del sol", duracion: "2:55" },
     oferta: "Google Ads medido hasta el WhatsApp",
     promesa:
-      "Que sepas, contacto por contacto, qué campaña lo trajo y cuánto costó — sin pagar a ciegas y sin perder el control de tu cuenta.",
+      "Que sepas, contacto por contacto, qué campaña lo trajo y cuánto costó, sin pagar a ciegas y sin perder el control de tu cuenta.",
     sin: [
       {
         miedo: "Pagar clics a ciegas",
@@ -339,7 +339,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
     vsl: { src: "/videos/vsl/vsl-02-posicionamiento-seo.mp4", poster: "/images/vsl/vsl-02-posicionamiento-seo.jpg", titulo: "El libro sin portada", duracion: "3:00" },
     oferta: "Posicionamiento para conseguir clientes, no solo visitas",
     promesa:
-      "Que aparezcas en las búsquedas que hace tu cliente antes de comprar y que esas visitas terminen en contactos — sin depender de pagar cada clic.",
+      "Que aparezcas en las búsquedas que hace tu cliente antes de comprar y que esas visitas terminen en contactos, sin depender de pagar cada clic.",
     sin: [
       {
         miedo: "Pagar cada visita para siempre",
@@ -508,7 +508,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
     vsl: { src: "/videos/vsl/vsl-03-diseno-paginas-web.mp4", poster: "/images/vsl/vsl-03-diseno-paginas-web.jpg", titulo: "La puerta pintada", duracion: "2:52" },
     oferta: "Una página web para vender, no un folleto en línea",
     promesa:
-      "Que quien busca lo que ofreces te encuentre, entienda qué haces en segundos y te escriba — sin pagar hosting por un folleto que nadie mide.",
+      "Que quien busca lo que ofreces te encuentre, entienda qué haces en segundos y te escriba, sin pagar hosting por un folleto que nadie mide.",
     sin: [
       {
         miedo: "Pagar por un folleto en línea",
@@ -692,7 +692,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
     vsl: { src: "/videos/vsl/vsl-04-tienda-virtual-v2.mp4", poster: "/images/vsl/vsl-04-tienda-virtual-v2.jpg", titulo: "El turno de las 11 p. m.", duracion: "2:45" },
     oferta: "Una tienda virtual que vende a cualquier hora",
     promesa:
-      "Que tu catálogo completo esté en línea, que Google encuentre tus productos y que cada pedido o consulta llegue con todo lo necesario para cerrar — sin depender de contestar a tiempo cada chat.",
+      "Que tu catálogo completo esté en línea, que Google encuentre tus productos y que cada pedido o consulta llegue con todo lo necesario para cerrar, sin depender de contestar a tiempo cada chat.",
     sin: [
       {
         miedo: "Mandar fotos por chat una por una",
@@ -877,7 +877,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
     vsl: { src: "/videos/vsl/vsl-05-spot-publicitario-ia.mp4", poster: "/images/vsl/vsl-05-spot-publicitario-ia.jpg", titulo: "El set vacío", duracion: "4:16" },
     oferta: "Spots dirigidos plano por plano, no generados al azar",
     promesa:
-      "Que tu marca se vea a la altura de lo que cobras, con un spot que nadie más tiene y el contenido del mes con la misma línea visual — sin rodaje, sin locación y sin esperar meses.",
+      "Que tu marca se vea a la altura de lo que cobras, con un spot que nadie más tiene y el contenido del mes con la misma línea visual, sin rodaje, sin locación y sin esperar meses.",
     sin: [
       {
         miedo: "Pagar un rodaje de cinco cifras",
@@ -1019,7 +1019,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
       },
       {
         p: "¿Sirve para empresas técnicas o industriales?",
-        r: "Sí, y ahí es donde más rinde: lo que no se puede filmar —el interior de un equipo, un corte técnico, la escala real de una obra— se genera. Livoltek es un caso.",
+        r: "Sí, y ahí es donde más rinde: lo que no se puede filmar (el interior de un equipo, un corte técnico, la escala real de una obra) se genera. Livoltek es un caso.",
       },
     ],
     relacionados: {
@@ -1054,7 +1054,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
     vsl: { src: "/videos/vsl/vsl-06-eventos-corporativos.mp4", poster: "/images/vsl/vsl-06-eventos-corporativos.jpg", titulo: "Los otros once meses", duracion: "3:34" },
     oferta: "Eventos corporativos pensados como contenido para semanas",
     promesa:
-      "Que tu feria siga trabajando después de que se apagan las luces — sin coordinar cinco proveedores y sin quedarte con una carpeta de fotos sin editar.",
+      "Que tu feria siga trabajando después de que se apagan las luces, sin coordinar cinco proveedores y sin quedarte con una carpeta de fotos sin editar.",
     sin: [
       {
         miedo: "Coordinar cinco proveedores",
@@ -1108,7 +1108,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
     noPrometemos: {
       pregunta: "¿Hacen todo con equipo propio?",
       respuesta:
-        "No siempre, y te lo decimos antes. La cobertura y el contenido son nuestros; parte de la activación —barra, mobiliario, montaje— puede ejecutarla un proveedor especializado que coordinamos nosotros.",
+        "No siempre, y te lo decimos antes. La cobertura y el contenido son nuestros; parte de la activación (barra, mobiliario, montaje) puede ejecutarla un proveedor especializado que coordinamos nosotros.",
     },
     noEsPara: "Eventos privados sin objetivo comercial ni de comunicación.",
     casos: [
@@ -1255,7 +1255,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
     vsl: { src: "/videos/vsl/vsl-07-videojuegos-a-medida.mp4", poster: "/images/vsl/vsl-07-videojuegos-a-medida.jpg", titulo: "Insert coin", duracion: "3:17" },
     oferta: "Juegos interactivos: gente que participa, no que mira",
     promesa:
-      "Que la gente se detenga en tu stand, juegue y entienda tu producto sin leer un folleto — con una pieza que vuelves a usar en la siguiente feria.",
+      "Que la gente se detenga en tu stand, juegue y entienda tu producto sin leer un folleto, con una pieza que vuelves a usar en la siguiente feria.",
     sin: [
       {
         miedo: "Perseguir a la gente con un volante",
@@ -1435,7 +1435,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
     vsl: { src: "/videos/vsl/vsl-08-capacitacion-ia.mp4", poster: "/images/vsl/vsl-08-capacitacion-ia.jpg", titulo: "El mismo molde", duracion: "3:21" },
     oferta: "Tu equipo sale con el sistema funcionando",
     promesa:
-      "Que tu equipo produzca con IA piezas que se parecen a tu marca — sin depender de un proveedor para cada pieza y sin un curso grabado que nadie termina.",
+      "Que tu equipo produzca con IA piezas que se parecen a tu marca, sin depender de un proveedor para cada pieza y sin un curso grabado que nadie termina.",
     sin: [
       {
         miedo: "Un curso grabado que nadie termina",
@@ -1478,7 +1478,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
     noPrometemos: {
       pregunta: "¿Cuatro sesiones convierten a tu equipo en productora?",
       respuesta:
-        "No. Le dan criterio, método y un sistema funcionando para producir el día a día con calidad. Las piezas de mayor exigencia —un spot para televisión, por ejemplo— siguen pidiendo dirección especializada.",
+        "No. Le dan criterio, método y un sistema funcionando para producir el día a día con calidad. Las piezas de mayor exigencia (un spot para televisión, por ejemplo) siguen pidiendo dirección especializada.",
     },
     noEsPara: "Equipos que buscan una demostración de herramientas o un certificado.",
     casos: [],
