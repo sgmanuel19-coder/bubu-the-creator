@@ -6,7 +6,7 @@ import {
   NO_SE,
   PAISES,
   PLAZOS,
-  PRESUPUESTOS,
+  presupuestosPara,
   SERVICIOS_COTIZAR,
   leerOrigen,
   servicioPor,
@@ -66,8 +66,18 @@ export default function FormularioCotizacion({ inicial }: { inicial?: string }) 
   const [enviando, setEnviando] = useState(false);
 
   const s = servicioPor(servicio);
-  const presupuesto = noSe ? NO_SE : PRESUPUESTOS[paso];
+  const pasos = presupuestosPara(s?.key);
+  const presupuesto = noSe ? NO_SE : pasos[paso];
   const p = PAISES.find((x) => x.id === pais) ?? PAISES[0];
+
+  // Cada servicio arranca en su precio mínimo: al cambiarlo se conserva el
+  // monto elegido y, si no existe en la barra nueva, hay que elegirlo otra vez.
+  function cambiarServicio(slug: string) {
+    const i = presupuestosPara(servicioPor(slug)?.key).findIndex((x) => x.id === pasos[paso].id);
+    setServicio(slug);
+    setPaso(Math.max(i, 0));
+    if (i < 0) setTocado(false);
+  }
 
   async function enviar(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -146,7 +156,7 @@ export default function FormularioCotizacion({ inicial }: { inicial?: string }) 
           name="servicio"
           required
           value={servicio}
-          onChange={(e) => setServicio(e.target.value)}
+          onChange={(e) => cambiarServicio(e.target.value)}
           className={campo}
         >
           <option value="" disabled>Elige un servicio</option>
@@ -166,7 +176,7 @@ export default function FormularioCotizacion({ inicial }: { inicial?: string }) 
             id="cz-presupuesto"
             type="range"
             min={0}
-            max={PRESUPUESTOS.length - 1}
+            max={pasos.length - 1}
             step={1}
             value={paso}
             disabled={noSe}
@@ -178,7 +188,7 @@ export default function FormularioCotizacion({ inicial }: { inicial?: string }) 
             className="mt-4 h-2 w-full cursor-pointer accent-[#1A80FF] disabled:cursor-not-allowed"
           />
           <div className="mt-2 flex justify-between text-xs text-muted/80">
-            <span>USD 1,500</span>
+            <span>{pasos[0].label}</span>
             <span>Más de USD 100,000</span>
           </div>
         </div>

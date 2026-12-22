@@ -64,8 +64,10 @@ export const cotizarHref = (pagina: string) => {
 // Barra en dólares: arranca en USD 1,500 y llega a «Más de USD 100,000»
 // (decisión de Manuel, 3-nov-2026). Los pasos crecen con el monto para que
 // la barra se pueda usar en el celular. «Aún no lo sé» = lead tibio.
+// Diseño web y Google Ads arrancan en su precio publicado (USD 350 y
+// USD 500); el resto sigue en USD 1,500.
 const PASOS_USD = [
-  1500, 2000, 2500, 3000, 4000, 5000, 6000, 7500, 10000, 12500, 15000, 20000,
+  350, 500, 750, 1000, 1200, 1500, 2000, 2500, 3000, 4000, 5000, 6000, 7500, 10000, 12500, 15000, 20000,
   25000, 30000, 40000, 50000, 60000, 75000, 100000,
 ];
 
@@ -75,6 +77,15 @@ export const PRESUPUESTOS: Presupuesto[] = [
   ...PASOS_USD.map((n) => ({ id: String(n), label: `USD ${n.toLocaleString("en-US")}` })),
   { id: "100000+", label: "Más de USD 100,000" },
 ];
+
+const MINIMO_USD: Partial<Record<ServicioKey, number>> = { paginas_web: 350, google_ads: 500 };
+const MINIMO_GENERAL = 1500;
+
+/** Pasos de la barra para un servicio, desde su precio mínimo. */
+export function presupuestosPara(key: ServicioKey | undefined): Presupuesto[] {
+  const minimo = (key && MINIMO_USD[key]) ?? MINIMO_GENERAL;
+  return PRESUPUESTOS.filter((p) => parseInt(p.id, 10) >= minimo);
+}
 
 export const NO_SE: Presupuesto = { id: "no_se", label: "Aún no lo sé" };
 
