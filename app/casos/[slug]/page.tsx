@@ -22,7 +22,7 @@ export async function generateMetadata({
   const caso = SITE.proof.cases.find((c) => c.slug === slug);
   if (!caso) return {};
   return {
-    title: `${caso.client} — Caso de Éxito · ${SITE.brandName}`,
+    title: `${caso.client} | Caso de Éxito · ${SITE.brandName}`,
     description: caso.result,
     alternates: { canonical: `https://www.resueltoagency.com/casos/${caso.slug}` },
     openGraph: {
