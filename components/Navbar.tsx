@@ -54,7 +54,7 @@ export default function Navbar({ minimal = false }: { minimal?: boolean }) {
           ? "bg-bg/88 backdrop-blur-xl border-b border-neon-green/10"
           : // Arriba de todo el menú va sobre la foto del hero. Un degradado
             // oscuro corto lo hace legible sobre fotos claras (cielo de /casos)
-            // sin tapar la imagen.
+            // sin tapar la imagen. Al hacer scroll manda el fondo sólido de abajo.
             "bg-gradient-to-b from-bg/70 via-bg/30 to-transparent"
       }`}
       style={{
