@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: `Sobre nosotros: agencia de publicidad con IA | ${SITE.brandName}`,
   description:
-    "Tres socios, un solo estándar: estrategia, producción con IA y tecnología. El criterio se forjó en Fahrenheit DDB, Quanticofilms y TBWA Perú produciendo para Wong, BCP y Cencosud.",
+    "Tres socios: estrategia, producción con IA y tecnología, con un criterio forjado en Fahrenheit DDB, Quanticofilms y TBWA Perú para Wong, BCP y Cencosud.",
   alternates: { canonical: "https://www.resueltoagency.com/sobre-mi" },
   openGraph: {
     title: `Sobre nosotros: agencia de publicidad con IA | ${SITE.brandName}`,

@@ -13,6 +13,39 @@ export function generateStaticParams() {
 }
 
 // ─── Metadata ─────────────────────────────────────────────────────────────────
+// Título y descripción para Google: la búsqueda y la cifra real del caso
+// (datos de SITE.proof.cases). Si falta un caso, se arma con cliente y sector.
+const SEO_CASO: Record<string, { title: string; description: string }> = {
+  wellmax: {
+    title: "Caso Wellmax: video de producto y UGC con IA | RESUELTO",
+    description: "Wellmax, marca de iluminación LED, produce video de producto, UGC y storytelling con IA, sin rodajes. Así funciona su sistema de contenido.",
+  },
+  "resuelto-ia": {
+    title: "Caso propio: automatización y contenido con IA | RESUELTO",
+    description: "Nuestro laboratorio: automatizaciones en N8N, bot de WhatsApp con IA y piezas audiovisuales generadas con IA, en operación continua.",
+  },
+  "win-internet": {
+    title: "Caso WIN Internet: +2.5M vistas en TikTok | RESUELTO",
+    description: "Más de 3 años con WIN Internet: +2.5M vistas orgánicas al año en TikTok y +99 piezas publicadas. Cómo se volvió autoridad digital en telecom.",
+  },
+  "wong-cencosud": {
+    title: "Caso Wong Cencosud: +300 piezas de contenido | RESUELTO",
+    description: "Año y medio de producción ágil para Wong (Cencosud): lanzamientos premium, campañas de temporada y +300 piezas de contenido con pauta.",
+  },
+  redondos: {
+    title: "Caso Redondos: campaña navideña con +2.5M vistas | RESUELTO",
+    description: "Campaña navideña de Redondos con Stefano Peschiera: +150K vistas y +5,000 comentarios en 24 horas, y +2.5M de vistas en toda la campaña.",
+  },
+  livoltek: {
+    title: "Caso Livoltek: video B2B con IA para energía | RESUELTO",
+    description: "Video caso de Livoltek en ExpoSolar 2025, cobertura del evento y fake podcast, con IA para explicar tecnología solar en ferias y ventas B2B.",
+  },
+  "manana-me-caso": {
+    title: "Caso Mañana Me Caso: redes para una película | RESUELTO",
+    description: "Cobertura del rodaje de Mañana Me Caso: detrás de cámaras con elenco e influencers y cientos de miles de vistas orgánicas en redes.",
+  },
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -21,14 +54,18 @@ export async function generateMetadata({
   const { slug } = await params;
   const caso = SITE.proof.cases.find((c) => c.slug === slug);
   if (!caso) return {};
+  const seo = SEO_CASO[caso.slug];
+  const title = seo?.title ?? `Caso ${caso.client}: ${caso.sector} | ${SITE.brandName}`;
+  const description = seo?.description ?? caso.result;
+  const url = `https://www.resueltoagency.com/casos/${caso.slug}`;
   return {
-    title: `${caso.client} | Caso de Éxito · ${SITE.brandName}`,
-    description: caso.result,
-    alternates: { canonical: `https://www.resueltoagency.com/casos/${caso.slug}` },
+    title: { absolute: title },
+    description,
+    alternates: { canonical: url },
     openGraph: {
-      title: `${caso.client} · Caso RESUELTO`,
-      description: caso.result,
-      url: `https://www.resueltoagency.com/casos/${caso.slug}`,
+      title,
+      description,
+      url,
       siteName: SITE.brandName,
       locale: "es_PE",
       type: "website",

@@ -15,7 +15,7 @@ const CAMBIOS: Record<string, Cambios> = {
     h1Acento: "productora audiovisual para empresas",
     tituloSeo: "Spot publicitario con inteligencia artificial para empresas",
     descripcionSeo:
-      "Spots con inteligencia artificial y acabado de cine, más el contenido del mes, sin set ni rodaje. Dirigidos plano por plano y entregados en semanas. Desde USD 1,500.",
+      "Spots con IA y acabado de cine, más el contenido del mes, sin set ni rodaje. Dirigidos plano por plano y entregados en semanas. Desde USD 1,500.",
     // Sin piezas con logos de marcas que no son clientes.
     mockup: {
       tipo: "reel",
