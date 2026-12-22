@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   NO_SE,
@@ -35,6 +35,33 @@ export default function FormularioCotizacion({ inicial }: { inicial?: string }) 
   const [tocado, setTocado] = useState(false);
   const [noSe, setNoSe] = useState(false);
   const [pais, setPais] = useState<string>(PAISES[0].id);
+
+  // País por zona horaria del navegador: quien llega desde Santiago, Buenos
+  // Aires, Ciudad de México o Bogotá no tiene que cambiar el +51. Si no se
+  // reconoce, queda Perú. La persona lo puede cambiar igual.
+  useEffect(() => {
+    const zona = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    const porZona: Record<string, string> = {
+      "America/Santiago": "cl",
+      "America/Bogota": "co",
+      "America/Guayaquil": "ec",
+      "America/La_Paz": "bo",
+      "America/Caracas": "ve",
+      "America/Panama": "pa",
+      "America/Costa_Rica": "cr",
+      "America/Guatemala": "gt",
+      "America/Santo_Domingo": "do",
+      "America/Montevideo": "uy",
+      "America/Asuncion": "py",
+      "Europe/Madrid": "es",
+    };
+    const id =
+      porZona[zona] ??
+      (zona.startsWith("America/Argentina/") || zona === "America/Buenos_Aires" ? "ar"
+        : /^America\/(Mexico_City|Monterrey|Merida|Cancun|Tijuana|Chihuahua|Hermosillo|Mazatlan|Bahia_Banderas|Matamoros|Ojinaga)$/.test(zona) ? "mx"
+        : "");
+    if (id && PAISES.some((x) => x.id === id)) setPais(id);
+  }, []);
   const [error, setError] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
 

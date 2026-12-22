@@ -868,9 +868,9 @@ export const DETALLE: Record<string, DetalleServicio> = {
       tipo: "reel",
       piezas: [
         { src: "/videos/comercial-12.mp4", poster: "/images/portfolio/posters/comercial-12.jpg", etiqueta: "WIN Internet" },
-        { src: "/videos/comercial-13.mp4", poster: "/images/portfolio/posters/comercial-13.jpg", etiqueta: "Pepsi" },
-        { src: "/videos/comercial-14.mp4", poster: "/images/portfolio/posters/comercial-14.jpg", etiqueta: "Lacoste" },
-        { src: "/videos/comercial-11.mp4", poster: "/images/portfolio/posters/comercial-11.jpg", etiqueta: "Red Wing" },
+        { src: "/videos/comercial-13.mp4", poster: "/images/portfolio/posters/comercial-13.jpg", etiqueta: "Pieza de autor" },
+        { src: "/videos/comercial-14.mp4", poster: "/images/portfolio/posters/comercial-14.jpg", etiqueta: "Pieza de autor" },
+        { src: "/videos/comercial-11.mp4", poster: "/images/portfolio/posters/comercial-11.jpg", etiqueta: "Pieza de autor" },
         { src: "/videos/comercial-01.mp4", poster: "/images/portfolio/posters/comercial-01.jpg", etiqueta: "Smart System Perú" },
       ],
     },

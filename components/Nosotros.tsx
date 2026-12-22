@@ -103,8 +103,8 @@ export default function Nosotros() {
           </motion.div>
 
           <h1 className="ns-h1">
-            <LineReveal delay={0.2}>¿Tienes una idea?</LineReveal>
-            <LineReveal delay={0.34}><em>Nosotros lo resolvemos.</em></LineReveal>
+            <LineReveal delay={0.2}>Agencia de</LineReveal>
+            <LineReveal delay={0.34}><em>publicidad con IA.</em></LineReveal>
           </h1>
 
           <motion.p
@@ -113,7 +113,7 @@ export default function Nosotros() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, delay: 0.65, ease: EASE }}
           >
-            Tres socios fundadores. Dirección creativa, arte IA, estrategia, eventos y sonido —
+            Tres socios fundadores. Dirección creativa, arte IA, estrategia, eventos y sonido:
             el ciclo completo de una marca, bajo un mismo techo.
           </motion.p>
         </div>

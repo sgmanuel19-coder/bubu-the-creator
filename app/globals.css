@@ -2449,6 +2449,7 @@ body:has(.ics-root) .beams-bg{ display:none; }
 .sd-hero-bajada{ margin-top:18px;max-width:560px;font-size:clamp(15px,1.3vw,17px);line-height:1.65;color:var(--sd-dim);font-weight:300; }
 .sd-hero-tags{ list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px; }
 .sd-hero-tags li{ font-family:var(--sd-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:7px 11px;border:1px solid rgba(var(--sd-a),.35);background:rgba(var(--sd-a),.06);color:var(--sd-cream); }
+.sd-hero-precio{ margin-top:16px;font-family:var(--sd-mono);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgb(var(--sd-a)); }
 .sd-hero-txt .sd-hero-cta{ margin-top:26px; }
 .sd-pz-9x16 .sd-slot-det{ display:none; }
 .sd-pz-9x16 .sd-slot-txt b{ font-size:13.5px; }

@@ -149,13 +149,14 @@ function DiferenciaServicios() {
         <div>
           <span className="hm-eyebrow">Qué hacemos y en qué somos distintos</span>
           <h2>
-            <LineReveal>Ocho servicios.</LineReveal>
-            <LineReveal delay={0.12}><span className="hm-grad">Un mismo criterio.</span></LineReveal>
+            <LineReveal>Spots con IA, páginas web</LineReveal>
+            <LineReveal delay={0.12}><span className="hm-grad">y Google Ads para empresas.</span></LineReveal>
           </h2>
         </div>
         <p>
-          Tres áreas, ocho servicios y una sola forma de trabajar: una idea dirigida con criterio,
-          medida y entregada a precio cerrado.
+          Spots publicitarios con inteligencia artificial, páginas web, Google Ads, eventos y
+          capacitación: tres áreas, ocho servicios y una sola forma de trabajar. Una idea dirigida
+          con criterio, medida y entregada a precio cerrado.
         </p>
       </div>
 
@@ -380,8 +381,8 @@ export default function Home() {
           <div>
             <span className="hm-eyebrow">Casos de éxito</span>
             <h2>
-              <LineReveal>Ideas que se vieron.</LineReveal>
-              <LineReveal delay={0.12}><span className="hm-grad">Marcas que las dirigieron.</span></LineReveal>
+              <LineReveal>Casos de spot con IA</LineReveal>
+              <LineReveal delay={0.12}><span className="hm-grad">y campañas para marcas.</span></LineReveal>
             </h2>
           </div>
           <p>Cada caso cuenta la idea, la ejecución y cómo se hizo. Elige uno de la lista para verlo.</p>
@@ -437,8 +438,8 @@ export default function Home() {
         <div className="hm-glow-cta" />
         <div className="container-base" style={{ position: "relative", zIndex: 2 }}>
           <h2>
-            <LineReveal>Tu marca merece</LineReveal>
-            <LineReveal delay={0.12}><span className="hm-grad">producir en esta era.</span></LineReveal>
+            <LineReveal>Cotiza tu spot, tu web</LineReveal>
+            <LineReveal delay={0.12}><span className="hm-grad">o tu campaña de Google Ads.</span></LineReveal>
           </h2>
           <motion.p
             initial={{ opacity: 0, y: 16 }}

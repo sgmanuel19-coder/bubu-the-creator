@@ -5,7 +5,7 @@ import { SITE } from "@/lib/constants";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: `Cotizar un proyecto — ${SITE.brandName}`,
+  title: `Cotizar un proyecto | ${SITE.brandName}`,
   description: "Pide la cotización de tu proyecto: spot con IA, página web, eventos y más. Te respondemos en el día.",
   alternates: { canonical: "https://www.resueltoagency.com/cotizar" },
 };
