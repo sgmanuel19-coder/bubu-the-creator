@@ -52,7 +52,10 @@ export default function Navbar({ minimal = false }: { minimal?: boolean }) {
           ? "bg-bg border-b border-neon-green/10"
           : scrolled
           ? "bg-bg/88 backdrop-blur-xl border-b border-neon-green/10"
-          : "bg-transparent"
+          : // Arriba de todo el menú va sobre la foto del hero. Un degradado
+            // oscuro corto lo hace legible sobre fotos claras (cielo de /casos)
+            // sin tapar la imagen.
+            "bg-gradient-to-b from-bg/70 via-bg/30 to-transparent"
       }`}
       style={{
         transform: navVisible || menuOpen ? "translateY(0)" : "translateY(-100%)",
