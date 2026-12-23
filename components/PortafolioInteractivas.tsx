@@ -7,8 +7,7 @@
 
    Para sumar un proyecto: agregar una entrada a PROYECTOS (imágenes en
    public/interactivas/). Los no vendidos van con estado "prototipo".
-   PENDIENTE (Manuel, 2026-12-21): más ejemplos B2B no vendidos; primero los
-   despliega y pasa los HTML. */
+   Las maquetas 3D por rubro (MAQUETAS) se sumaron el 2026-12-22. */
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -147,6 +146,56 @@ function ProyectoCard({ p }: { p: Proyecto }) {
   );
 }
 
+/* Maquetas 3D interactivas (prototipos, 2026-12-22). Grabadas desde la app
+   Godot que Manuel pasó en Drive ("Apps"). Video en /videos, preview en
+   /videos/preview, póster en /images/portfolio/posters (misma convención que
+   lib/portafolio.ts). Todas son prototipo: nunca presentarlas como vendidas. */
+type Maqueta = { id: string; rubro: string; nombre: string; linea: string; formato: "vertical" | "horizontal" };
+const MAQUETAS: Maqueta[] = [
+  { id: "maqueta-hotel", rubro: "Hotelería", nombre: "Hotel solar", linea: "Entras a la recepción, apagas luces y ascensores, y el consumo baja en vivo.", formato: "vertical" },
+  { id: "maqueta-supermercado", rubro: "Retail", nombre: "Supermercado", linea: "Vitrinas de frío, cajas y cargadores de autos en el estacionamiento.", formato: "vertical" },
+  { id: "maqueta-parque-solar", rubro: "Energía", nombre: "Parque solar", linea: "Apagas filas de paneles y ves cómo cae lo que se vende a la red.", formato: "vertical" },
+  { id: "maqueta-residencial", rubro: "Vivienda", nombre: "Casa conectada", linea: "TV, luces, batería y el auto cargando en la cochera.", formato: "vertical" },
+  { id: "mapa-evento-pcc", rubro: "Eventos", nombre: "Mapa interactivo de feria", linea: "Tocas un número y la cámara vuela a esa zona del evento.", formato: "horizontal" },
+  { id: "visor-modelos-3d", rubro: "Producto", nombre: "Visor de producto 3D", linea: "Giras y acercas el producto como si lo tuvieras en la mano.", formato: "horizontal" },
+];
+
+function MaquetaCard({ m }: { m: Maqueta }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    }, { threshold: 0.35 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <figure className={`pi-mq ${m.formato}`}>
+      <div className="pi-mq-media">
+        <video
+          ref={ref}
+          src={`/videos/${m.id}.mp4`}
+          poster={`/images/portfolio/posters/${m.id}.jpg`}
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-label={`${m.nombre}: recorrido de la maqueta`}
+        />
+        <span className="pi-mq-tag">Prototipo</span>
+      </div>
+      <figcaption>
+        <em>{m.rubro}</em>
+        <b>{m.nombre}</b>
+        <p>{m.linea}</p>
+      </figcaption>
+    </figure>
+  );
+}
+
 const VERTICALES = [
   { n: "01", t: "Experiencia a medida", v: "Para explicar", d: "Una app o un juego construido alrededor de tu producto. El cliente toca, arma y entiende." },
   { n: "02", t: "Juego de activación", v: "Para atraer y retener", d: "Un juego rápido con tu marca para stands y BTL. La gente se detiene, juega y se queda." },
@@ -200,6 +249,18 @@ export default function PortafolioInteractivas() {
         <span className="pf-eyebrow">Proyectos</span>
         <h3 className="pi-h3">Lo que hicimos y lo que se puede construir.</h3>
         {PROYECTOS.map((p) => <ProyectoCard key={p.id} p={p} />)}
+
+        <div className="pi-mqs">
+          <span className="pi-badge pi-badge-alt">Prototipos · Maquetas 3D interactivas</span>
+          <h4>La misma herramienta, para cualquier rubro.</h4>
+          <p>Maquetas táctiles que funcionan sin internet. El cliente toca, enciende y apaga, y ve el resultado al instante.</p>
+          <div className="pi-mq-grid">
+            {MAQUETAS.filter((m) => m.formato === "vertical").map((m) => <MaquetaCard key={m.id} m={m} />)}
+          </div>
+          <div className="pi-mq-grid pi-mq-grid-h">
+            {MAQUETAS.filter((m) => m.formato === "horizontal").map((m) => <MaquetaCard key={m.id} m={m} />)}
+          </div>
+        </div>
 
         <div className="pi-formatos">
           <b>Formatos listos para adaptar a tu marca</b>
