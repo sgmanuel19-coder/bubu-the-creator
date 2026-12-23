@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ServicioDetalle from "@/components/ServicioDetalle";
 import { SERVICIOS } from "@/lib/servicios";
+import { guiasDe } from "@/lib/guias";
 import { DETALLE, type DetalleServicio } from "@/lib/servicios-detalle";
 
 // Mono técnica de la capa de metadatos (folio, niveles, órdenes). Se carga
@@ -111,6 +112,7 @@ export default async function ServicioPage({ params }: { params: Promise<{ slug:
         total={SERVICIOS.length}
         siguiente={siguiente}
         revision={revision}
+        guias={guiasDe(s.id).map(({ slug, titulo, resumen }) => ({ slug, titulo, resumen }))}
       />
       <Footer />
     </main>

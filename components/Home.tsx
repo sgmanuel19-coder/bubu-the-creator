@@ -214,7 +214,11 @@ const PUERTAS = [
   // Academy: vive en Skool desde 2026-10 (el portal /taller se eliminó).
 ];
 
-export default function Home() {
+export default function Home({
+  guias = [],
+}: {
+  guias?: { slug: string; titulo: string; resumen: string; poster: string }[];
+}) {
   const heroRef = useRef<HTMLElement>(null);
   const metodoRef = useRef<HTMLDivElement>(null);
 
@@ -398,6 +402,28 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* ── GUÍAS: lo que se busca antes de contratar ── */}
+      {guias.length > 0 && (
+        <section className="container-base hm-section">
+          <div className="hm-section-head">
+            <h2>¿Cuánto cuesta un spot con IA o una página web?</h2>
+            <p>Escribimos guías con precios publicados, plazos y lo que conviene pedir antes de contratar.</p>
+          </div>
+          <div className="gu-lista" style={{ marginTop: 40 }}>
+            {guias.map((g) => (
+              <a key={g.slug} href={`/guias/${g.slug}`} className="gu-tarjeta">
+                <span className="gu-tarjeta-img">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={g.poster} alt="" loading="lazy" style={{ width: "100%", height: "100%" }} />
+                </span>
+                <h3>{g.titulo}</h3>
+                <p>{g.resumen}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* ── LAS PUERTAS ── */}
       <section className="hm-puertas">

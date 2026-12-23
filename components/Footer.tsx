@@ -1,5 +1,4 @@
 import { SITE } from "@/lib/constants";
-import LegalNotice from "@/components/LegalNotice";
 
 const socialLinks = [
   { label: "LinkedIn", href: SITE.links.linkedin, icon: "in" },
@@ -66,8 +65,18 @@ export default function Footer() {
           </p>
         </div>
 
-        {/* Legal — colapsado por defecto */}
-        <LegalNotice />
+        {/* Legal: el texto completo vive en /privacidad. Antes iba entero en
+            cada página y pesaba más que el contenido propio de los casos. */}
+        <nav
+          aria-label="Información legal"
+          className="mt-10 flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-3 border-t border-white/5 pt-6
+                     text-xs font-body text-muted/90 [&_a:hover]:text-cream"
+        >
+          <a href="/guias">Guías</a>
+          <a href="/privacidad">Política de Privacidad</a>
+          <a href="/privacidad#cookies">Política de Cookies</a>
+          <a href="/privacidad#terminos">Términos y Condiciones</a>
+        </nav>
       </div>
     </footer>
   );

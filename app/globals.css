@@ -2970,3 +2970,64 @@ a.sd-caso:hover .sd-caso-img img{ transform:scale(1.04); }
   .cookie-barra-btns{ width:100%; }
   .cookie-barra-btns button{ flex:1;padding:8px 10px !important; }
 }
+
+/* ══════════ GUÍAS (/guias): texto primero, una columna de lectura ══════════ */
+.gu{ max-width:760px;margin:0 auto;padding:140px 24px 96px;color:rgba(244,240,222,.82);font-size:17px;line-height:1.72; }
+.gu a{ color:var(--cream);text-decoration:underline;text-decoration-color:rgba(26,128,255,.75);text-underline-offset:4px; }
+.gu a:hover{ text-decoration-color:var(--cream); }
+.gu h1,.gu-indice h1{ color:var(--cream);font-weight:800;font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;letter-spacing:-.03em;text-wrap:balance; }
+.gu h2{ margin:56px 0 16px;color:var(--cream);font-weight:800;font-size:clamp(1.4rem,3vw,1.85rem);line-height:1.18;letter-spacing:-.02em;text-wrap:balance; }
+.gu h3{ margin:30px 0 8px;color:var(--cream);font-weight:700;font-size:1.15rem;line-height:1.35; }
+.gu section{ scroll-margin-top:100px; }
+.gu p{ margin:0 0 18px; }
+.gu section > ul,.gu section > ol{ margin:0 0 22px;padding-left:22px;list-style:disc; }
+.gu section > ol{ list-style:decimal; }
+.gu li{ margin-bottom:12px; }
+.gu li::marker{ color:var(--green); }
+.gu strong{ color:var(--cream);font-weight:700; }
+.gu-ruta{ margin-bottom:18px;font-size:14px; }
+.gu-meta{ font-size:14px;color:#B4AE98; }
+.gu .gu-meta{ margin:18px 0 28px; }
+.gu .gu-respuesta{ margin:0;color:var(--cream);font-size:1.2rem;line-height:1.6; }
+.gu-video{ margin:40px 0; }
+.gu-video > div{ aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#141209; }
+.gu-video figcaption,.gu-tabla figcaption{ margin-top:10px;font-size:14px;line-height:1.55;color:#B4AE98; }
+.gu-indice-int{ padding:22px 24px;border-radius:10px;background:var(--surface); }
+.gu-indice-int ul{ margin:12px 0 0;padding:0;list-style:none; }
+.gu-indice-int li{ margin-bottom:8px;font-size:15.5px;line-height:1.45; }
+.gu-tabla{ margin:26px 0 30px; }
+.gu-tabla table{ width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5; }
+.gu-tabla caption{ padding-bottom:12px;text-align:left;color:var(--cream);font-weight:700; }
+.gu-tabla th{ padding:10px 14px 10px 0;text-align:left;font-size:14px;font-weight:600;color:#B4AE98;border-bottom:1px solid rgba(244,240,222,.28); }
+.gu-tabla td{ padding:14px 14px 14px 0;vertical-align:top;border-bottom:1px solid rgba(244,240,222,.12); }
+.gu-tabla td:nth-child(2){ color:var(--cream);font-weight:600; }
+.gu-cta{ margin:64px 0 0;padding:32px 28px;border-radius:12px;background:linear-gradient(150deg,rgba(26,128,255,.2),rgba(26,128,255,.05)); }
+.gu-cta h2{ margin-top:0; }
+.gu-cta > div{ display:flex;flex-wrap:wrap;gap:12px;margin-top:22px; }
+.gu-cta .btn-glow,.gu-cta .btn-outline{ text-decoration:none; }
+.gu-fuentes{ margin-top:56px;font-size:15px;color:#B4AE98; }
+.gu-fuentes h2{ font-size:1.1rem;margin-bottom:12px; }
+.gu-fuentes ul,.gu-mas ul{ padding-left:20px;list-style:disc; }
+
+.gu-indice{ padding-top:150px;padding-bottom:110px; }
+.gu-indice h1{ max-width:820px; }
+.gu-bajada{ max-width:640px;margin:20px 0 52px;font-size:1.1rem;line-height:1.65;color:rgba(244,240,222,.8); }
+.gu-lista{ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px; }
+.gu-tarjeta{ display:flex;flex-direction:column;gap:12px;color:inherit;text-decoration:none; }
+.gu-tarjeta-img{ position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:var(--surface); }
+.gu-tarjeta-img img{ object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1); }
+.gu-tarjeta:hover img{ transform:scale(1.04); }
+.gu-tarjeta h2,.gu-tarjeta h3{ color:var(--cream);font-weight:700;font-size:1.25rem;line-height:1.28;letter-spacing:-.015em; }
+.gu-tarjeta:hover h2,.gu-tarjeta:hover h3{ text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:5px; }
+.gu-tarjeta p{ font-size:15.5px;line-height:1.6;color:rgba(244,240,222,.74); }
+
+@media (max-width:900px){ .gu-lista{ grid-template-columns:1fr;gap:44px; } }
+/* En celular cada fila de la tabla se lee como una ficha: sin scroll lateral. */
+@media (max-width:640px){
+  .gu{ padding-top:112px; }
+  .gu-tabla thead{ position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%); }
+  .gu-tabla table,.gu-tabla tbody,.gu-tabla tr,.gu-tabla caption{ display:block; }
+  .gu-tabla tr{ padding:14px 0;border-bottom:1px solid rgba(244,240,222,.16); }
+  .gu-tabla td{ display:block;padding:2px 0;border:0; }
+  .gu-tabla td:nth-child(3){ font-size:14px;color:#B4AE98; }
+}

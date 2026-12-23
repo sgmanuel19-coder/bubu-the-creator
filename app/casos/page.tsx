@@ -5,12 +5,12 @@ import { SITE } from "@/lib/constants";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: `Casos de spot con IA, web y Google Ads para empresas | ${SITE.brandName}`,
+  title: `Casos de spot publicitario con IA para empresas | ${SITE.brandName}`,
   description:
     "Producción con IA para Wellmax, WIN y Livoltek, y trayectoria en retail, consumo masivo y cine (Wong, Redondos, Mañana Me Caso). 20+ marcas, 5M+ vistas.",
   alternates: { canonical: "https://www.resueltoagency.com/casos" },
   openGraph: {
-    title: `Casos de spot con IA, web y Google Ads para empresas | ${SITE.brandName}`,
+    title: `Casos de spot publicitario con IA para empresas | ${SITE.brandName}`,
     description:
       "Producción con IA para Wellmax, WIN, Livoltek y marca propia + track record en retail, FMCG y entretenimiento. 20+ marcas, 5M+ vistas.",
     url: "https://www.resueltoagency.com/casos",

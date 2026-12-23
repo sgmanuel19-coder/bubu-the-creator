@@ -1,0 +1,482 @@
+// ============================================================
+// GUÍAS — CONTENIDO DE /guias/[slug]
+//
+// Una guía responde una pregunta que la gente escribe en Google antes de
+// contratar («cuánto cuesta un spot publicitario»). El texto trabaja
+// para el buscador; la prueba la pone la pieza en video de cada guía.
+//
+// Reglas (doc 72 de SEO, dic-2026):
+//   · El primer párrafo responde la pregunta completa, con cifra.
+//   · Toda cifra de terceros lleva fuente en `fuentes`, abierta y leída.
+//   · Los precios de Resuelto son los publicados en servicios-detalle.ts.
+//     Si cambian allá, se cambian aquí.
+//   · El spot se presenta SIN set ni rodaje: es el mensaje de la web, los
+//     anuncios y LinkedIn. La guía del spot no lleva país en título ni URL
+//     porque la campaña también corre en Argentina y Chile.
+//   · Solo piezas de clientes que ya están publicadas en /casos.
+// ============================================================
+
+export type Bloque =
+  | { tipo: "p"; texto: string }
+  | { tipo: "lista"; items: { t?: string; d: string }[]; orden?: boolean }
+  | { tipo: "tabla"; titulo: string; cabeza: string[]; filas: string[][]; nota?: string }
+  | { tipo: "h3"; texto: string };
+
+export type Guia = {
+  slug: string;
+  titulo: string; // H1
+  tituloSeo: string; // ≤ 60 caracteres
+  descripcion: string; // ≤ 155 caracteres
+  resumen: string; // tarjeta en /guias
+  respuesta: string; // primer párrafo: la respuesta completa
+  publicado: string; // ISO
+  actualizado: string; // ISO
+  servicio: string; // id de /servicios
+  relacionadas: string[]; // slugs de otras guías
+  video: { src: string; poster: string; titulo: string; pie: string; href: string };
+  secciones: { h2: string; bloques: Bloque[] }[];
+  faq: { p: string; r: string }[];
+  fuentes: { nombre: string; url: string; fecha: string }[];
+};
+
+export const GUIAS: Guia[] = [
+  {
+    slug: "cuanto-cuesta-un-spot-publicitario",
+    titulo: "¿Cuánto cuesta un spot publicitario con IA, sin rodaje?",
+    tituloSeo: "Cuánto cuesta un spot publicitario con IA, sin rodaje",
+    descripcion:
+      "Un spot con IA, sin set ni rodaje, parte de USD 1,500. Mira qué incluye, qué sube el precio y cuánto cuesta uno tradicional.",
+    resumen: "Desde cuánto, qué incluye, qué sube el precio y cómo se compara con un spot tradicional.",
+    respuesta:
+      "Un spot publicitario hecho con IA, sin set ni rodaje, parte de USD 1,500 más impuestos en Resuelto. Incluye la idea, el guion, la producción, el sonido y las versiones para TV y redes. Nada se graba: cada escena se crea con IA y la dirige nuestro equipo. Aparte va la pauta, que es lo que pagas para que el anuncio se vea.",
+    publicado: "2026-12-23",
+    actualizado: "2026-12-23",
+    servicio: "spot-publicitario-ia",
+    relacionadas: ["como-se-hace-un-spot-publicitario-con-ia"],
+    video: {
+      src: "/videos/comercial-07.mp4",
+      poster: "/images/portfolio/posters/comercial-07.jpg",
+      titulo: "Spot hecho con IA para WIN Internet",
+      pie: "Comercial hecho con IA para WIN Internet.",
+      href: "/casos/win-internet",
+    },
+    secciones: [
+      {
+        h2: "¿Qué incluye un spot con IA desde USD 1,500?",
+        bloques: [
+          { tipo: "p", texto: "Una pieza terminada y lista para publicarse, no un clip suelto. Esto es lo que entra:" },
+          {
+            tipo: "lista",
+            items: [
+              { t: "La idea y el guion.", d: "Qué tiene que recordar tu cliente y cómo se cuenta." },
+              { t: "El storyboard.", d: "El comercial en viñetas. Lo apruebas antes de generar la primera escena." },
+              { t: "La generación con IA.", d: "Cada escena dirigida, con el mismo personaje de principio a fin." },
+              { t: "La edición, el color y el sonido.", d: "Incluye la música y los efectos." },
+              { t: "Las versiones.", d: "Para TV, YouTube, Meta y formato vertical." },
+            ],
+          },
+        ],
+      },
+      {
+        h2: "¿Qué sube el precio de un spot con IA?",
+        bloques: [
+          {
+            tipo: "lista",
+            items: [
+              { t: "La duración.", d: "Uno de 60 segundos tiene más escenas que uno de 15." },
+              { t: "Los personajes.", d: "Mantener iguales a varios personajes en todas las escenas toma más intentos que trabajar con uno." },
+              { t: "Los diálogos a cámara.", d: "Hay que sincronizar los labios con la voz." },
+              { t: "La música y la voz.", d: "Una canción original o un locutor profesional suman al precio base." },
+            ],
+          },
+          { tipo: "p", texto: "Cuéntanos esos datos cuando pidas tu cotización y recibes una propuesta cerrada." },
+        ],
+      },
+      {
+        h2: "¿Por qué cuesta menos que un spot tradicional?",
+        bloques: [
+          {
+            tipo: "p",
+            texto:
+              "Porque no pagas lo que rodea a una filmación: cámaras, set, locación, permisos, casting ni traslados. Pagas la dirección, es decir, la idea y el criterio para que cada escena quede bien.",
+          },
+          {
+            tipo: "p",
+            texto:
+              "También cambia lo que puedes contar. Para Acceso Smart hicimos un comercial de 40 segundos con la misma escena en cuatro épocas, desde la prehistoria hasta hoy, y los mismos dos personajes. No hubo un solo día de rodaje.",
+          },
+        ],
+      },
+      {
+        h2: "¿Cuánto cuesta un spot tradicional, con rodaje?",
+        bloques: [
+          {
+            tipo: "p",
+            texto:
+              "Depende del país, de los actores y de los días de filmación. Como referencia, esto es lo que publican dos empresas en el Perú. En otro país los montos cambian:",
+          },
+          {
+            tipo: "tabla",
+            titulo: "Spot con rodaje en el Perú, precios publicados en 2026",
+            cabeza: ["Tipo de spot", "Precio", "Quién lo publica"],
+            filas: [
+              ["Spot corto de 15 a 30 segundos, con dirección creativa", "S/ 18,000 a S/ 45,000", "La Cura"],
+              ["Spot para digital, un día de rodaje y una o dos locaciones", "USD 5,000 a USD 15,000", "B.CONTENT"],
+              ["Comercial de 30 segundos para TV abierta, con talento conocido", "USD 15,000 a USD 40,000", "B.CONTENT"],
+              ["Spot premium de 30 a 60 segundos, con talento y varias locaciones", "S/ 60,000 a S/ 180,000", "La Cura"],
+              ["Spot grande, con celebridad o producción extensa", "S/ 120,000 a S/ 350,000", "La Cura"],
+            ],
+            nota: "Solo producción, sin pauta. Los precios no incluyen IGV, salvo el del spot grande, donde La Cura no dice si lo incluye. Los de La Cura son rangos que observa en el mercado, no sus tarifas.",
+          },
+        ],
+      },
+      {
+        h2: "¿Y si necesito mostrar algo real?",
+        bloques: [
+          {
+            tipo: "p",
+            texto:
+              "Un spot con IA no necesita rodaje. Si además quieres mostrar tu planta, tu equipo o el testimonio de un cliente, es un servicio aparte y también lo hacemos: vamos a grabar a donde lo necesites y completamos lo filmado con escenas hechas con IA, como el interior de una máquina o la escala de una obra. Se cotiza según el lugar.",
+          },
+        ],
+      },
+      {
+        h2: "Qué pedir antes de aceptar una cotización de spot",
+        bloques: [
+          {
+            tipo: "lista",
+            items: [
+              { d: "Un spot terminado que puedas ver, no una lista de clips." },
+              { d: "Cómo van a mantener igual a tu producto y a tu personaje en todas las escenas." },
+              { d: "El precio con partidas separadas y si incluye impuestos." },
+              { d: "Cuántas rondas de cambios entran y cuánto cuesta la siguiente." },
+              { d: "Qué versiones recibes: 30, 15 y 6 segundos, horizontal y vertical." },
+              { d: "Por cuánto tiempo y en qué medios puedes usar la imagen, la voz y la música." },
+              { d: "Las fechas de guion aprobado, primera versión y entrega final." },
+            ],
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        p: "¿Cuánto demora un spot con IA?",
+        r: "Semanas, no meses. En la primera apruebas guion, storyboard y estilo visual. La fecha de entrega va escrita en la propuesta y depende de la duración y de cuántos personajes hay.",
+      },
+      {
+        p: "¿El precio incluye la pauta en TV o redes?",
+        r: "No. Una cosa es producir el spot y otra pagar para que se vea. La pauta se contrata con el canal de televisión o se paga a Google, Meta o TikTok. Define ese monto antes de cerrar la producción.",
+      },
+      {
+        p: "¿Un spot hecho con IA se puede pasar en televisión?",
+        r: "Depende de los requisitos técnicos y de contenido de cada canal. Nosotros lo entregamos también en formato para TV. Pídele al canal sus requisitos antes de producir.",
+      },
+      {
+        p: "¿Trabajan con empresas de otros países?",
+        r: "Sí. Un spot con IA no necesita rodaje, así que se puede trabajar a distancia.",
+      },
+    ],
+    fuentes: [
+      { nombre: "La Cura, tarifas de marketing y publicidad en Perú", url: "https://lacura.pe/cifras/", fecha: "mayo de 2026" },
+      { nombre: "La Cura, cuánto cobra una productora de video en Perú", url: "https://lacura.pe/blog/cuanto-cobra-productora-video-peru/", fecha: "mayo de 2026" },
+      { nombre: "B.CONTENT, cuánto cuesta un spot publicitario en Perú", url: "https://bcontent.media/b-side/cuanto-cuesta-spot-publicitario-peru/", fecha: "septiembre de 2026" },
+    ],
+  },
+
+  {
+    slug: "cuanto-cuesta-una-pagina-web-en-peru",
+    titulo: "¿Cuánto cuesta una página web para empresas en el Perú?",
+    tituloSeo: "Cuánto cuesta una página web en Perú para empresas",
+    descripcion:
+      "Precios de landing, web corporativa y tienda virtual en el Perú, cuánto cuesta mantenerla cada año y qué pedir antes de contratar.",
+    resumen: "Landing, web corporativa o tienda: rangos publicados, costo de mantenerla y qué exigir por escrito.",
+    respuesta:
+      "Depende del tipo. En el Perú, una web de una sola página, o landing, se ofrece desde S/ 199. Una web corporativa de 5 a 8 páginas va de S/ 1,800 a S/ 6,000, y una tienda virtual con más de 100 productos parte de S/ 8,000, según lo que recopila Flama Creators. En Resuelto la landing parte de USD 350 y la web corporativa, de USD 1,200, más IGV.",
+    publicado: "2026-12-23",
+    actualizado: "2026-12-23",
+    servicio: "diseno-paginas-web",
+    relacionadas: ["cuanto-cuesta-un-spot-publicitario"],
+    video: {
+      src: "/videos/vsl/vsl-03-diseno-paginas-web.mp4",
+      poster: "/images/vsl/vsl-03-diseno-paginas-web.jpg",
+      titulo: "La puerta pintada: por qué una web no trae contactos",
+      pie: "La puerta pintada, nuestro video sobre las webs que nadie encuentra.",
+      href: "/servicios/diseno-paginas-web",
+    },
+    secciones: [
+      {
+        h2: "Precios de una página web en el Perú según el tipo",
+        bloques: [
+          {
+            tipo: "p",
+            texto:
+              "La primera pregunta no es cuánto cuesta, sino para qué la quieres. Una página para recibir anuncios, una web que presenta a la empresa y una tienda con carrito son tres proyectos distintos.",
+          },
+          {
+            tipo: "tabla",
+            titulo: "Precios publicados en 2026",
+            cabeza: ["Tipo de web", "Precio", "Quién lo publica"],
+            filas: [
+              ["Landing en paquete", "S/ 199 a S/ 950", "Flama Creators, ofertas de agencias"],
+              ["Landing de una página", "S/ 300 a S/ 1,800", "Flama Creators, guías de mercado"],
+              ["Landing de una página", "S/ 950 a S/ 1,850 más IGV", "KOM, sus planes en promoción"],
+              ["Landing para campañas, con textos y medición de contactos", "Desde USD 350 más IGV", "Resuelto, nuestro precio"],
+              ["Web corporativa de 5 a 8 páginas", "S/ 1,800 a S/ 6,000", "Flama Creators, guías de mercado"],
+              ["Web corporativa con una página por servicio", "Desde USD 1,200 más IGV", "Resuelto, nuestro precio"],
+              ["Tienda virtual de hasta 100 productos", "S/ 3,000 a S/ 8,000", "Flama Creators, guías de mercado"],
+              ["Tienda virtual de más de 100 productos", "S/ 8,000 a S/ 25,000 o más", "Flama Creators, guías de mercado"],
+            ],
+            nota: "Los precios que recopila Flama Creators no aclaran si incluyen IGV. También hay paquetes baratos de web, de S/ 300 a S/ 2,500, y de tienda, de S/ 450 a S/ 3,490. Los precios de KOM son de diciembre de 2026.",
+          },
+          {
+            tipo: "p",
+            texto:
+              "Nuestra landing no es la más barata de la tabla. Incluye los textos, el contacto por WhatsApp y formulario, la base para que Google la lea y la medición de cada contacto. Si solo necesitas una página de presentación y ya tienes los textos, un paquete más barato te alcanza.",
+          },
+        ],
+      },
+      {
+        h2: "¿Por qué dos cotizaciones de la misma web son tan distintas?",
+        bloques: [
+          { tipo: "p", texto: "Porque casi nunca cotizan lo mismo. Estas partes pueden mover mucho el monto. Revisa que estén escritas en cada propuesta." },
+          {
+            tipo: "lista",
+            items: [
+              { t: "Los textos y las fotos.", d: "¿Los pones tú o los hace la agencia? Si nadie lo aclara, la web se queda esperando tu contenido." },
+              { t: "Plantilla o diseño propio.", d: "Una plantilla sale más rápido y más barata. El problema aparece cuando necesitas algo que la plantilla no trae." },
+              { t: "Lo que Google necesita.", d: "Una página por servicio, títulos con lo que busca tu cliente, y buena velocidad. Conviene decidirlo antes de construir, porque cambiarlo después puede obligar a rehacer páginas." },
+              { t: "La medición.", d: "Saber qué visita terminó en un WhatsApp o en un formulario. Sin eso no sabes si la web sirve." },
+              { t: "Las conexiones.", d: "Los pagos en línea, las reservas, el enlace con tu sistema de ventas o un segundo idioma suelen cotizarse aparte, salvo que el paquete los incluya. Flama Creators calcula entre S/ 800 y S/ 1,500 por conectar el servicio que procesa los pagos con tarjeta." },
+            ],
+          },
+        ],
+      },
+      {
+        h2: "¿Cuánto cuesta mantener una página web al año?",
+        bloques: [
+          {
+            tipo: "p",
+            texto:
+              "Hay un gasto fijo que conviene preguntar antes de firmar: el dominio, que es tu dirección en internet, y el hosting, que es donde vive la web. KOM, por ejemplo, cobra S/ 350 más IGV al año por renovar los dos en sus landing, junto con el certificado de seguridad, el que pone el candado en el navegador.",
+          },
+          {
+            tipo: "p",
+            texto:
+              "El mantenimiento es otra cosa: actualizaciones, copias de seguridad y cambios de contenido. Flama Creators lo ubica entre S/ 200 y S/ 600 al mes para una web corporativa y entre S/ 300 y S/ 800 para una tienda. Si tu web cambia poco, quizá no necesitas pagarlo todos los meses. Pregunta cuánto cuesta un cambio suelto.",
+          },
+        ],
+      },
+      {
+        h2: "¿Landing page o web corporativa?",
+        bloques: [
+          {
+            tipo: "tabla",
+            titulo: "Cuál te sirve según tu caso",
+            cabeza: ["Tu situación", "Lo que te conviene"],
+            filas: [
+              ["Vas a poner anuncios para un solo servicio", "Landing"],
+              ["Quieres probar una oferta antes de invertir más", "Landing"],
+              ["Vendes varios servicios y quieres salir en Google por cada uno", "Web corporativa"],
+              ["Tus clientes te revisan antes de aprobarte como proveedor", "Web corporativa"],
+              ["Tienes catálogo y quieres cobrar o cotizar en línea", "Tienda virtual"],
+            ],
+          },
+          {
+            tipo: "p",
+            texto: "Si dudas entre las dos primeras, empieza por la landing. Una web corporativa bien hecha puede sumarla después como una página más.",
+          },
+        ],
+      },
+      {
+        h2: "Qué pedir por escrito antes de contratar tu página web",
+        bloques: [
+          {
+            tipo: "lista",
+            items: [
+              { d: "Que el dominio quede a nombre de tu empresa. Si queda a nombre del proveedor, cambiarte puede complicarse." },
+              { d: "Los accesos al hosting, al panel y a Google Analytics desde el primer día." },
+              { d: "Cuánto cuesta renovar el segundo año." },
+              { d: "Quién escribe los textos y cuántas rondas de cambios entran." },
+              { d: "La velocidad en celular, medida con PageSpeed, que es una herramienta gratuita de Google." },
+              { d: "Un cronograma con la fecha de cada etapa, incluida la de tus textos y fotos." },
+            ],
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        p: "¿Puedo hacer mi página web gratis?",
+        r: "Sí, con un creador de páginas y una plantilla. Es buena opción si estás probando una idea. Cuando la web tiene que traer clientes o respaldar una venta grande, vas a querer medir los contactos y tener una página por servicio. Revisa que el creador y la plantilla que elijas lo permitan.",
+      },
+      {
+        p: "¿Mi web va a salir en Google apenas se publique?",
+        r: "No de inmediato. Google primero la encuentra y la registra, y llegar a los primeros resultados suele tardar meses, según tu competencia y tu contenido. Si necesitas contactos pronto, puedes sumar anuncios de Google mientras tanto, que se pagan aparte.",
+      },
+      {
+        p: "¿Cuánto demora hacer una página web?",
+        r: "Depende del tipo de sitio y, sobre todo, de quién prepara textos y fotos. En Resuelto la primera semana es para aprobar la estrategia, y antes de empezar recibes un cronograma con la fecha de cada etapa.",
+      },
+      {
+        p: "¿Cuánto cuesta una tienda virtual en el Perú?",
+        r: "Flama Creators ubica una tienda de hasta 100 productos entre S/ 3,000 y S/ 8,000, y desde S/ 8,000 si el catálogo es más grande. A eso se suman la comisión de quien procesa los pagos con tarjeta y el trabajo de subir los productos al catálogo.",
+      },
+    ],
+    fuentes: [
+      { nombre: "Flama Creators, cuánto cuesta una página web en Lima", url: "https://flamacreators.com/cuanto-cuesta-pagina-web-lima", fecha: "actualizado en septiembre de 2026, con precios leídos en diciembre" },
+      { nombre: "KOM, cuánto cuesta una landing page en Perú", url: "https://kom.pe/cuanto-cuesta-una-landing-page-en-peru/", fecha: "diciembre de 2026" },
+    ],
+  },
+
+  {
+    slug: "como-se-hace-un-spot-publicitario-con-ia",
+    titulo: "¿Cómo se hace un spot publicitario con inteligencia artificial?",
+    tituloSeo: "Cómo hacer un spot publicitario con IA, paso a paso",
+    descripcion:
+      "Los cinco pasos de un spot con IA, qué herramienta sirve para cada parte, cuánto demora, cuándo no basta y qué pide YouTube.",
+    resumen: "Los cinco pasos, qué herramienta sirve para cada parte y cuándo no basta con la IA.",
+    respuesta:
+      "Un spot con IA se hace sin set ni rodaje, en cinco pasos: la idea y el guion, el storyboard (el comercial dibujado en viñetas), la generación de cada toma, o escena corta, con IA, la edición con color y sonido, y las versiones para cada canal. Lleva semanas, y en Resuelto parte de USD 1,500 más IGV. La herramienta importa menos de lo que parece: lo que más se nota es si cada toma se dibujó antes de generar la primera imagen.",
+    publicado: "2026-12-23",
+    actualizado: "2026-12-23",
+    servicio: "spot-publicitario-ia",
+    relacionadas: ["cuanto-cuesta-un-spot-publicitario"],
+    video: {
+      src: "/videos/resuelto-set-que-no-existe.mp4",
+      poster: "/images/portfolio/posters/resuelto-set-que-no-existe.jpg",
+      titulo: "El set que no existe, comercial de Resuelto hecho con IA",
+      pie: "El set que no existe, un comercial nuestro hecho con IA.",
+      href: "/casos",
+    },
+    secciones: [
+      {
+        h2: "Los cinco pasos para hacer un spot publicitario con IA",
+        bloques: [
+          { tipo: "h3", texto: "1. La idea y el guion" },
+          {
+            tipo: "p",
+            texto:
+              "Todo empieza con una frase: qué tiene que recordar quien lo vea. De ahí sale el guion, segundo a segundo. En 30 segundos entra una sola idea. Si tu guion tiene tres, tienes tres spots.",
+          },
+          { tipo: "h3", texto: "2. El storyboard, toma por toma" },
+          {
+            tipo: "p",
+            texto:
+              "Cada toma del comercial se arma como imagen fija, con la luz, qué hace el personaje y dónde aparece el producto. También se decide el estilo visual. En esta etapa cambiar algo es rápido. Después obliga a rehacer tomas.",
+          },
+          { tipo: "h3", texto: "3. La generación con IA" },
+          {
+            tipo: "p",
+            texto:
+              "Cada toma se genera por separado y se repite hasta que calza con la anterior: la misma cara, la misma ropa, el mismo producto. En nuestros spots suele ser la parte más larga. La IA cambia detalles entre una toma y otra, y un logo deformado basta para arruinar la pieza.",
+          },
+          { tipo: "h3", texto: "4. La edición, el color y el sonido" },
+          {
+            tipo: "p",
+            texto:
+              "Aquí deja de parecer una suma de clips. Se ajusta el ritmo, se iguala el color entre tomas y se construye el sonido: ambiente, efectos, música y locución. Mira un comercial sin sonido y vas a notar cuánto aporta.",
+          },
+          { tipo: "h3", texto: "5. Las versiones para cada canal" },
+          {
+            tipo: "p",
+            texto:
+              "El mismo spot sale en horizontal para TV y YouTube, y en vertical para reels y TikTok. Lo mejor es pensarlo desde el storyboard: si una toma se arma solo para horizontal, al pasarla a vertical puede cortar la cara del personaje.",
+          },
+        ],
+      },
+      {
+        h2: "¿Qué IA es mejor para hacer anuncios publicitarios?",
+        bloques: [
+          { tipo: "p", texto: "Ninguna hace todo bien. En un spot nuestro trabajan varias a la vez, y la lista cambia cada pocos meses." },
+          {
+            tipo: "tabla",
+            titulo: "Herramientas que usamos y para qué",
+            cabeza: ["Parte del spot", "Herramientas"],
+            filas: [
+              ["Imágenes fijas de cada toma", "Nano Banana Pro"],
+              ["Poner esas imágenes en movimiento", "Kling 3.0, Seedance 2.0, Higgsfield"],
+              ["Voz y locución", "ElevenLabs"],
+              ["Personas virtuales que hablan a cámara", "HeyGen"],
+              ["Música", "Suno"],
+              ["Edición y color", "DaVinci Resolve, CapCut Pro"],
+            ],
+            nota: "Antes de usar una pieza en publicidad, revisa que el plan de cada herramienta permita el uso comercial.",
+          },
+        ],
+      },
+      {
+        h2: "¿Cuánto demora y cuánto cuesta un spot con IA?",
+        bloques: [
+          {
+            tipo: "p",
+            texto:
+              "Se mide en semanas. En la primera apruebas guion, storyboard y estilo visual. El resto depende de la duración, de cuántos personajes hay y de si hablan a cámara, porque sincronizar los labios con la voz toma más intentos.",
+          },
+          {
+            tipo: "p",
+            texto: "En Resuelto un spot con IA parte de USD 1,500 más IGV. En la guía de precios ves qué incluye y cómo se compara con un spot tradicional.",
+          },
+        ],
+      },
+      {
+        h2: "¿Cuándo no basta con la IA?",
+        bloques: [
+          {
+            tipo: "lista",
+            items: [
+              { t: "Cuando lo que vende es una persona real.", d: "El testimonio de un cliente o la palabra de tu gerente se graban, y también lo hacemos. Una cara inventada diciendo que confía en ti hace lo contrario de lo que buscas." },
+              { t: "Cuando el producto tiene que verse exacto.", d: "Un plato de tu carta o el acabado de un mueble. Ahí conviene fotografiar el producto real y usar IA solo para el entorno." },
+              { t: "Cuando todavía no hay idea.", d: "Generar es rápido y por eso tienta empezar por ahí. Sin guion vas a tener muchas imágenes bonitas y ningún spot." },
+            ],
+          },
+        ],
+      },
+      {
+        h2: "¿Hay que avisar que un video fue hecho con IA?",
+        bloques: [
+          {
+            tipo: "p",
+            texto:
+              "En YouTube, sí, cuando el contenido parece real. La plataforma exige avisar si un video muestra una escena realista que no ocurrió, y tiene una opción para marcarlo al subirlo. No lo pide para contenido claramente irreal ni para retoques menores. Si lo vas a usar como anuncio pagado, revisa también las políticas de anuncios de cada plataforma, que pueden ser distintas.",
+          },
+          {
+            tipo: "p",
+            texto: "En nuestros spots te decimos siempre qué parte es generada y qué parte es real.",
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        p: "¿Puedo hacer yo mismo un spot con IA?",
+        r: "Sí, y es buena forma de probar una idea para redes. Se complica cuando necesitas el mismo personaje en diez tomas, tu logo intacto y un sonido que acompañe. Si vas a pagar para difundirlo, calcula antes cuántas horas de trabajo te va a costar.",
+      },
+      {
+        p: "¿Se nota que un spot fue hecho con IA?",
+        r: "Se nota cuando no hubo dirección: caras que cambian, manos raras, tomas que no se conectan. Se nota mucho menos cuando hay guion, storyboard y una edición cuidada.",
+      },
+      {
+        p: "¿Sirve la IA para el video de un producto industrial?",
+        r: "Sí, sobre todo para mostrar lo que una cámara no puede: el interior de un equipo, un corte técnico o cómo encajan las partes de un sistema. Lo técnico lo tiene que revisar alguien de tu empresa antes de publicar.",
+      },
+    ],
+    fuentes: [
+      { nombre: "Ayuda de YouTube, cómo divulgar el uso de contenido alterado o generado por IA", url: "https://support.google.com/youtube/answer/14328491?hl=es-419", fecha: "consultado en diciembre de 2026" },
+    ],
+  },
+];
+
+export const guiaPor = (slug: string) => GUIAS.find((g) => g.slug === slug);
+export const guiasDe = (servicio: string) => GUIAS.filter((g) => g.servicio === servicio);
+
+/** Minutos de lectura, a 200 palabras por minuto. */
+export function minutosDe(g: Guia): number {
+  const n = JSON.stringify([g.respuesta, g.secciones, g.faq]).split(/\s+/).length;
+  return Math.max(2, Math.round(n / 200));
+}
+
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+export function fechaLarga(iso: string): string {
+  const [a, m, d] = iso.split("-").map(Number);
+  return `${d} de ${MESES[m - 1]} de ${a}`;
+}
