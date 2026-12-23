@@ -5,7 +5,7 @@ import { SITE } from "@/lib/constants";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: `Servicios de marketing y publicidad con IA en Lima | ${SITE.brandName}`,
+  title: { absolute: "Servicios de marketing y publicidad con IA en Lima" },
   description:
     "Google Ads, SEO, páginas web, tiendas virtuales, spots con IA, eventos corporativos, videojuegos a medida y capacitación en IA para empresas en Lima.",
   alternates: { canonical: "https://www.resueltoagency.com/servicios" },
