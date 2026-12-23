@@ -6,6 +6,8 @@ import { SITE } from "@/lib/constants";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FinalCTA from "@/components/FinalCTA";
+import { SERVICIOS } from "@/lib/servicios";
+import { jsonLd } from "@/lib/jsonld";
 
 // ─── Static params ────────────────────────────────────────────────────────────
 export function generateStaticParams() {
@@ -44,6 +46,36 @@ const SEO_CASO: Record<string, { title: string; description: string }> = {
     title: "Caso Mañana Me Caso: redes para una película | RESUELTO",
     description: "Cobertura del rodaje de Mañana Me Caso: detrás de cámaras con elenco e influencers y cientos de miles de vistas orgánicas en redes.",
   },
+};
+
+// Remate del H1: qué se hizo, con las palabras con las que se busca. El nombre
+// del cliente solo («Wellmax») no le dice nada a Google ni a quien no lo conoce.
+const H1_CASO: Record<string, string> = {
+  wellmax: "video de producto y UGC con IA",
+  "resuelto-ia": "automatización y contenido con IA",
+  "win-internet": "contenido para TikTok con +2.5M vistas al año",
+  "wong-cencosud": "+300 piezas de contenido para retail",
+  redondos: "campaña navideña con +2.5M vistas",
+  livoltek: "video B2B con IA para energía solar",
+  "manana-me-caso": "redes sociales para una película",
+};
+
+// Video del caso ya publicado en la portada (CasosReel).
+const VIDEO_CASO: Record<string, string> = {
+  wellmax: "/videos/casos/wellmax",
+  "win-internet": "/videos/casos/win-huawei",
+  livoltek: "/videos/casos/livoltek-hexing",
+};
+
+// Servicios que intervinieron, para enlazar cada caso con su página.
+const SERVICIOS_CASO: Record<string, string[]> = {
+  wellmax: ["spot-publicitario-ia"],
+  "resuelto-ia": ["spot-publicitario-ia", "capacitacion-ia"],
+  "win-internet": ["spot-publicitario-ia"],
+  "wong-cencosud": ["spot-publicitario-ia"],
+  redondos: ["spot-publicitario-ia"],
+  livoltek: ["spot-publicitario-ia", "eventos-corporativos"],
+  "manana-me-caso": ["spot-publicitario-ia", "eventos-corporativos"],
 };
 
 export async function generateMetadata({
@@ -98,8 +130,36 @@ export default async function CasoPage({
   const accentRgb = isGreen ? "26,128,255" : "77,159,255";
   const accentHex = isGreen ? "#1A80FF" : "#4D9FFF";
 
+  const video = VIDEO_CASO[caso.slug];
+  const servicios = (SERVICIOS_CASO[caso.slug] ?? [])
+    .map((id) => SERVICIOS.find((s) => s.id === id))
+    .filter((s) => s !== undefined);
+  const BASE = "https://www.resueltoagency.com";
+  const datos = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      name: SEO_CASO[caso.slug]?.title.replace(" | RESUELTO", "") ?? caso.client,
+      description: SEO_CASO[caso.slug]?.description ?? caso.result,
+      url: `${BASE}/casos/${caso.slug}`,
+      image: encodeURI(`${BASE}${video ? `${video}.jpg` : caso.image}`),
+      inLanguage: "es-PE",
+      creator: { "@type": "Organization", "@id": `${BASE}/#organization`, name: "Resuelto" },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Inicio", item: BASE },
+        { "@type": "ListItem", position: 2, name: "Portafolio", item: `${BASE}/casos` },
+        { "@type": "ListItem", position: 3, name: caso.client, item: `${BASE}/casos/${caso.slug}` },
+      ],
+    },
+  ];
+
   return (
     <main className="relative overflow-hidden">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(datos) }} />
       <Navbar />
 
       {/* ── Hero ── */}
@@ -116,7 +176,7 @@ export default async function CasoPage({
           <div className="flex items-center gap-2 mb-8">
             <Link
               href="/casos"
-              className="font-display text-[0.68rem] tracking-widest uppercase text-muted hover:text-cream transition-colors"
+              className="inline-flex items-center font-display text-[0.68rem] tracking-widest uppercase text-muted hover:text-cream transition-colors"
             >
               ← Portafolio
             </Link>
@@ -153,6 +213,12 @@ export default async function CasoPage({
                 style={{ fontSize: "clamp(2.2rem, 5vw, 4.2rem)" }}
               >
                 {caso.client}
+                {H1_CASO[caso.slug] && <span className="sr-only">: </span>}
+                {H1_CASO[caso.slug] && (
+                  <span className="mt-4 block text-[0.45em] font-bold leading-[1.2] tracking-tight" style={{ color: accentHex }}>
+                    {H1_CASO[caso.slug]}
+                  </span>
+                )}
               </h1>
 
               <p className="font-body text-muted text-base lg:text-lg leading-relaxed max-w-xl mb-5">
@@ -176,19 +242,31 @@ export default async function CasoPage({
             <div
               className="relative rounded-2xl overflow-hidden border"
               style={{
-                aspectRatio: "16/9",
+                aspectRatio: video ? "4/3" : "16/9",
                 borderColor: `rgba(${accentRgb},0.2)`,
                 background: `rgba(${accentRgb},0.03)`,
               }}
             >
-              <Image
-                src={caso.image}
-                alt={caso.client}
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 50vw"
-                priority
-              />
+              {video ? (
+                <video
+                  src={`${video}.mp4`}
+                  poster={`${video}.jpg`}
+                  controls
+                  playsInline
+                  preload="none"
+                  className="absolute inset-0 h-full w-full object-cover"
+                  aria-label={`Video del caso ${caso.client}`}
+                />
+              ) : (
+                <Image
+                  src={caso.image}
+                  alt={`Piezas producidas para ${caso.client}`}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  priority
+                />
+              )}
               {/* Accent line top */}
               <div
                 className="absolute top-0 left-0 right-0 h-px z-10"
@@ -281,6 +359,25 @@ export default async function CasoPage({
           )}
         </div>
       </section>
+
+      {/* ── Servicios del caso ── */}
+      {servicios.length > 0 && (
+        <section className="pb-14">
+          <div className="container-base">
+            <h2 className="font-display text-2xl font-extrabold tracking-tight text-cream mb-5">Servicios de este caso</h2>
+            <ul className="space-y-3">
+              {servicios.map((s) => (
+                <li key={s.id} className="font-body text-muted leading-relaxed">
+                  <Link href={`/servicios/${s.id}`} className="font-semibold text-cream underline decoration-[#1A80FF] underline-offset-4">
+                    {s.title}
+                  </Link>
+                  : {s.tagline}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* ── Back nav ── */}
       <section className="pb-10">
