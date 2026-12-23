@@ -308,6 +308,7 @@ export default function ServicioDetalle({
   siguiente,
   revision,
   exterior = false,
+  guias = [],
 }: {
   s: Servicio;
   d: DetalleServicio;
@@ -316,6 +317,9 @@ export default function ServicioDetalle({
   revision: boolean;
   /** Página para pauta fuera del Perú (/lp): sin botón para llamar al número de Lima. */
   exterior?: boolean;
+  /** Guías de /guias que hablan de este servicio. Llegan ya recortadas desde el
+      servidor: importar lib/guias aquí metería todos los textos en el JS. */
+  guias?: { slug: string; titulo: string; resumen: string }[];
 }) {
   const raiz = useRef<HTMLDivElement>(null);
   const rail = useRef<HTMLElement>(null);
@@ -833,6 +837,31 @@ export default function ServicioDetalle({
                   <b>{r.title}</b>
                   <p>{r.tagline}</p>
                   <span className="sd-rel-go">Ver el servicio →</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* ── Guías que responden lo que se busca antes de contratar ── */}
+        {guias.length > 0 && (
+          <div className="sd-rel" style={{ marginTop: 72 }}>
+            <div className="sd-rel-head" data-reveal>
+              <span className="sd-label">Guías</span>
+              <h3 className="sd-h3">Antes de cotizar, lee esto</h3>
+            </div>
+            <div className="sd-rel-grid">
+              {guias.map((g, k) => (
+                <Link
+                  key={g.slug}
+                  href={`/guias/${g.slug}`}
+                  className="sd-rel-card"
+                  data-reveal
+                  style={{ "--d": `${k * 110}ms`, "--rel": s.accentRgb } as React.CSSProperties}
+                >
+                  <b>{g.titulo}</b>
+                  <p>{g.resumen}</p>
+                  <span className="sd-rel-go">Leer la guía →</span>
                 </Link>
               ))}
             </div>

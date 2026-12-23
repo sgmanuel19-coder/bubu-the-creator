@@ -118,21 +118,10 @@ export function PrivacidadContenido() {
   );
 }
 
-export default function LegalNotice() {
+/** Cookies y términos: se usan en las landings y en /privacidad. */
+export function CookiesContenido() {
   return (
-    <div className="mt-10">
-      <p className="text-[0.65rem] uppercase tracking-[0.2em] font-body text-muted/40 mb-1">
-        Información legal
-      </p>
-
-      <LegalBlock title="Política de Privacidad">
-        <PrivacidadContenido />
-        <p>
-          <a href="/privacidad">Ver la política completa en su propia página</a>
-        </p>
-      </LegalBlock>
-
-      <LegalBlock title="Política de Cookies">
+    <>
         <p>
           Usamos cookies y tecnologías similares para que el sitio funcione, recordar
           tus preferencias y medir el rendimiento de nuestras campañas.
@@ -166,9 +155,13 @@ export default function LegalNotice() {
           eliminar cookies desde la configuración de tu navegador, aunque algunas
           funciones podrían dejar de operar correctamente.
         </p>
-      </LegalBlock>
+    </>
+  );
+}
 
-      <LegalBlock title="Términos y Condiciones">
+export function TerminosContenido() {
+  return (
+    <>
         <p>
           <strong>Contenido del sitio.</strong> La información publicada tiene fines
           informativos y comerciales. Los textos, videos, imágenes, marcas y materiales
@@ -200,6 +193,30 @@ export default function LegalNotice() {
           peruana. Cualquier controversia se someterá a los jueces y tribunales de
           Lima, Perú.
         </p>
+    </>
+  );
+}
+
+export default function LegalNotice() {
+  return (
+    <div className="mt-10">
+      <p className="text-[0.65rem] uppercase tracking-[0.2em] font-body text-muted/40 mb-1">
+        Información legal
+      </p>
+
+      <LegalBlock title="Política de Privacidad">
+        <PrivacidadContenido />
+        <p>
+          <a href="/privacidad">Ver la política completa en su propia página</a>
+        </p>
+      </LegalBlock>
+
+      <LegalBlock title="Política de Cookies">
+        <CookiesContenido />
+      </LegalBlock>
+
+      <LegalBlock title="Términos y Condiciones">
+        <TerminosContenido />
       </LegalBlock>
 
       <p className="pt-3 border-t border-white/5 text-[0.65rem] font-body text-muted/40">

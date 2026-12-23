@@ -12,6 +12,7 @@ const navLinks = [
   { label: "Sobre nosotros", href: "/sobre-mi" },
   { label: "Portafolio", href: "/casos" },
   { label: "Servicios", href: "/servicios" },
+  { label: "Guías", href: "/guias" },
   // Academy: vive en Skool desde 2026-10 (el portal /taller se eliminó).
   // La noticIA (/noticias) se eliminó el 2026-12-21: redirige a /.
 ];
