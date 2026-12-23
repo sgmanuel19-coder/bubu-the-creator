@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import dynamic from "next/dynamic";
 import Navbar from "@/components/Navbar";
 import HomeContent from "@/components/Home";
+import { GUIAS } from "@/lib/guias";
 
 const Footer = dynamic(() => import("@/components/Footer"));
 
@@ -14,7 +15,7 @@ const webPageSchema = {
   "name": "RESUELTO | Agencia de marketing y publicidad con IA en Lima",
   "description": "RESUELTO es una agencia y consultora de publicidad impulsada con IA en Lima, Perú: spots y contenido de marca, eventos y ferias, páginas web, tiendas virtuales, Google Ads, SEO, videojuegos a medida y capacitación en IA, dirigidos con 7+ años de criterio en agencias globales. Clientes activos: WIN Internet, Livoltek, Wellmax.",
   "inLanguage": "es-PE",
-  "dateModified": "2026-10-29",
+  "dateModified": "2026-12-23",
   "isPartOf": { "@id": "https://www.resueltoagency.com/#website" },
   "publisher": { "@id": "https://www.resueltoagency.com/#organization" },
 };
@@ -59,7 +60,9 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
       />
       <Navbar />
-      <HomeContent />
+      <HomeContent
+        guias={GUIAS.map(({ slug, titulo, resumen, video }) => ({ slug, titulo, resumen, poster: video.poster }))}
+      />
       <Footer />
     </main>
   );
