@@ -135,7 +135,7 @@ const AREA_DIFERENCIA: Record<AreaId, string> = {
 const CONSTANTES = [
   { n: "1", t: "Criterio antes que herramienta" },
   { n: "2", t: "Lo medimos y lo cerramos en precio" },
-  { n: "3", t: "Semanas, no meses" },
+  { n: "3", t: "Fecha de entrega por escrito" },
 ];
 
 // Una sola línea —el criterio— atraviesa la sección y de ella cuelgan las
@@ -275,8 +275,8 @@ export default function Home({
           >
             <strong>7+ años de criterio en agencias globales</strong>, con IA en todo lo que hacemos:
             spots y contenido de marca, eventos y ferias, páginas web y tiendas virtuales, Google Ads
-            y SEO, videojuegos a medida y capacitación para tu equipo. Entregado en semanas, con
-            precio cerrado.
+            y SEO, videojuegos a medida y capacitación para tu equipo. Con precio cerrado y
+            fecha de entrega por escrito.
           </motion.p>
 
         </motion.div>
@@ -368,7 +368,7 @@ export default function Home({
         <div className="hm-kinetic-row hm-kinetic-b">
           {[0, 1].map((r) => (
             <span key={r}>
-              {["Semanas, no meses", "Cero logística", "Criterio humano", "Generación 4K"].map((t) => (
+              {["Fecha de entrega por escrito", "Cero logística", "Criterio humano", "Generación 4K"].map((t) => (
                 <span className="hm-kinetic-item hm-kinetic-solid" key={`${r}-${t}`}>{t}<i>✦</i></span>
               ))}
             </span>
