@@ -8,6 +8,9 @@ const BASE = 'https://www.resueltoagency.com';
 // Fecha real del último cambio de contenido de cada grupo. Google deja de
 // creer en un lastmod que no se mueve o que se mueve sin cambios: actualizar
 // solo cuando cambie el texto de esas páginas.
+// Servicios con texto nuevo el 24-dic-2026.
+const SERVICIOS_24_DIC = ['posicionamiento-seo', 'diseno-paginas-web', 'spot-publicitario-ia', 'eventos-corporativos'];
+
 const EDITADO = {
   inicio: '2026-12-23',
   servicios: '2026-12-23',
@@ -47,7 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // ── Una página por servicio: oferta, portafolio y paquetes ──────────────
   const servicios: MetadataRoute.Sitemap = SERVICIOS.map((sv) => ({
     url: `${BASE}/servicios/${sv.id}`,
-    lastModified: new Date(EDITADO.servicios),
+    lastModified: new Date(SERVICIOS_24_DIC.includes(sv.id) ? '2026-12-24' : EDITADO.servicios),
     changeFrequency: 'monthly' as const,
     priority: 0.8,
   }));
@@ -84,9 +87,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/casos`,
-      lastModified: new Date(EDITADO.casos),
+      lastModified: new Date('2026-12-24'),
       changeFrequency: 'monthly',
       priority: 0.8,
+    },
+    {
+      url: `${BASE}/casos/andet-solar`,
+      lastModified: new Date('2026-12-24'),
+      changeFrequency: 'monthly',
+      priority: 0.6,
     },
     ...casos,
     ...servicios,

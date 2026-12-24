@@ -1,5 +1,6 @@
 import { SERVICIOS } from "@/lib/servicios";
 import { DETALLE } from "@/lib/servicios-detalle";
+import { DETALLE as DETALLE_NUEVO } from "@/lib/nuevos/servicios-detalle";
 import { OG_SIZE, tarjetaOg } from "@/lib/og-tarjeta";
 
 // Vista previa al compartir cada servicio. Sin este archivo la página
@@ -14,7 +15,7 @@ export function generateStaticParams() {
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const d = DETALLE[slug];
+  const d = DETALLE_NUEVO[slug] ?? DETALLE[slug];
   const titulo = d ? `${d.h1} ${d.h1Acento}` : "Servicios de RESUELTO";
   return tarjetaOg({
     eyebrow: "RESUELTO · Servicio",

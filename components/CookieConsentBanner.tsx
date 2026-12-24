@@ -75,8 +75,13 @@ export default function CookieConsentBanner() {
           lineHeight: 1.5,
         }}
       >
-        Usamos cookies de análisis para medir las visitas y mejorar la
-        experiencia.{' '}
+        <span className="cookie-barra-corta">
+          Cookies de análisis y, si aceptas, de publicidad.
+        </span>
+        <span className="cookie-barra-larga">
+          Usamos cookies de análisis para medir las visitas y mejorar la
+          experiencia.
+        </span>{' '}
         <span className="cookie-barra-extra" style={{ color: 'rgba(248,248,242,0.4)' }}>
           Las de publicidad (Google Ads y Meta) solo se activan si aceptas.
           «Solo necesarias» apaga también las de análisis.

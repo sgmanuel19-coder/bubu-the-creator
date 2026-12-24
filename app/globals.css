@@ -643,6 +643,7 @@ body {
 .pf-sub{ max-width:520px;margin-top:26px;color:var(--pf-cream-dim);font-size:16px;line-height:1.65;font-weight:300;text-shadow:0 2px 16px rgba(0,0,0,.6); }
 .pf-sub strong{ color:var(--pf-cream);font-weight:500; }
 .pf-stats{ display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(244,240,222,.14);border-top:1px solid rgba(244,240,222,.14);border-bottom:1px solid rgba(244,240,222,.14);margin-top:52px;backdrop-filter:blur(6px); }
+.pf-stats-3{ grid-template-columns:repeat(3,1fr); }
 .pf-stats div{ background:rgba(13,12,8,.55);padding:22px 24px; }
 .pf-stats b{ display:block;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--pf-cream); }
 .pf-stats span{ font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--pf-muted); }
@@ -924,7 +925,7 @@ body {
   .pf-hero-video-mode{ min-height:78vh;padding:60px 0 40px; }
   .pf-gal-grid{ grid-template-columns:repeat(3,1fr);gap:10px; }
   .pf-testi-grid{ grid-template-columns:1fr; }
-  .pf-stats{ grid-template-columns:repeat(2,1fr); }
+  .pf-stats:not(.pf-stats-3){ grid-template-columns:repeat(2,1fr); }
 }
 @media (max-width:560px){
   .pf-gal-grid{ grid-template-columns:repeat(2,1fr); }
@@ -934,6 +935,7 @@ body {
   .pf-hero-video-mode{ min-height:auto;padding:56px 0 32px; }
   .pf-h1{ font-size:clamp(2.3rem,11vw,3.2rem); }
   .pf-stats{ grid-template-columns:1fr 1fr; }
+  .pf-stats-3{ grid-template-columns:1fr; }
   .pf-stats div{ padding:16px 14px; }
 }
 @media (prefers-reduced-motion:reduce){ .pf-marquee-inner{ animation:none; } }
@@ -2059,7 +2061,7 @@ body:has(.ics-root) .beams-bg{ display:none; }
 .pf-scale-pill.open i::after{ opacity:0; }
 .pf-scale-pill.open i::before{ background:#8fc0ff; }
 @media (max-width:620px){
-  .pf-scale-pill{ flex-wrap:wrap;justify-content:center;gap:6px 10px;padding:10px 15px; }
+  .pf-scale-pill{ max-width:100%;flex-shrink:1;flex-wrap:wrap;justify-content:center;gap:6px 10px;padding:10px 15px; }
   .pf-scale-hint{ gap:12px; }
 }
 
@@ -2362,6 +2364,7 @@ body:has(.ics-root) .beams-bg{ display:none; }
    barra lisa y "II" en contorno se leía como dos rectángulos, no como número. */
 .sd-act-num{ font-family:var(--sd-mono);font-weight:500;font-size:clamp(96px,14vw,200px);line-height:.76;letter-spacing:-.09em;color:transparent;-webkit-text-stroke:1.2px rgba(var(--sd-a),.7); }
 .sd-act-head h2{ font-family:var(--sd-disp);font-weight:800;font-size:clamp(2.3rem,5.2vw,4.4rem);letter-spacing:-.04em;line-height:.95;margin:12px 0;color:var(--sd-cream); }
+.sd-nuevo .sd-act-head h2{ font-family:var(--sd-disp);font-weight:800;font-size:clamp(1.75rem,3.7vw,3.1rem);letter-spacing:-.035em;line-height:1.04;margin:12px 0;color:var(--sd-cream);text-wrap:balance; }
 .sd-act-head p{ color:var(--sd-muted);font-size:15.5px;max-width:520px;line-height:1.55; }
 .sd-ruler{ position:absolute;left:0;right:0;bottom:-10px;height:9px;background:repeating-linear-gradient(90deg,var(--sd-line2) 0 1px,transparent 1px 22px);-webkit-mask-image:linear-gradient(90deg,#000 30%,transparent);mask-image:linear-gradient(90deg,#000 30%,transparent); }
 
@@ -2613,6 +2616,13 @@ body:has(.ics-root) .beams-bg{ display:none; }
 .sd-pz-9x16 .sd-slot-det{ display:none; }
 .sd-pz-9x16 .sd-slot-txt b{ font-size:13.5px; }
 .sd-caso-pub{ padding:44px 40px; }
+.sd-marcas{ display:flex;flex-wrap:wrap;gap:28px 64px;margin-top:34px; }
+.sd-marcas-grupo ul{ display:flex;flex-wrap:wrap;align-items:center;gap:18px 36px;margin-top:16px;padding:0;list-style:none; }
+.sd-marcas-grupo img{ height:30px;width:auto;max-width:100%; }
+.sd-marcas-grupo b{ font-size:26px;line-height:30px;letter-spacing:-.01em;color:var(--sd-cream); }
+.sd-caso-mas{ margin-top:26px; }
+.sd-caso-mas p{ max-width:62ch; }
+.sd-caso-mas .sd-gal-more{ margin-top:14px; }
 .sd-caso-pub .sd-gal-more{ align-self:flex-start;margin-top:14px; }
 .sd-lidera{ display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:30px;padding-top:20px;border-top:1px solid var(--sd-line); }
 .sd-lider{ display:inline-flex;align-items:center;gap:10px; }
@@ -2983,12 +2993,18 @@ a.sd-caso:hover .sd-caso-img img{ transform:scale(1.04); }
 }
 
 /* ── Banner de cookies compacto en móvil: no debe tapar la primera pantalla ── */
+.cookie-barra-corta{ display:none; }
 @media (max-width:640px){
-  .cookie-barra{ padding:10px 16px !important;gap:8px !important; }
-  .cookie-barra-txt{ font-size:.72rem !important; }
-  .cookie-barra-extra{ display:none; }
-  .cookie-barra-btns{ width:100%; }
-  .cookie-barra-btns button{ flex:1;padding:8px 10px !important; }
+  .cookie-barra{ padding:8px 12px !important;gap:10px !important;flex-wrap:nowrap !important; }
+  .cookie-barra-txt{ font-size:.69rem !important;line-height:1.35 !important; }
+  .cookie-barra-extra,.cookie-barra-larga{ display:none; }
+  .cookie-barra-corta{ display:inline; }
+  .cookie-barra-btns{ gap:6px !important; }
+  .cookie-barra-btns button{ padding:10px 9px !important;font-size:.72rem !important;white-space:nowrap; }
+  /* «Cotizar» debe verse completo en la primera visita, con el aviso puesto. */
+  .sd-hero .sd-crumbs,.sd-hero .sd-hero-tags{ display:none; }
+  .sd-hero .sd-hero-reveal{ padding-top:84px; }
+  .sd-hero .sd-hero-txt .sd-hero-cta{ margin-top:18px; }
 }
 
 /* ══════════ GUÍAS (/guias): texto primero, una columna de lectura ══════════ */

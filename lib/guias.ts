@@ -161,7 +161,7 @@ export const GUIAS: Guia[] = [
     faq: [
       {
         p: "¿Cuánto demora un spot con IA?",
-        r: "Semanas, no meses. En la primera apruebas guion, storyboard y estilo visual. La fecha de entrega va escrita en la propuesta y depende de la duración y de cuántos personajes hay.",
+        r: "Depende de la cantidad de piezas. Primero apruebas guion, storyboard y estilo visual. En Resuelto, la fecha de entrega va por escrito en la propuesta.",
       },
       {
         p: "¿El precio incluye la pauta en TV o redes?",
@@ -410,7 +410,7 @@ export const GUIAS: Guia[] = [
           {
             tipo: "p",
             texto:
-              "Se mide en semanas. En la primera apruebas guion, storyboard y estilo visual. El resto depende de la duración, de cuántos personajes hay y de si hablan a cámara, porque sincronizar los labios con la voz toma más intentos.",
+              "Depende de la cantidad de piezas, de la duración, de cuántos personajes hay y de si hablan a cámara, porque sincronizar los labios con la voz toma más intentos. Primero apruebas guion, storyboard y estilo visual, y en Resuelto la fecha de entrega va por escrito en la propuesta.",
           },
           {
             tipo: "p",

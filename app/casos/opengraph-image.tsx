@@ -31,7 +31,7 @@ export default function Image() {
               textTransform: "uppercase",
             }}
           >
-            RESUELTO · Portafolio
+            RESUELTO · Casos
           </div>
           <div
             style={{
@@ -42,7 +42,7 @@ export default function Image() {
               maxWidth: 980,
             }}
           >
-            Producción real. IA integrada.
+            Casos de spot con IA y campañas
           </div>
           <div
             style={{
@@ -53,8 +53,8 @@ export default function Image() {
               maxWidth: 900,
             }}
           >
-            Wellmax · WIN · Livoltek + track record en retail, FMCG y
-            entretenimiento. 20+ marcas, 5M+ vistas.
+            WIN, Livoltek y Wellmax con IA. Wong y Redondos, trayectoria del
+            equipo.
           </div>
         </div>
 
