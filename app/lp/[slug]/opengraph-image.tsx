@@ -1,4 +1,5 @@
 import { SLUGS_EXTERIOR, detalleExterior } from "@/lib/servicios-exterior";
+import { detalleExterior as detalleNuevo } from "@/lib/nuevos/servicios-exterior";
 import { OG_SIZE, tarjetaOg } from "@/lib/og-tarjeta";
 
 // Vista previa al compartir las páginas de la pauta fuera del Perú.
@@ -12,7 +13,7 @@ export function generateStaticParams() {
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const d = detalleExterior(slug);
+  const d = detalleNuevo(slug) ?? detalleExterior(slug);
   return tarjetaOg({
     eyebrow: "RESUELTO · Agencia con IA",
     titulo: d ? `${d.h1} ${d.h1Acento}` : "RESUELTO",
