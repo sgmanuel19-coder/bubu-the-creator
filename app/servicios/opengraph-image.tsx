@@ -43,7 +43,7 @@ export default function Image() {
             }}
           >
             Contenido con IA para empresas B2B. El nivel de una producción
-            tradicional, en días.
+            tradicional, sin set ni rodaje.
           </div>
           <div
             style={{

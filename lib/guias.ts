@@ -336,7 +336,7 @@ export const GUIAS: Guia[] = [
       "Los cinco pasos de un spot con IA, qué herramienta sirve para cada parte, cuánto demora, cuándo no basta y qué pide YouTube.",
     resumen: "Los cinco pasos, qué herramienta sirve para cada parte y cuándo no basta con la IA.",
     respuesta:
-      "Un spot con IA se hace sin set ni rodaje, en cinco pasos: la idea y el guion, el storyboard (el comercial dibujado en viñetas), la generación de cada toma, o escena corta, con IA, la edición con color y sonido, y las versiones para cada canal. Lleva semanas, y en Resuelto parte de USD 1,500 más IGV. La herramienta importa menos de lo que parece: lo que más se nota es si cada toma se dibujó antes de generar la primera imagen.",
+      "Un spot con IA se hace sin set ni rodaje, en cinco pasos: la idea y el guion, el storyboard (el comercial dibujado en viñetas), la generación de cada toma, o escena corta, con IA, la edición con color y sonido, y las versiones para cada canal. En Resuelto parte de USD 1,500 más IGV, y la fecha de entrega va por escrito en la propuesta. La herramienta importa menos de lo que parece: lo que más se nota es si cada toma se dibujó antes de generar la primera imagen.",
     publicado: "2026-12-23",
     actualizado: "2026-12-23",
     servicio: "spot-publicitario-ia",

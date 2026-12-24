@@ -23,7 +23,7 @@ const webPageSchema = {
 export const metadata: Metadata = {
   // Doc 12 de SEO: título ≤ 60 sin la marca y descripción ≤ 155.
   title: { absolute: "Agencia de marketing y publicidad con IA en Lima" },
-  description: "Spots y contenido con IA, eventos y ferias, páginas web, tiendas virtuales, Google Ads y SEO para empresas en Lima. Precio cerrado y entrega en semanas.",
+  description: "Spots y contenido con IA, eventos y ferias, páginas web, tiendas virtuales, Google Ads y SEO para empresas en Lima. Precio cerrado y fecha por escrito.",
   keywords: [
     "agencia de marketing y publicidad con IA",
     "agencia de publicidad Lima",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "RESUELTO | Agencia de marketing y publicidad con IA en Lima",
-    description: "Spots y contenido con IA, eventos y ferias, páginas web, tiendas virtuales, Google Ads y SEO para empresas en Lima. Precio cerrado y entrega en semanas.",
+    description: "Spots y contenido con IA, eventos y ferias, páginas web, tiendas virtuales, Google Ads y SEO para empresas en Lima. Precio cerrado y fecha por escrito.",
     url: "https://www.resueltoagency.com",
   },
 };

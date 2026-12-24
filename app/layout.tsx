@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: `${SITE.brandName} | Agencia de marketing y publicidad con IA en Lima`,
   description:
-    "Spots y contenido con IA, eventos y ferias, páginas web, tiendas virtuales, Google Ads y SEO para empresas en Lima. Precio cerrado y entrega en semanas.",
+    "Spots y contenido con IA, eventos y ferias, páginas web, tiendas virtuales, Google Ads y SEO para empresas en Lima. Precio cerrado y fecha por escrito.",
   keywords: [
     "creación de contenido con IA",
     "videos con IA para empresas",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
   creator: SITE.brandName,
   openGraph: {
     title: `${SITE.brandName} | Agencia de marketing y publicidad con IA en Lima`,
-    description: "Spots y contenido con IA, eventos y ferias, páginas web, tiendas virtuales, Google Ads y SEO para empresas en Lima. Precio cerrado y entrega en semanas.",
+    description: "Spots y contenido con IA, eventos y ferias, páginas web, tiendas virtuales, Google Ads y SEO para empresas en Lima. Precio cerrado y fecha por escrito.",
     url: BASE_URL,
     siteName: SITE.brandName,
     type: "website",
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: `${SITE.brandName} | Agencia de marketing y publicidad con IA en Lima`,
-    description: "Spots y contenido con IA, eventos y ferias, páginas web, tiendas virtuales, Google Ads y SEO para empresas en Lima. Precio cerrado y entrega en semanas.",
+    description: "Spots y contenido con IA, eventos y ferias, páginas web, tiendas virtuales, Google Ads y SEO para empresas en Lima. Precio cerrado y fecha por escrito.",
     images: ["/opengraph-image"],
   },
   verification: {
