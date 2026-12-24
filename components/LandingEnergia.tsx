@@ -532,7 +532,7 @@ export default function LandingEnergia() {
           <Head
             n="01 · El sistema"
             title="Dos bloques, todos los meses."
-            sub="Uno construye tu autoridad todo el año. El otro convierte cada feria y cada obra en material que usas la misma semana."
+            sub="Uno construye tu autoridad todo el año. El otro convierte cada feria y cada obra en material para tu equipo comercial."
           />
 
           <div className="grid gap-5 lg:grid-cols-2">
