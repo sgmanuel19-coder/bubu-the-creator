@@ -1,18 +1,18 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import Portafolio from "@/components/Portafolio";
-import { SITE } from "@/lib/constants";
+import Portafolio from "@/components/nuevos/Portafolio";
+import { SITE } from "@/lib/nuevos/constants";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: `Casos de spot publicitario con IA para empresas | ${SITE.brandName}`,
+  title: `Casos de WIN, Livoltek y Wellmax | ${SITE.brandName}`,
   description:
-    "Producción con IA para Wellmax, WIN y Livoltek, y trayectoria en retail, consumo masivo y cine (Wong, Redondos, Mañana Me Caso). 20+ marcas, 5M+ vistas.",
+    "Videos y contenido con IA para WIN, Livoltek y Wellmax, y campañas anteriores del equipo para Wong y Redondos. Mira las piezas y lee cada caso.",
   alternates: { canonical: "https://www.resueltoagency.com/casos" },
   openGraph: {
-    title: `Casos de spot publicitario con IA para empresas | ${SITE.brandName}`,
+    title: `Casos de WIN, Livoltek y Wellmax | ${SITE.brandName}`,
     description:
-      "Producción con IA para Wellmax, WIN, Livoltek y marca propia + track record en retail, FMCG y entretenimiento. 20+ marcas, 5M+ vistas.",
+      "Videos y contenido con IA para WIN, Livoltek y Wellmax, y campañas anteriores del equipo para Wong y Redondos. Mira las piezas y lee cada caso.",
     url: "https://www.resueltoagency.com/casos",
   },
 };
