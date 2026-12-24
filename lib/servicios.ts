@@ -214,7 +214,7 @@ export const SERVICIOS: Servicio[] = [
     desc: "Producimos el spot y el contenido del mes con el mismo criterio de dirección. El comercial se dirige plano por plano (guion, storyboard, shot list, consistencia de personaje) y el contenido mensual sale de esa misma línea visual, así que todo se reconoce como tu marca. La diferencia entre un video hecho con IA y un comercial es la dirección, y eso es lo que ponemos.",
     resultado: [
       "Lo que no se puede filmar, visto: procesos internos, escalas y lugares imposibles",
-      "Un comercial en semanas, sin rodaje, locación ni casting",
+      "Un comercial sin actores ni locación, con la fecha de entrega por escrito",
       "El contenido del mes con la misma línea visual del spot",
       "Una pieza que tu equipo comercial usa también en la sala de ventas",
     ],
