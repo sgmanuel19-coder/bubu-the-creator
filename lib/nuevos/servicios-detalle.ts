@@ -457,7 +457,7 @@ const PROPIOS: Record<string, DetalleServicio> = {
       },
     ],
     pruebaPublica: {
-      texto: "También puedes entrar a las webs de Livoltek Perú, Grimm Store, Circuito Media y ROCOL4, y ver siete diseños más, de una ferretería a una pastelería. La web que estás leyendo también la hicimos nosotros.",
+      texto: "También puedes entrar a las webs de Grimm Store, Circuito Media y ROCOL4, y a la de Livoltek Perú, un trabajo previo de nuestro equipo. Hay siete diseños más, de una ferretería a una pastelería. La web que estás leyendo también la hicimos nosotros.",
       href: "/casos?portafolio=web",
       cta: "Ver todas las páginas web",
     },
