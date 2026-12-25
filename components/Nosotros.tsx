@@ -14,19 +14,29 @@ function waLink(msg: string): string {
 function LineReveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   return (
     <motion.span
-      style={{ display: "block", overflow: "hidden" }}
+      style={{ display: "block" }}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-60px" }}
     >
       <motion.span
         style={{ display: "block" }}
-        variants={{ hidden: { y: "110%" }, visible: { y: "0%" } }}
+        variants={{ hidden: { y: 18 }, visible: { y: 0 } }}
         transition={{ duration: 1, delay, ease: EASE }}
       >
         {children}
       </motion.span>
     </motion.span>
+  );
+}
+
+/* Línea del título principal. La animación vive en CSS (.lg-linea) y no en JavaScript:
+   así el título se ve desde la primera pintura, aunque el resto todavía cargue. */
+function LineaTitulo({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
+  return (
+    <span className="lg-linea" style={{ ["--lg-d" as string]: `${delay}s` }}>
+      <span>{children}</span>
+    </span>
   );
 }
 
@@ -36,7 +46,7 @@ function SocioFicha({ s, index }: { s: Socio; index: number }) {
     <motion.article
       className="ns-ficha"
       style={{ ["--ns-a" as string]: s.accentRgb }}
-      initial={{ opacity: 0, y: 26 }}
+      initial={{ y: 26 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-70px" }}
       transition={{ duration: 0.7, delay: index * 0.1, ease: EASE }}
@@ -72,8 +82,18 @@ function SocioFicha({ s, index }: { s: Socio; index: number }) {
           ))}
         </p>
         <p className="ns-ficha-bio">{s.bio}</p>
+        {s.equipo && (
+          <div className="ns-ficha-marcas">
+            <span className="lbl">También en {s.equipo.empresa}</span>
+            {s.equipo.logo && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img className="ns-ficha-logo" src={s.equipo.logo} alt={`Logo de ${s.equipo.empresa}`} width={621} height={85} loading="lazy" />
+            )}
+            <p>{s.equipo.texto}</p>
+          </div>
+        )}
         <div className="ns-ficha-marcas">
-          <span className="lbl">Marcas & proyectos</span>
+          <span className="lbl">Marcas con las que ha trabajado, en Resuelto y antes</span>
           <p>{s.marcas}</p>
         </div>
       </div>
@@ -89,33 +109,30 @@ export default function Nosotros() {
         <span className="ns-hero-cross ns-cross-1" aria-hidden="true">+</span>
         <span className="ns-hero-cross ns-cross-2" aria-hidden="true">+</span>
         <div className="container-base" style={{ position: "relative", zIndex: 2 }}>
-          <motion.div
-            className="ns-meta-row"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
+          <div
+            className="ns-meta-row lg-entra"
+            style={{ ["--lg-d" as string]: "0.05s" }}
           >
             <span>Resuelto Agency</span>
             <span className="dash" aria-hidden="true" />
             <span>Sobre nosotros</span>
             <span className="dash" aria-hidden="true" />
-            <span>Lima, Perú</span>
-          </motion.div>
+            <span>Equipo</span>
+          </div>
 
           <h1 className="ns-h1">
-            <LineReveal delay={0.2}>Agencia de</LineReveal>
-            <LineReveal delay={0.34}><em>publicidad con IA.</em></LineReveal>
+            <LineaTitulo delay={0.05}>Agencia de marketing y publicidad con IA</LineaTitulo>{" "}
+            <LineaTitulo delay={0.14}><em>que une estrategia, creatividad y datos</em></LineaTitulo>
           </h1>
 
-          <motion.p
-            className="ns-sub"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.65, ease: EASE }}
+          <p
+            className="ns-sub lg-entra"
+            style={{ ["--lg-d" as string]: "0.33s" }}
           >
-            Tres socios fundadores. Dirección creativa, arte IA, estrategia, eventos y sonido:
-            el ciclo completo de una marca, bajo un mismo techo.
-          </motion.p>
+            Somos una agencia de marketing y publicidad con IA. Ayudamos a empresas de energía, tecnología y consumo
+            a explicar lo que venden y llegar a más clientes, con spots, páginas web, campañas, coberturas de eventos
+            y videojuegos. Un mismo equipo hace la estrategia, produce las piezas y te explica los resultados.
+          </p>
         </div>
       </header>
 
@@ -123,14 +140,14 @@ export default function Nosotros() {
       <section className="container-base ns-section">
         <div className="ns-manifiesto">
           <div className="ns-manifiesto-side">
-            <span className="ns-label">Por qué existimos</span>
+            <span className="ns-label">Con quién trabajamos</span>
           </div>
           <div className="ns-manifiesto-text">
             {MANIFIESTO.map((p, i) => (
               <motion.p
                 key={i}
                 className={i === 0 ? "lead" : ""}
-                initial={{ opacity: 0, y: 22 }}
+                initial={{ y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-70px" }}
                 transition={{ duration: 0.7, delay: i * 0.12, ease: EASE }}
@@ -147,8 +164,8 @@ export default function Nosotros() {
         <div className="ns-equipo-head">
           <span className="ns-label">Los socios fundadores</span>
           <h2>
-            <LineReveal>El equipo detrás</LineReveal>
-            <LineReveal delay={0.1}>de cada entrega.</LineReveal>
+            <LineReveal>Un creativo, un director de arte</LineReveal>{" "}
+            <LineReveal delay={0.1}>y un estratega dirigen tu marketing y publicidad con IA</LineReveal>
           </h2>
         </div>
 
@@ -161,21 +178,18 @@ export default function Nosotros() {
       <section className="container-base ns-cta">
         <span className="ns-label">Siguiente paso</span>
         <h2>
-          <LineReveal>Cuéntanos tu idea.</LineReveal>
+          <LineReveal>Cuéntanos tu objetivo y preparamos el plan estratégico de tu marca</LineReveal>
         </h2>
-        <motion.a
-          className="ns-cta-link"
-          href={waLink("¡Hola! Tengo una idea y quiero conversarla con Resuelto.")}
-          data-loc="cierre"
-          target="_blank"
-          rel="noopener noreferrer"
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.25, ease: EASE }}
-        >
-          Hablemos por WhatsApp <i aria-hidden="true">→</i>
-        </motion.a>
+        <div className="hm-cta-row">
+          <a className="hm-btn" href="/cotizar">Cotizar →</a>
+          <a className="hm-btn-outline" href={waLink("¡Hola! Tengo una idea y quiero conversarla con Resuelto.")} data-loc="cierre" target="_blank" rel="noopener noreferrer">
+            Hablemos por WhatsApp
+          </a>
+        </div>
+        <p className="mt-8 font-body text-muted">
+          Te respondemos en 1 día hábil. Mientras tanto, mira <a href="/casos" className="text-cream underline decoration-[#1A80FF] underline-offset-4">nuestros trabajos</a>
+          {" "}y <a href="/servicios" className="text-cream underline decoration-[#1A80FF] underline-offset-4">los ocho servicios</a>.
+        </p>
       </section>
     </div>
   );

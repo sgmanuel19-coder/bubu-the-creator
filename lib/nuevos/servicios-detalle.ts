@@ -27,6 +27,8 @@
 // sobre la oferta de cada uno: la PDF no los define. Validar con los socios.
 // ============================================================
 
+import { RESTO } from "@/lib/nuevos/servicios-resto";
+
 export type Formato = "16/9" | "9/16" | "1/1" | "4/5";
 
 export type Pieza =
@@ -53,6 +55,7 @@ export type Lider = "manuel" | "julio" | "roberth";
 export type Mockup =
   | { tipo: "ads" | "seo" | "web" | "tienda" | "juego" | "programa" }
   | { tipo: "media"; src: string; poster: string; etiqueta: string }
+  | { tipo: "captura"; src: string; alt: string; pie: string; href: string }
   | { tipo: "reel"; piezas: { src: string; poster: string; etiqueta: string }[] };
 
 export type Destacado =
@@ -128,7 +131,7 @@ export type DetalleServicio = {
   oferta: string;
   promesa: string;
   sin: { miedo: string; porque: string; como: string }[];
-  velocidad: { primera: { cuando: string; que: string }; final: { cuando: string; que: string } };
+  velocidad: { primera: { cuando: string; que: string }; final: { cuando: string; que: string; etiqueta?: string } };
   destacado?: Destacado;
   // Párrafo que responde a las búsquedas cercanas al servicio.
   tambien?: { titulo: string; texto: string };
@@ -165,38 +168,37 @@ export const LIDERES: Record<Lider, { nombre: string; foto: string; rol: string 
 const PENDIENTE_PAQUETES =
   "Paquetes y variables propuestos por Claude sobre la oferta del servicio: la PDF del 8-oct no los define. Validar niveles y nombres con los socios.";
 
-export const DETALLE: Record<string, DetalleServicio> = {
+const PROPIOS: Record<string, DetalleServicio> = {
   // ════════════════════════════════════════════════════════════
   // 01 · GOOGLE ADS
   // ════════════════════════════════════════════════════════════
   "posicionamiento-seo": {
     borrador: true,
-    h1: "Consultor y agencia SEO:",
-    h1Acento: "posicionamiento en Google para empresas",
+    h1: "Agencia y consultor SEO",
+    h1Acento: "para que tus clientes te encuentren en Google",
     tituloSeo: "Consultor y agencia SEO en Lima para empresas",
     descripcionSeo:
       "Revisamos tu web, elegimos las búsquedas que hace tu cliente antes de comprar y le asignamos una página a cada una. Cada mes ves cuáles suben.",
     bajada:
-      "Averiguamos qué escribe tu cliente en Google antes de comprar, corregimos lo que frena a tu web y hacemos las páginas que faltan para responderle. Cada mes te decimos qué búsquedas subieron y cuántas personas te contactaron desde Google.",
+      "Te buscan en Google y encuentran a tu competencia. Somos una agencia de marketing y publicidad con IA y, como agencia SEO, trabajamos para cambiarlo. Definimos tus palabras clave, mejoramos tu web, creamos el contenido que falta y te entregamos reportes que te enseñamos a leer.",
     titulos: {
-      video: { h2: "Cómo trabajamos el posicionamiento SEO de tu web" },
-      oferta: { h2: "Servicios SEO: qué hacemos cada mes por tu web", texto: "Revisamos tu web, elegimos las búsquedas que te convienen y le damos una página a cada una." },
-      prueba: { h2: "Posicionamiento SEO: un caso con datos de Google", texto: "Mira cómo le fue en Google a la web de ANDET Solar en sus primeras ocho semanas." },
-      decision: { h2: "Tres formas de contratar el servicio SEO", texto: "Empieza por el diagnóstico o pasa directo al trabajo de cada mes." },
+      video: { h2: "¿Qué se trabaja en tu web para mejorar su posicionamiento SEO? Míralo en este video" },
+      oferta: { h2: "Un servicio SEO que parte de lo que tu cliente escribe antes de comprar", texto: "Elegimos esas búsquedas, le damos una página a cada una y cada mes ves cuáles suben." },
+      prueba: { h2: "Un caso de posicionamiento SEO, de 0 a 70 clics orgánicos al mes", texto: "Una web nueva que hoy recibe clics orgánicos desde Google. Mira cómo creció en sus primeras semanas." },
+      decision: { h2: "Un plan para tu equipo o la gestión SEO completa", texto: "Empieza con el diagnóstico y su plan de trabajo, o déjanos también la ejecución y el reporte de cada mes." },
     },
     pregunta: "¿Por qué tu empresa no aparece en Google cuando te buscan?",
-    cierre: "¿Tu competencia aparece en Google y tú no?",
+    cierre: "Busca en Google lo que vendes. Si tu competencia aparece antes que tú, trabajemos para cambiarlo.",
     marcas: [
-      { rotulo: "También hicimos videos y ferias para", marcas: [
+      { rotulo: "También hicimos SEO, videos y cobertura de ferias para", marcas: [
         { name: "Livoltek", src: "/images/clientes/livoltek.svg", ratio: 5.88 },
         { name: "Hexing Group", src: "/images/clientes/hexing.png", ratio: 5.51 },
       ] },
-      { rotulo: "Roberth lleva tu SEO y, fuera de Resuelto, trabaja en Google Ads en", marcas: [{ name: "Havas" }] },
     ],
     lidera: ["roberth"],
     mockup: { tipo: "seo" },
     vsl: { src: "/videos/vsl/vsl-02-posicionamiento-seo.mp4", poster: "/images/vsl/vsl-02-posicionamiento-seo.jpg", titulo: "El libro sin portada", duracion: "3:00" },
-    oferta: "Posicionamiento para conseguir clientes, no solo visitas",
+    oferta: "Que las visitas de Google terminen en consultas",
     promesa:
       "Que te encuentre quien está por comprar lo que vendes y te contacte, sin pagarle a Google por cada clic.",
     sin: [
@@ -211,20 +213,20 @@ export const DETALLE: Record<string, DetalleServicio> = {
         como: "Elegimos lo que escribe quien ya quiere contratar y medimos cuántos te contactan.",
       },
       {
-        miedo: "Rehacer la web sin necesidad",
-        porque: "Botar una web que funciona cuesta más de lo que arregla.",
-        como: "El diagnóstico te dice qué se corrige y qué de verdad hay que rehacer.",
+        miedo: "No saber si mejorar tu web o hacer una nueva",
+        porque: "Cada web es distinta. Algunas mejoran con ajustes y en otras el código complica tanto el trabajo que conviene empezar de nuevo.",
+        como: "Revisamos el código, la velocidad y la estructura, y te recomendamos lo que mejor aprovecha tu inversión, con las razones por escrito.",
       },
     ],
     velocidad: {
-      primera: { cuando: "Mes 1", que: "Tu web corregida y la lista de búsquedas, con la página que responde a cada una." },
-      final: { cuando: "Mes 3 a 6", que: "Recibes más visitas desde Google sin pagar anuncios. La web de ANDET Solar, que era nueva, ya subía en su segundo mes: de 48 a 70 clics. El ritmo de la tuya depende de tu competencia." },
+      primera: { cuando: "Mes 1", que: "Tu estrategia de palabras clave, con la página que responde a cada búsqueda, y las primeras mejoras en tu web." },
+      final: { etiqueta: "Cuando suele notarse", cuando: "Mes 3 a 6", que: "El SEO suele empezar a notarse. El ritmo depende de tu competencia y del estado de tu web." },
     },
     destacado: {
       tipo: "comparar",
       label: "SEO o anuncios",
       titulo: "¿SEO o Google Ads? Qué le conviene a tu empresa",
-      texto: "No compiten: hacen trabajos distintos en tiempos distintos.",
+      texto: "Google Ads te muestra mientras pagas. El SEO tarda más, pero sus visitas no se cobran por clic.",
       columnas: [
         {
           nombre: "Google Ads",
@@ -237,12 +239,12 @@ export const DETALLE: Record<string, DetalleServicio> = {
           puntos: ["Tarda de tres a seis meses en notarse", "No pagas cada visita", "Lo ganado se mantiene con trabajo mensual"],
         },
       ],
-      nota: "Puedes usar los dos: los anuncios te traen consultas mientras el SEO empieza a dar resultado.",
+      nota: "Puedes usar los dos. Los anuncios te traen consultas mientras el SEO empieza a dar resultado.",
     },
     tambien: {
-      titulo: "¿Consultor SEO o agencia SEO?",
+      titulo: "¿Consultor SEO o agencia SEO? En Resuelto tienes los dos",
       texto:
-        "Un consultor SEO te dice qué corregir. Una agencia SEO, además, lo hace. Aquí puedes contratar cualquiera de las dos cosas: el diagnóstico, si tu equipo puede escribir las páginas y tocar la web, o el trabajo de cada mes, si no tienes quién lo haga. En los dos casos hablas con Roberth Reyes, uno de los tres socios, aquí en Lima.",
+        "Como consultores analizamos tu web, definimos la estrategia y acompañamos a tu equipo con un plan de trabajo. Como agencia nos encargamos también de las mejoras técnicas, el contenido y la medición. En los dos casos te explicamos lo que encontramos y qué significa cada dato.",
     },
     prometemos: [
       "Un diagnóstico técnico y un mapa de búsquedas por escrito",
@@ -253,17 +255,17 @@ export const DETALLE: Record<string, DetalleServicio> = {
     noPrometemos: {
       pregunta: "¿Una agencia SEO te puede asegurar el primer lugar en Google?",
       respuesta:
-        "No. Nadie controla el algoritmo de Google, y quien te asegura el primer lugar no te está diciendo la verdad. Lo que sí prometemos es el trabajo técnico y de contenido, medido mes a mes con los datos del propio Google.",
+        "No. Ninguna agencia controla el algoritmo de Google, por eso no puede asegurarte el primer lugar. Lo que sí prometemos es el trabajo técnico y de contenido, medido mes a mes con los datos del propio Google.",
     },
-    noEsPara: "Quien necesita consultas este mes y no puede esperar: para eso, Google Ads.",
+    noEsPara: "Quien necesita consultas este mes y no puede esperar. Para eso está Google Ads.",
     casos: [
       {
         cliente: "ANDET Solar",
-        sector: "Equipos solares / B2B",
-        titulo: "Más visitas desde Google sin pagar anuncios",
+        sector: "Equipos solares",
+        titulo: "Una marca nueva que ya recibe visitas orgánicas desde Google",
         texto: "Escribimos páginas para sus equipos, y una guía y artículos que explican las tarifas de luz, que es parte de lo que la gente busca.",
         servicios: ["Diseño de páginas web", "Posicionamiento SEO"],
-        cifras: ["De 48 a 70 clics desde Google, de sus primeros 28 días a los 28 siguientes", "15 clics a WhatsApp o formularios enviados en 28 días, 10 de ellos desde Google", "Llegó a 70 con los anuncios de Google apagados. Datos de Google Search Console y Analytics"],
+        cifras: ["De 0 a 70 clics orgánicos al mes desde Google en las primeras semanas", "Sin contar los clics de anuncios. Datos de Google Search Console, 2026"],
         href: "/casos/andet-solar",
         poster: "/images/casos/andet-solar.jpg",
       },
@@ -300,10 +302,10 @@ export const DETALLE: Record<string, DetalleServicio> = {
       {
         nivel: 2,
         nombre: "Posicionamiento mensual",
-        para: "El diagnóstico ejecutado y trabajado mes a mes.",
+        para: "Hacemos lo que pide el diagnóstico y seguimos trabajando tu web cada mes.",
         base: "Todo lo del Nivel 1, más:",
         incluye: [
-          "Correcciones técnicas: velocidad, estructura, títulos y datos estructurados",
+          "Correcciones técnicas de velocidad, estructura y títulos",
           "Páginas o contenidos que falten para cada búsqueda",
           "Medición de visitas que terminan en contacto",
           "Cada mes, qué búsquedas subieron, con los datos de Google",
@@ -332,15 +334,11 @@ export const DETALLE: Record<string, DetalleServicio> = {
     faq: [
       {
         p: "¿Cuánto tarda el posicionamiento SEO?",
-        r: "En una web nueva o que casi no sale en Google, el SEO suele tardar de tres a seis meses en notarse. Depende de tu competencia y del estado de tu web. Si no puedes esperar, Google Ads puede mostrarte apenas Google aprueba la campaña, mientras el SEO crece.",
-      },
-      {
-        p: "¿Una agencia SEO me puede asegurar el primer lugar en Google?",
-        r: "No. Nadie controla el algoritmo de Google. Lo que sí podemos asegurar es el trabajo técnico y de contenido, y medirlo cada mes.",
+        r: "El SEO suele notarse entre el tercer y el sexto mes, y a veces antes, como en el caso que ves en esta página. Depende de tu competencia y del estado de tu web. Si no puedes esperar, Google Ads puede mostrarte apenas Google aprueba la campaña, mientras el SEO crece.",
       },
       {
         p: "¿Qué diferencia hay entre SEO y Google Ads?",
-        r: "Google Ads puede mostrarte apenas Google aprueba la campaña y pagas cada clic. El SEO tarda meses, pero las visitas que gana llegan sin pagar cada una. La mayoría de empresas usa las dos.",
+        r: "Google Ads puede mostrarte apenas Google aprueba la campaña y pagas cada clic. El SEO tarda meses, pero las visitas que gana llegan sin pagar cada una. Puedes usar los dos a la vez.",
       },
       {
         p: "¿Necesito una web nueva para hacer SEO?",
@@ -364,104 +362,104 @@ export const DETALLE: Record<string, DetalleServicio> = {
     ],
   },
   "diseno-paginas-web": {
-    h1: "Diseño de páginas web",
-    h1Acento: "para empresas",
-    tituloSeo: "Diseño web en Lima: páginas web para empresas",
+    h1: "Diseño de páginas web para empresas",
+    h1Acento: "que quieren atraer clientes y vender más",
+    tituloSeo: "Diseño web en Lima, páginas web para empresas",
     descripcionSeo:
-      "Hacemos la página de tu campaña o la web completa de tu empresa: textos, diseño y desarrollo. Tu cliente entiende qué vendes y tú ves cuántos te escriben.",
+      "Estrategia, textos, diseño, programación, SEO y medición. Una página web que ayuda a tu equipo de ventas a conseguir clientes.",
     bajada:
-      "Tu cliente entra, entiende qué vendes y sabe cómo escribirte. Hacemos la página de tu campaña o la web completa de tu empresa, con los textos, el diseño y la programación. Después de publicarla, ves cuántas personas te contactan desde ahí.",
+      "Una web puede verse muy bien y aun así no traer consultas. Creamos la página web de tu empresa para que tus clientes te encuentren, entiendan lo que ofreces y pidan una cotización. Somos una agencia de marketing y publicidad con IA y nos encargamos de todo el diseño web, desde la estrategia y los textos hasta la programación, el SEO y la medición de los clics a WhatsApp y los formularios.",
     titulos: {
-      video: { h2: "Cómo diseñamos tu página web" },
-      oferta: { h2: "Páginas web para empresas: qué hacemos y qué recibes", texto: "Escribimos, diseñamos y programamos tu web. Antes de empezar recibes las fechas de cada entrega." },
-      prueba: { h2: "Diseño de páginas web: un caso y siete diseños", texto: "Mira la web de ANDET Solar con sus resultados, siete diseños de otros rubros y esta misma web." },
-      decision: { h2: "Landing page, web corporativa o a medida", texto: "Elige la que se parece a lo que necesitas y ajústala." },
+      video: { h2: "¿Por qué hay webs bonitas que nadie encuentra? Míralo en «La puerta pintada»" },
+      oferta: { h2: "Una página web que se convierte en una herramienta más para tu equipo de ventas", texto: "Explica lo que vendes, ayuda a elegir y le entrega a tu vendedor los datos de quien ya está interesado." },
+      prueba: { h2: "Cinco páginas web en línea y siete diseños más, cada uno para su rubro", texto: "Mira un caso completo y cómo cambia el diseño según la forma de comprar de cada cliente." },
+      decision: { h2: "Empieza con una sola página o con la web completa de tu empresa", texto: "Depende de cuántos productos o servicios ofreces y de lo que tu cliente necesita ver antes de escribirte." },
     },
-    pregunta: "¿Por qué tu página web no te trae clientes?",
-    cierre: "¿Tu web existe y nadie te escribe?",
+    pregunta: "¿Cómo lograr que tu página web te traiga clientes?",
+    cierre: "Recorre tu web desde el celular, como lo haría un cliente nuevo. Si ves algo que se puede aprovechar mejor, lo trabajamos contigo.",
     lidera: ["julio"],
     mockup: { tipo: "web" },
     vsl: { src: "/videos/vsl/vsl-03-diseno-paginas-web.mp4", poster: "/images/vsl/vsl-03-diseno-paginas-web.jpg", titulo: "La puerta pintada", duracion: "2:52" },
-    oferta: "Una página web hecha para que te escriban",
+    oferta: "Que tu equipo hable con clientes que ya conocen tu oferta",
     promesa:
-      "Que quien busca lo que ofreces te encuentre, entienda en segundos qué haces y te escriba. Y que tú veas cuántos lo hacen.",
+      "La web presenta tu empresa, resuelve las primeras dudas y registra los clics a WhatsApp y los formularios enviados. Así tu equipo de ventas puede dedicar la conversación a cotizar y cerrar.",
     sin: [
       {
-        miedo: "Pagar por una web de adorno",
-        porque: "Si nadie te contacta desde tu web, es un gasto que nadie mide.",
-        como: "Medimos cuántas personas te contactan, no solo si se ve bien.",
+        miedo: "No saber cuántos contactos trae tu web",
+        porque: "Sin medición, no sabes qué consultas llegan por ella.",
+        como: "Contamos los clics a WhatsApp y los formularios enviados desde el día que se publica.",
       },
       {
         miedo: "Rehacer la web para salir en Google",
-        porque: "Cuando eso se deja para el final, toca rehacer partes que ya pagaste.",
-        como: "Antes de diseñar, decidimos qué página responde a cada búsqueda de tu cliente.",
+        porque: "Pasa cuando las búsquedas se revisan al final, con la web ya hecha.",
+        como: "Antes de diseñar elegimos qué página responde a cada búsqueda de tu cliente.",
       },
       {
-        miedo: "Un proyecto sin fecha de entrega",
-        porque: "Los proyectos web sin cronograma se estiran meses.",
-        como: "Antes de empezar recibes el cronograma por fechas.",
+        miedo: "Un proyecto que se queda a medias",
+        porque: "Pasa cuando nadie acordó qué se entrega ni cuándo.",
+        como: "Antes de empezar recibes por escrito las entregas y sus fechas.",
       },
     ],
     velocidad: {
-      primera: { cuando: "Semana 1", que: "La lista de páginas aprobada: qué dirá cada una y a qué búsqueda responde." },
-      final: { cuando: "En la fecha acordada", que: "La web publicada, con la medición de contactos activa desde el primer día." },
+      primera: { cuando: "Antes de diseñar", que: "La lista de páginas con lo que dirá cada una y la búsqueda a la que responde. La apruebas antes de diseñar." },
+      final: { cuando: "El día que se publica", que: "Tu web en línea, con los clics a WhatsApp y los formularios ya contándose." },
     },
     destacado: {
       tipo: "comparar",
       label: "Tipos de página web",
-      titulo: "¿Landing, web corporativa o tienda virtual? Qué página web necesita tu empresa",
-      texto: "Depende de dónde viene tu cliente y de cómo compra. Estas son las tres opciones y cuándo conviene cada una.",
+      titulo: "¿Página de campaña, web de empresa o tienda virtual? Depende de cómo te compran",
+      texto: "Mira de dónde llega tu cliente y qué necesita ver antes de decidirse.",
       columnas: [
         {
-          nombre: "Landing page",
+          nombre: "Página de campaña (landing)",
           cuando: "Una campaña o un servicio",
-          puntos: ["Una sola página con un solo objetivo", "Ideal para recibir tráfico de anuncios", "Se publica más rápido"],
+          puntos: ["Una sola página para un solo producto o servicio", "Aquí llega quien toca tu anuncio", "Útil para probar algo nuevo antes de hacer la web completa"],
         },
         {
-          nombre: "Web corporativa",
+          nombre: "Web de tu empresa",
           cuando: "Tu empresa completa",
-          puntos: ["Servicios, casos, equipo y contacto", "Una página por servicio para posicionar", "La base de tu presencia en Google"],
+          puntos: ["Servicios, casos, equipo y contacto", "Una página por servicio, porque cada uno se busca distinto", "Conviene si tu cliente te compara con otros antes de llamar"],
         },
         {
           nombre: "Tienda virtual",
           cuando: "Vender productos en línea",
-          puntos: ["Una ficha por producto", "Pago en línea o cotización por WhatsApp", "Cada pedido medido"],
+          puntos: ["Una ficha por producto", "Pago en línea o cotización por WhatsApp", "Tu cliente elige y paga sin esperar respuesta"],
         },
       ],
     },
     tambien: {
-      titulo: "Creación y desarrollo de páginas web: ¿quién escribe, quién diseña y quién programa?",
+      titulo: "Diseño y desarrollo de páginas web con un solo equipo, sin coordinar a tres proveedores",
       texto:
-        "En Resuelto lo hace un mismo equipo, desde Lima, y tú no tienes que coordinar a tres personas. Hacemos el diseño y desarrollo web de una landing page para tu campaña o el diseño web corporativo completo. Si ya hablaste con otra agencia o empresa de diseño web, trae su propuesta: comparamos qué incluye cada una.",
+        "Nos encargamos de la creación de tu página web completa. Un mismo equipo define la estrategia, escribe, diseña y programa, así los cambios se piden una sola vez. ¿Ya tienes la propuesta de otra agencia de diseño web? Tráela y comparamos juntos qué incluye cada una.",
     },
     prometemos: [
-      "El cronograma por fechas antes de empezar",
-      "La base para Google lista al publicar: estructura, títulos y velocidad",
-      "La medición de contactos configurada antes de publicar",
-      "La puntuación de velocidad medida en cada entrega",
+      "Las entregas y sus fechas, antes de empezar",
+      "Títulos y textos preparados para las búsquedas de tu cliente",
+      "El conteo de clics a WhatsApp y formularios",
+      "La velocidad de la página, medida con la herramienta de Google en cada entrega",
     ],
     noPrometemos: {
       pregunta: "¿Una web nueva te asegura salir primero en Google?",
       respuesta:
-        "No. Dejamos resuelto lo técnico desde el desarrollo, pero salir bien posicionado depende además de tu competencia y de tu contenido, y suele tardar meses. Por eso puedes sumar Google Ads para captar consultas desde las primeras semanas.",
+        "No, y nadie puede asegurártelo. El puesto depende también de tu competencia y de tu contenido, y suele tomar meses. Si necesitas consultas mientras tanto, se puede sumar Google Ads.",
     },
-    noEsPara: "Quien necesita una web solo para tenerla, sin intención de que traiga clientes.",
+    noEsPara: "Quien solo necesita tener una página publicada. Le conviene armarla en una plataforma.",
     casos: [
       {
-        cliente: "ANDET Solar",
-        sector: "Equipos solares / B2B",
-        titulo: "Una web de más de 50 páginas para vender equipos solares",
-        texto: "Catálogo de 29 equipos, calculadora solar y un formulario para pedir la cotización.",
+        cliente: "Web de equipos solares",
+        sector: "Equipos solares para tiendas e instaladores",
+        titulo: "El cliente calcula qué equipo necesita y pide el precio, sin llamar",
+        texto: "Era una marca nueva y no tenía web. Escribimos, diseñamos y programamos más de 50 páginas, con una calculadora que usa las tarifas de luz de Osinergmin.",
         servicios: ["Diseño de páginas web", "Posicionamiento SEO"],
-        cifras: ["De 48 a 70 clics desde Google, de sus primeros 28 días a los 28 siguientes", "15 clics a WhatsApp o formularios enviados en 28 días, 10 de ellos desde Google", "Llegó a 70 con los anuncios de Google apagados. Datos de Google Search Console y Analytics"],
+        cifras: ["Más de 50 páginas con calculadora", "Clics a WhatsApp y formularios medidos"],
         href: "/casos/andet-solar",
         poster: "/images/casos/andet-solar.jpg",
       },
     ],
     pruebaPublica: {
-      texto: "También puedes ver siete diseños nuestros, de una ferretería a una pastelería, y esta web, que también hicimos nosotros.",
+      texto: "También puedes entrar a las webs de Livoltek Perú, Grimm Store, Circuito Media y ROCOL4, y ver siete diseños más, de una ferretería a una pastelería. La web que estás leyendo también la hicimos nosotros.",
       href: "/casos?portafolio=web",
-      cta: "Ver los siete diseños",
+      cta: "Ver todas las páginas web",
     },
     portafolio: [
       {
@@ -488,76 +486,75 @@ export const DETALLE: Record<string, DetalleServicio> = {
     paquetes: [
       {
         nivel: 1,
-        nombre: "Landing page",
-        para: "Una página para una campaña o un servicio, lista para recibir anuncios.",
-        precio: "desde USD 350",
+        nombre: "Página de campaña (landing)",
+        para: "Una página para un producto, un servicio o una promoción.",
         incluye: [
-          "Una página con un solo objetivo",
-          "Textos orientados a conversión",
-          "Contacto por WhatsApp y formulario",
-          "Lista para salir en Google y con medición de contactos",
+          "Responde lo que más te preguntan sobre ese producto o servicio",
+          "Los textos, el diseño y la programación",
+          "Botón de WhatsApp y formulario, con sus clics contados",
+          "Preparada para que Google la lea",
         ],
       },
       {
         nivel: 2,
-        nombre: "Web corporativa",
-        para: "Tu empresa completa, con una página por servicio lista para posicionar.",
-        precio: "desde USD 1,200",
+        nombre: "Web de tu empresa",
+        para: "Tu empresa completa, con una página para cada servicio que vendes.",
         base: "Todo lo del Nivel 1, más:",
         incluye: [
-          "Qué páginas hacen falta y qué búsqueda responde cada una",
+          "La lista de páginas y la búsqueda que responde cada una",
           "Servicios, casos, equipo y contacto",
-          "Una página por servicio preparada para su búsqueda",
-          "Ajustes con datos reales después de publicar",
+          "Una página para cada servicio: qué incluye, para quién es y cómo pedirlo",
+          "Ajustes después de publicar, según lo que hace la gente en tu web",
         ],
         recomendado: true,
       },
       {
         nivel: 3,
         nombre: "A medida",
-        para: "Web y tienda en un mismo sitio, varios idiomas o integraciones.",
-        base: "Sobre la Web corporativa:",
+        para: "Cuando la web tiene que calcular, vender o conectarse con lo que ya usas.",
+        base: "Sobre la web de tu empresa:",
         incluye: [
+          "Una calculadora, una agenda o un comparador hecho para tu negocio",
           "Tienda virtual o catálogo dentro del mismo sitio",
           "Sitio en más de un idioma",
-          "Integración con CRM, reservas o sistemas propios",
+          "Conexión con tus reservas o con el sistema donde llevas a tus clientes",
           "Varias marcas o sitios",
         ],
       },
     ],
     variables: [
-      { id: "tipo", label: "Tipo de sitio", opciones: ["Landing", "Web corporativa"] },
+      { id: "tipo", label: "Tipo de sitio", opciones: ["Página de campaña", "Web de empresa", "Web con tienda virtual"] },
       { id: "secciones", label: "Secciones", opciones: ["Hasta 5", "6 a 10", "Más de 10"] },
-      { id: "contenido", label: "Contenido", multiple: true, opciones: ["Ya lo tengo", "Necesito redacción", "Necesito fotos o video"] },
-      { id: "integraciones", label: "Integraciones", multiple: true, opciones: ["CRM", "Reservas", "WhatsApp Business"] },
+      { id: "contenido", label: "Contenido", multiple: true, opciones: ["Ya lo tengo", "Lo escriben ustedes", "Necesito fotos o video"] },
+      { id: "integraciones", label: "Conectar con", multiple: true, opciones: ["Sistema de clientes", "Reservas", "WhatsApp Business"] },
       { id: "idioma", label: "Idiomas", opciones: ["Español", "Español + inglés"] },
     ],
     faq: [
       {
         p: "¿Mi página web va a salir en Google?",
-        r: "Dejamos resuelta desde el desarrollo la parte técnica: velocidad, estructura, títulos y datos para Google. Salir bien posicionado depende además de tu competencia y de tu contenido, y suele tardar meses. Por eso puedes sumar campañas de Google Ads para captar consultas desde las primeras semanas.",
+        r: "Preparamos los títulos, los textos, la estructura y la velocidad desde el inicio. El puesto depende también de tu competencia y suele tomar meses de trabajo constante.",
       },
       {
         p: "¿Cuánto demora el diseño de una página web?",
-        r: "Depende del tipo de sitio y de cuánto contenido haya que producir. Antes de empezar recibes un cronograma con las fechas de cada etapa.",
+        r: "Depende de cuántas páginas sean y de cuánto haya que escribir o fotografiar. Antes de empezar recibes las fechas de cada entrega por escrito.",
       },
       {
-        p: "¿Qué diferencia hay entre una landing page y una web corporativa?",
-        r: "Una landing es una sola página con un solo objetivo, ideal para una campaña. Una web corporativa presenta tu empresa completa, con una página por servicio que puede posicionarse en Google.",
+        p: "¿Qué diferencia hay entre una landing y una web corporativa?",
+        r: "La landing es una sola página para una campaña, y quien toca tu anuncio llega ahí. La web corporativa presenta toda tu empresa, con una página para cada servicio.",
       },
       {
         p: "¿También hacen tiendas virtuales?",
-        r: "Sí. Tienen su propio servicio, con fichas de producto, pago en línea o cotización por WhatsApp.",
+        r: "Sí. Cada producto tiene su página, y tu cliente paga en línea o te pide la cotización por WhatsApp.",
       },
       {
         p: "¿Con qué tecnología hacen las páginas web?",
-        r: "Con Next.js, la misma tecnología de esta web, pensada para que cargue rápido. Las visitas y los contactos se miden con Google Analytics.",
+        r: "Las programamos con Next.js, la misma herramienta con la que está hecha esta web, porque cargan rápido. Las visitas y los clics se cuentan con Google Analytics.",
       },
     ],
     relacionados: {
-      titulo: "Servicios que hacen rendir tu página web",
+      titulo: "Cómo hacer que más gente entre a tu página",
       texto:
-        "Una web sin tráfico es un local sin vitrina a la calle. Google Ads puede mostrarte apenas Google aprueba la campaña y el posicionamiento SEO suma visitas sin pagar cada clic.",
+        "Con Google Ads apareces pagando cada clic. Con SEO no pagas el clic, aunque toma más tiempo.",
       ids: ["google-ads", "posicionamiento-seo"],
     },
     pendientes: [
@@ -569,40 +566,40 @@ export const DETALLE: Record<string, DetalleServicio> = {
     ],
   },
   "spot-publicitario-ia": {
-    h1: "Productora audiovisual:",
-    h1Acento: "spots publicitarios y videos con inteligencia artificial",
-    tituloSeo: "Productora audiovisual en Lima: spots y videos con IA",
+    h1: "Productora audiovisual con IA",
+    h1Acento: "para spots y videos publicitarios, sin set ni rodaje",
+    tituloSeo: "Productora audiovisual con IA para spots y videos",
     descripcionSeo:
-      "Spots y videos con inteligencia artificial, sin set ni rodaje. Apruebas el guion y las escenas antes de producir. Mira lo que hicimos para WIN y Wellmax.",
+      "Spots y videos con inteligencia artificial, sin set ni rodaje. Escribimos el guion, apruebas cada escena y recibes versiones para TV, YouTube y redes.",
     bajada:
-      "Hacemos el spot de tu marca con inteligencia artificial, sin set ni rodaje. Así hicimos el comercial de WIN para el Mundial. Primero apruebas el guion y las imágenes de cada escena, y recién ahí producimos. Lo recibes en los formatos de TV y redes, en la fecha que va por escrito en tu propuesta.",
+      "Somos una productora audiovisual con IA. Escribimos la idea y el guion, creamos cada escena con inteligencia artificial y te entregamos el spot terminado, sin set ni rodaje. Ves y apruebas cómo quedará antes de producir, y lo recibes en los formatos de televisión, YouTube y redes.",
     titulos: {
-      video: { h2: "Cómo hacemos un spot publicitario con IA" },
-      oferta: { h2: "Producción de spots publicitarios, de la idea al video final", texto: "Escribimos el guion, creamos las escenas, ponemos el sonido y te entregamos el video en cada formato." },
-      prueba: { h2: "Spots y videos publicitarios: casos y piezas", texto: "Lee qué hicimos para WIN, Livoltek y Wellmax, y mira las piezas." },
-      decision: { h2: "Solo el spot, spot con contenido del mes o a medida", texto: "Elige un punto de partida y ajústalo." },
+      video: { h2: "Un spot publicitario con IA también empieza por un buen guion" },
+      oferta: { h2: "Una productora audiovisual con IA que te muestra cada escena antes de producirla", texto: "Escribimos el guion, creamos las escenas, ponemos el sonido y te entregamos el video en cada formato." },
+      prueba: { h2: "El comercial con IA de WIN para el Mundial y otros videos publicitarios", texto: "Lee qué necesitaba cada marca y mira cómo quedó." },
+      decision: { h2: "¿Un solo spot o también el contenido del mes?", texto: "Con el contenido del mes, tus publicaciones salen con el mismo estilo del spot." },
     },
     pregunta: "¿Y si tu spot publicitario no te gusta cuando ya está grabado?",
-    cierre: "¿Vendes lo mismo que tu competencia y no se nota la diferencia?",
+    cierre: "Tu competencia vende algo parecido. Hagamos el spot por el que te recuerden a ti.",
     lidera: ["manuel", "julio"],
     mockup: {
       tipo: "reel",
       piezas: [
         { src: "/videos/comercial-12.mp4", poster: "/images/portfolio/posters/comercial-12.jpg", etiqueta: "WIN Internet" },
-        { src: "/videos/comercial-13.mp4", poster: "/images/portfolio/posters/comercial-13.jpg", etiqueta: "Proyecto propio" },
-        { src: "/videos/comercial-14.mp4", poster: "/images/portfolio/posters/comercial-14.jpg", etiqueta: "Proyecto propio" },
-        { src: "/videos/comercial-11.mp4", poster: "/images/portfolio/posters/comercial-11.jpg", etiqueta: "Proyecto propio" },
+        { src: "/videos/comercial-13.mp4", poster: "/images/portfolio/posters/comercial-13.jpg", etiqueta: "Espacio, pieza propia" },
+        { src: "/videos/comercial-14.mp4", poster: "/images/portfolio/posters/comercial-14.jpg", etiqueta: "Moda, pieza propia" },
+        { src: "/videos/comercial-11.mp4", poster: "/images/portfolio/posters/comercial-11.jpg", etiqueta: "Botas, pieza propia" },
         { src: "/videos/comercial-01.mp4", poster: "/images/portfolio/posters/comercial-01.jpg", etiqueta: "Acceso Smart Perú" },
       ],
     },
     vsl: { src: "/videos/vsl/vsl-05-spot-publicitario-ia.mp4", poster: "/images/vsl/vsl-05-spot-publicitario-ia.jpg", titulo: "El set vacío", duracion: "4:16" },
     oferta: "Un spot que apruebas antes de producirlo",
     promesa:
-      "Un comercial con tu producto y tu historia, con la fecha de entrega por escrito desde la propuesta. Si también necesitas publicaciones para el mes, salen con el mismo estilo.",
+      "Un comercial con tu producto y tu historia, aprobado por ti escena por escena. Si también necesitas publicaciones para el mes, salen con el mismo estilo.",
     sin: [
       {
         miedo: "Pagar un rodaje completo",
-        porque: "Actores, locación y equipo se pagan antes de ver una sola toma.",
+        porque: "Actores, locación y equipo se pagan aunque tu spot dure 15 segundos.",
         como: "Cada escena se crea con IA y la dirige nuestro equipo.",
       },
       {
@@ -623,7 +620,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
     tambien: {
       titulo: "¿No necesitas un spot? También hacemos video corporativo e institucional",
       texto:
-        "Con la misma forma de trabajar hacemos el video corporativo que abre tus reuniones, el video institucional que cuenta qué hace tu empresa y el video publicitario con IA de una campaña. La publicidad con IA para empresas nos gusta sobre todo cuando hay algo que una cámara no puede mostrar: el interior de un equipo o la escala de una obra. Si buscas una agencia audiovisual que escriba el guion y también haga el video, somos esa: lo escribimos nosotros y tú lo apruebas antes de producir.",
+        "Hacemos el video corporativo que abre tus reuniones, el video institucional que cuenta qué hace tu empresa y el video publicitario con IA de una campaña. La publicidad con IA para empresas también muestra lo que una cámara no alcanza, como el interior de un equipo o la escala de una obra. Como productora audiovisual con IA, escribimos el guion, lo apruebas y recién ahí producimos.",
     },
     prometemos: [
       "El guion y las imágenes de cada escena se aprueban antes de producir",
@@ -634,7 +631,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
     noPrometemos: {
       pregunta: "¿Un video hecho con IA siempre se ve como un comercial?",
       respuesta:
-        "No. Lo que define si se nota o no que es IA es la dirección. Sin un guion y sin criterio de color y sonido, la IA produce clips genéricos. Esa parte no la automatizamos.",
+        "No. Sin un guion y sin criterio de color y sonido, la IA produce clips genéricos. Lo que cambia el resultado es la dirección, y en cada spot la hace nuestro equipo.",
     },
     noEsPara: "Quien busca solo volumen de publicaciones para redes, sin una idea detrás.",
     casos: [
@@ -644,15 +641,15 @@ export const DETALLE: Record<string, DetalleServicio> = {
         titulo: "Más de tres años de comunicación digital",
         texto: "Su contenido de cada mes en TikTok y su comercial con IA para el Mundial, con Fibrín, el personaje de la marca.",
         servicios: ["Contenido mensual", "Spot publicitario con IA"],
-        cifras: ["+2.5M vistas al año en TikTok, sin pauta", "+99 piezas publicadas", "+3 años de trabajo"],
+        cifras: ["+2.5M vistas al año en TikTok, sin pauta (dato de 2026)", "+99 piezas publicadas", "+3 años de trabajo"],
         href: "/casos/win-internet",
         poster: "/images/portfolio/posters/comercial-04.jpg",
       },
       {
         cliente: "Livoltek",
-        sector: "Energía solar / B2B",
-        titulo: "Video y cobertura de su participación en ExpoSolar 2025",
-        texto: "Con IA para explicar lo técnico: cómo encajan inversor, batería y medidor en un mismo sistema.",
+        sector: "Energía solar",
+        titulo: "Un sistema de energía solar explicado en un video con IA",
+        texto: "Un video con IA que explica de forma sencilla todo un sistema de energía solar, con el equipo que convierte la energía, la batería que la guarda y el medidor que la registra.",
         servicios: ["Spot publicitario con IA", "Eventos corporativos y ferias"],
         href: "/casos/livoltek",
         poster: "/images/portfolio/posters/trad-comerciales-02.jpg",
@@ -669,7 +666,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
     portafolio: [
       { tipo: "video", src: "/videos/comercial-04.mp4", poster: "/images/portfolio/posters/comercial-04.jpg", titulo: "Comercial IA", detalle: "WIN Internet · La Copa Mundial", formato: "16/9" },
       { tipo: "video", src: "/videos/producto-03.mp4", poster: "/images/portfolio/posters/producto-03.jpg", titulo: "Video de producto", formato: "9/16" },
-      { tipo: "video", src: "/videos/comercial-11.mp4", poster: "/images/portfolio/posters/comercial-11.jpg", titulo: "Comercial IA", detalle: "Industrial · lo que no se puede filmar", formato: "16/9" },
+      { tipo: "video", src: "/videos/comercial-11.mp4", poster: "/images/portfolio/posters/comercial-11.jpg", titulo: "Comercial IA", detalle: "Botas, pieza propia", formato: "16/9" },
       { tipo: "video", src: "/videos/comercial-07.mp4", poster: "/images/portfolio/posters/comercial-07.jpg", titulo: "Comercial IA", detalle: "WIN Internet", formato: "16/9" },
       { tipo: "video", src: "/videos/story-01.mp4", poster: "/images/portfolio/posters/story-01.jpg", titulo: "Contenido de marca", formato: "9/16" },
       {
@@ -683,8 +680,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
       {
         nivel: 1,
         nombre: "Spot",
-        para: "No es un video suelto: es el spot de una campaña, dirigido escena por escena y listo para cada canal.",
-        precio: "desde USD 1,500",
+        para: "El spot de una campaña, dirigido escena por escena y listo para cada canal.",
         incluye: [
           "Idea, guion e imágenes de cada escena",
           "Cada escena creada con IA, con el mismo personaje de principio a fin",
@@ -699,7 +695,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
         base: "Todo lo del Nivel 1, más:",
         incluye: [
           "Contenido mensual: videos, carruseles e imágenes de marca",
-          "Grilla del mes con objetivo por pieza",
+          "Calendario de publicaciones del mes, con el objetivo de cada una",
           "Locución y subtítulos en cada pieza",
           "Rondas de revisión antes de cada entrega",
         ],
@@ -713,7 +709,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
         incluye: [
           "Varios spots en una misma campaña",
           "Personajes propios que se repiten pieza a pieza",
-          "Caso de aplicación técnico para venta industrial",
+          "Un video que muestra cómo se usa tu equipo, para tus vendedores",
           "Versiones en inglés para casa matriz o fabricante",
         ],
       },
@@ -733,7 +729,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
       },
       {
         p: "¿La IA no produce videos publicitarios genéricos?",
-        r: "Los produce cuando no hay dirección. Por eso nada se genera hasta que apruebas el guion y las imágenes, y cada escena se corrige hasta que combina con las demás.",
+        r: "Los produce cuando no hay dirección. Por eso no producimos ninguna escena hasta que apruebas el guion y las imágenes, y cada escena se corrige hasta que combina con las demás.",
       },
       {
         p: "¿Cuánto demora producir un spot con IA?",
@@ -745,13 +741,13 @@ export const DETALLE: Record<string, DetalleServicio> = {
       },
       {
         p: "¿Sirve para empresas técnicas o industriales?",
-        r: "Sí, y ahí es donde más rinde: lo que no se puede filmar (el interior de un equipo, un corte técnico, la escala real de una obra) se genera. Livoltek es un caso.",
+        r: "Sí. Lo que no se puede filmar, como el interior de un equipo o la escala real de una obra, se crea con IA. En los casos reales de esta página tienes un ejemplo del sector de energía.",
       },
     ],
     relacionados: {
       titulo: "Servicios que se combinan con tu spot publicitario",
       texto:
-        "El spot rinde más cuando tiene dónde mostrarse: en la pantalla de tu stand durante una feria o en campañas de video con Google Ads.",
+        "El spot rinde más cuando tiene dónde mostrarse, en la pantalla de tu stand durante una feria o en campañas de video con Google Ads.",
       ids: ["eventos-corporativos", "google-ads"],
     },
     pendientes: [
@@ -762,32 +758,32 @@ export const DETALLE: Record<string, DetalleServicio> = {
     ],
   },
   "eventos-corporativos": {
-    h1: "Cobertura de eventos corporativos y ferias:",
-    h1Acento: "fotos y videos, del montaje al cierre",
-    tituloSeo: "Cobertura de eventos y ferias en Lima: fotos y videos",
+    h1: "Cobertura de eventos corporativos y ferias",
+    h1Acento: "con filmación, fotografía y contenido para tus redes",
+    tituloSeo: "Cobertura de eventos y ferias, filmación y fotos",
     descripcionSeo:
-      "Fotos y videos de tu evento o feria, desde el montaje hasta el cierre, editados para tus redes. Si lo necesitas, también ponemos un juego o una demostración en tu stand.",
+      "Plan de cobertura, filmación, fotografía y edición de tu evento o feria. Si lo necesitas, sumamos un videojuego o una demostración para tu stand.",
     bajada:
-      "Termina tu feria y tú sigues publicando. Durante la feria te entregamos videos cortos para tus redes y después, las fotos editadas y un video resumen. Así cubrimos la participación de Livoltek en ExpoSolar 2025. Si quieres que más gente se acerque a tu stand, también armamos una demostración, un juego o una barra.",
+      "Tu evento dura pocos días, pero puede llegar también a quienes no pudieron ir. Nos encargamos de la cobertura de eventos corporativos con un plan estratégico, filmación, fotografía y edición. Publicas videos cortos durante el evento y después recibes las fotos editadas y un video resumen. Somos una agencia de marketing y publicidad con IA, y el mismo equipo puede crear el spot y el videojuego de tu stand. Hemos cubierto ferias como ExpoSolar 2025 y 2026.",
     titulos: {
-      video: { h2: "Cómo cubrimos tu evento o tu feria" },
-      oferta: { h2: "Filmación y fotografía de eventos: qué hacemos antes, durante y después", texto: "Grabamos el montaje y cada día de feria, y después editamos lo que vas a publicar." },
-      prueba: { h2: "Cobertura de ferias: un caso y piezas", texto: "Mira el caso de Livoltek en ExpoSolar y videos de otras coberturas." },
-      decision: { h2: "Solo cobertura, feria completa o a medida", texto: "Elige según lo que ya tienes resuelto." },
+      video: { h2: "La filmación de tu evento o tu feria, desde el montaje hasta el cierre" },
+      oferta: { h2: "Filmación y cobertura de eventos corporativos con videos para publicar durante y después", texto: "Preparamos el plan estratégico, filmamos y fotografiamos desde el montaje y editamos cada pieza para el canal donde la vas a usar." },
+      prueba: { h2: "Así cubrimos a Livoltek en ExpoSolar", texto: "Lee el caso y mira la cobertura de otros eventos." },
+      decision: { h2: "¿Solo la cobertura o la feria completa?", texto: "Si ya tienes el stand, te basta la cobertura. Si no, coordinamos también a los proveedores." },
     },
-    pregunta: "¿Qué te queda cuando termina la feria?",
-    cierre: "¿Tienes una feria o un evento corporativo en agenda?",
+    pregunta: "¿Cómo aprovechar tu evento después del último día?",
+    cierre: "¿Ya tienes la fecha de tu evento? Asegura también la cobertura audiovisual y el contenido que vas a publicar.",
     lidera: ["roberth"],
-    mockup: { tipo: "media", src: "/videos/trad-coberturas-02.mp4", poster: "/images/portfolio/posters/trad-coberturas-02.jpg", etiqueta: "Cobertura de evento" },
+    mockup: { tipo: "media", src: "/interactivas/livoltek-stand.mp4", poster: "/interactivas/livoltek-stand-portada.jpg", etiqueta: "Livoltek en ExpoSolar 2026" },
     vsl: { src: "/videos/vsl/vsl-06-eventos-corporativos.mp4", poster: "/images/vsl/vsl-06-eventos-corporativos.jpg", titulo: "Los otros once meses", duracion: "3:34" },
     oferta: "Que tu feria la vea también quien no pudo ir",
     promesa:
-      "Fotos y videos para seguir publicando cuando la feria ya terminó, sin que tengas que coordinar a cinco proveedores.",
+      "Fotos y videos editados para tus redes, tu web y tus vendedores.",
     sin: [
       {
         miedo: "Coordinar a cinco proveedores",
         porque: "Ambientación, video, foto, diseño e impresión, cada uno con su agenda.",
-        como: "Hablas con una sola persona, del montaje a la entrega.",
+        como: "En la Feria completa nosotros los coordinamos y tú tratas con un solo equipo, del montaje a la entrega.",
       },
       {
         miedo: "Quedarte con una carpeta de fotos sin editar",
@@ -796,45 +792,45 @@ export const DETALLE: Record<string, DetalleServicio> = {
       },
       {
         miedo: "Un stand que pasa desapercibido",
-        porque: "Un logo en la pared no detiene a nadie.",
+        porque: "En una feria, muchos stands compiten por la misma atención.",
         como: "Si contratas esa parte, el visitante tiene algo que probar, ver o jugar.",
       },
     ],
     velocidad: {
-      primera: { cuando: "El mismo día", que: "Vamos desde el montaje y sacamos videos cortos de cada día de feria." },
+      primera: { cuando: "El mismo día", que: "Filmamos desde el montaje y te entregamos videos cortos editados de cada día de feria." },
       final: { cuando: "Después de la feria", que: "El video resumen y las fotos editadas, para que sigas publicando." },
     },
     destacado: {
       tipo: "comparar",
-      label: "Tu paquete",
-      titulo: "Qué puedes contratar para tu feria",
-      texto: "Puedes tomar los tres o solo uno. En la propuesta te decimos qué hacemos nosotros y qué hace un proveedor.",
+      label: "Según tu evento",
+      titulo: "Qué cubrimos en cada tipo de evento corporativo",
+      texto: "Cada evento tiene momentos distintos, y el plan de cobertura se arma alrededor de ellos.",
       columnas: [
         {
-          nombre: "Cobertura del evento",
-          cuando: "Para mostrar tu feria",
-          puntos: ["Presencia en montaje y desmontaje", "Cobertura de cada día de feria", "Fotografía del evento y del stand", "Videos cortos editados para tus redes"],
+          nombre: "Feria",
+          cuando: "Varios días de visitas a tu stand",
+          puntos: ["Tu stand, desde el montaje hasta el cierre", "Tus productos y la gente que te visita", "Si quieres atraer más visitas, sumamos un videojuego o una demostración"],
         },
         {
-          nombre: "Activación de marca, para que paren en tu stand",
-          cuando: "Para atraer visitas",
-          puntos: ["Barra o atención al visitante, con horario definido", "Demostración en vivo de tu producto", "Juego interactivo para el stand"],
+          nombre: "Lanzamiento",
+          cuando: "Presentación de un producto o una marca",
+          puntos: ["La presentación y el producto de cerca", "La reacción de tus invitados", "Videos cortos para publicar ese mismo día"],
         },
         {
-          nombre: "Contenido para después",
-          cuando: "Para seguir publicando",
-          puntos: ["Video resumen del evento (after movie)", "Videos en vertical para tus redes", "Videos y fotos que tus vendedores pueden seguir usando"],
+          nombre: "Convención",
+          cuando: "Encuentro con tu equipo o tus clientes",
+          puntos: ["Las charlas y a quienes las dan", "Entrevistas a tus voceros, si las necesitas", "Un video resumen para quien no pudo ir"],
         },
       ],
     },
     tambien: {
       titulo: "¿Qué es un after movie? ¿Y una activación de marca?",
       texto:
-        "El after movie es el video corto que resume tu evento. Te sirve para invitar al siguiente, para tu web y para que tus vendedores lo manden a un cliente. La activación de marca es lo que hace que la gente se detenga en tu stand: una demostración, una barra o un juego. No fabricamos stands; si necesitas uno, lo hace un proveedor y nosotros lo coordinamos.",
+        "El after movie es el video corto que resume tu evento. Te sirve para invitar al siguiente, para tu web y para que tus vendedores lo manden a un cliente. La activación de marca es lo que hace que la gente se detenga en tu stand, sea una demostración, una barra o un videojuego. No fabricamos stands; si necesitas uno, lo hace un proveedor y nosotros lo coordinamos.",
     },
     prometemos: [
-      "Una sola persona a cargo, del montaje a la entrega",
-      "Qué ejecuta nuestro equipo y qué un proveedor, dicho por escrito",
+      "Un solo equipo a cargo, del montaje a la entrega",
+      "Qué hace nuestro equipo y qué hace un proveedor, dicho por escrito",
       "Cobertura de cada día de feria",
       "Lo que entra en cada bloque, definido en la propuesta",
     ],
@@ -857,16 +853,17 @@ export const DETALLE: Record<string, DetalleServicio> = {
       },
       {
         cliente: "Livoltek",
-        sector: "Energía solar / B2B",
-        titulo: "ExpoSolar 2025",
-        texto: "Video y cobertura de su participación, con IA para explicar lo técnico.",
+        sector: "Energía solar",
+        titulo: "Cobertura de ExpoSolar en 2025 y 2026",
+        texto: "Cubrimos su participación en la feria, con entrevistas en el stand. En 2026 volvimos a cubrirla y creamos el videojuego de su stand. Con las tres marcas de Hexing Group llevamos cuatro ferias entre 2025 y 2026.",
         servicios: ["Eventos corporativos y ferias", "Spot publicitario con IA"],
         href: "/casos/livoltek",
         poster: "/images/portfolio/posters/trad-comerciales-02.jpg",
       },
     ],
     portafolio: [
-      { tipo: "video", src: "/videos/trad-coberturas-01.mp4", poster: "/images/portfolio/posters/trad-coberturas-01.jpg", titulo: "Cobertura de evento", formato: "9/16" },
+      { tipo: "video", src: "/interactivas/livoltek-stand.mp4", poster: "/interactivas/livoltek-stand.jpg", titulo: "El stand de Livoltek en ExpoSolar 2026", formato: "9/16" },
+      { tipo: "video", src: "/videos/livoltek-exposolar-autosolar.mp4", poster: "/images/portfolio/posters/livoltek-exposolar-autosolar.jpg", titulo: "Entrevista a AutoSolar en el stand de Livoltek", formato: "9/16" },
       {
         tipo: "pendiente", medio: "video", formato: "16/9",
         titulo: "After movie de feria",
@@ -890,7 +887,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
       {
         nivel: 1,
         nombre: "Cobertura",
-        para: "Ya tienes el stand armado. Falta que se vea y que quede en contenido.",
+        para: "Ya tienes el stand y necesitas la cobertura audiovisual y el contenido listo para publicar.",
         incluye: [
           "Presencia en montaje y desmontaje",
           "Cobertura de cada día de feria en foto y video",
@@ -905,7 +902,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
         base: "Todo lo del Nivel 1, más:",
         incluye: [
           "Concepto del stand y de la experiencia del visitante",
-          "Activación de marca: barra, demostración en vivo o juego",
+          "Activación de marca: barra, demostración en vivo o videojuego",
           "Coordinación de proveedores, con qué ejecuta cada uno por escrito",
           "Videos en vertical y material que tus vendedores pueden seguir usando",
         ],
@@ -924,39 +921,39 @@ export const DETALLE: Record<string, DetalleServicio> = {
         ],
       },
     ],
-    notaPaquetes: "Las tres partes se arman a la medida de tu feria. Cada propuesta dice qué ejecuta nuestro equipo y qué un proveedor especializado.",
+    notaPaquetes: "Cada feria se cotiza según lo que necesites.",
     variables: [
       { id: "dias", label: "Días de evento", opciones: ["1", "2 a 3", "Más de 3"] },
       { id: "bloques", label: "Bloques", multiple: true, opciones: ["Cobertura", "Activación del stand", "Contenido post-evento"] },
-      { id: "activacion", label: "Activación", multiple: true, opciones: ["Barra o atención", "Demostración en vivo", "Juego interactivo"] },
+      { id: "activacion", label: "Activación", multiple: true, opciones: ["Barra o atención", "Demostración en vivo", "Videojuego"] },
       { id: "tipo", label: "Tipo de evento", opciones: ["Feria", "Lanzamiento", "Convención u otro"] },
     ],
     faq: [
       {
         p: "¿Qué incluye la cobertura de un evento corporativo o una feria?",
-        r: "Presencia en el montaje y el desmontaje, cobertura de cada día en fotografía y video, y videos cortos editados para tus redes. Si el evento lo pide, sumamos una demostración, un juego o una barra en tu stand, y el video resumen. Lo que entra en cada caso se define en la propuesta, parte por parte.",
+        r: "Presencia en el montaje y el desmontaje, cobertura de cada día en fotografía y video, videos cortos editados para tus redes y el video resumen. Si el evento lo pide, sumamos una demostración, un videojuego o una barra en tu stand. Lo que entra en cada caso se define en la propuesta, parte por parte.",
       },
       {
         p: "¿Se encargan también de la activación de marca en el stand?",
-        r: "Sí, coordinando a los proveedores. En la propuesta te decimos qué ejecuta nuestro equipo y qué un proveedor especializado.",
+        r: "Sí, coordinando a los proveedores. En la propuesta te decimos qué hace nuestro equipo y qué hace un proveedor.",
       },
       {
-        p: "¿Pueden hacer un juego para nuestro stand?",
+        p: "¿Pueden hacer un videojuego para nuestro stand?",
         r: "Sí. Los videojuegos a medida tienen su propio servicio y se integran a la cobertura del evento.",
       },
       {
         p: "¿Qué recibo después del evento?",
-        r: "El video resumen (after movie), los videos cortos y las fotos, todo editado. La cantidad depende de tu evento y de lo que necesites: la definimos contigo y queda escrita en la cotización.",
+        r: "El video resumen (after movie), los videos cortos y las fotos, todo editado. La cantidad sale del plan estratégico de tu evento y queda escrita en la propuesta.",
       },
       {
         p: "¿Trabajan eventos corporativos que no son ferias?",
-        r: "Sí: lanzamientos, convenciones y activaciones de marca, con la misma lógica de cobertura y contenido.",
+        r: "Sí. Cubrimos lanzamientos, convenciones y activaciones de marca. Para cada uno preparamos un plan estratégico con los objetivos, los momentos clave, los formatos y el uso que tendrá cada pieza.",
       },
     ],
     relacionados: {
-      titulo: "Servicios que se suman a tu evento corporativo",
+      titulo: "Qué más puedes llevar a tu evento corporativo",
       texto:
-        "Un videojuego a medida le da al visitante una razón para detenerse en tu stand, y un spot publicitario con IA convierte el material del evento en piezas para tus redes y tu equipo comercial.",
+        "Un videojuego con tu producto le da a la gente una razón para parar en tu stand, y nosotros grabamos lo que pasa ahí. Un spot con IA te sirve para la pantalla del stand y para invitar al evento.",
       ids: ["videojuegos-a-medida", "spot-publicitario-ia"],
     },
     pendientes: [
@@ -969,3 +966,6 @@ export const DETALLE: Record<string, DetalleServicio> = {
     ],
   },
 };
+
+// Los ocho servicios, en una sola plantilla.
+export const DETALLE: Record<string, DetalleServicio> = { ...PROPIOS, ...RESTO };

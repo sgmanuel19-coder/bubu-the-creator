@@ -39,7 +39,7 @@ function CtaBlock({ label, sub }: { label: string; sub?: string }) {
   return (
     <motion.div
       className="lp-cta-block"
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.7, ease: EASE }}
@@ -215,7 +215,7 @@ export default function LandingAcademy() {
         <div className="container-base" style={{ position: "relative", zIndex: 2 }}>
           <motion.div
             className="hm-eyebrow-wrap"
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.1 }}
           >
@@ -232,7 +232,7 @@ export default function LandingAcademy() {
 
           <motion.h1
             className="lp-h1"
-            initial={{ opacity: 0, y: 26 }}
+            initial={{ y: 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.25, ease: EASE }}
           >
@@ -242,7 +242,7 @@ export default function LandingAcademy() {
 
           <motion.p
             className="lp-sub"
-            initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
+            initial={{ y: 20 }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 0.9, delay: 0.45, ease: EASE }}
           >
@@ -258,7 +258,7 @@ export default function LandingAcademy() {
           {(vsl || process.env.NODE_ENV !== "production") && (
           <motion.div
             className="lp-vsl-wrap"
-            initial={{ opacity: 0, y: 34 }}
+            initial={{ y: 34 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.6, ease: EASE }}
           >
@@ -304,7 +304,7 @@ export default function LandingAcademy() {
 
           <motion.div
             className="hm-cred lp-cred"
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 1 }}
           >
@@ -389,7 +389,7 @@ export default function LandingAcademy() {
             <motion.div
               className="lp-prob"
               key={p.label}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-70px" }}
               transition={{ duration: 0.7, delay: i * 0.08, ease: EASE }}
@@ -402,7 +402,7 @@ export default function LandingAcademy() {
 
         <motion.p
           className="lp-closing"
-          initial={{ opacity: 0 }}
+          initial={false}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
@@ -429,7 +429,7 @@ export default function LandingAcademy() {
             <motion.div
               className="lp-metodo-item"
               key={m.n}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-70px" }}
               transition={{ duration: 0.7, delay: i * 0.1, ease: EASE }}
@@ -455,7 +455,7 @@ export default function LandingAcademy() {
             <motion.div
               className="lp-prob"
               key={b.label}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-70px" }}
               transition={{ duration: 0.7, delay: i * 0.07, ease: EASE }}
@@ -478,7 +478,7 @@ export default function LandingAcademy() {
         <div className="lp-autor">
           <motion.div
             className="lp-autor-bio"
-            initial={{ opacity: 0, y: 26 }}
+            initial={{ y: 26 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-70px" }}
             transition={{ duration: 0.8, ease: EASE }}
@@ -526,7 +526,7 @@ export default function LandingAcademy() {
             la cara, después la prueba de que otros ya confiaron. */}
         <motion.figure
           className="lp-marcas"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-70px" }}
           transition={{ duration: 0.8, ease: EASE }}
@@ -571,7 +571,7 @@ export default function LandingAcademy() {
             <motion.div
               className="lp-metodo-item"
               key={n.nivel}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-70px" }}
               transition={{ duration: 0.7, delay: i * 0.1, ease: EASE }}
@@ -604,7 +604,7 @@ export default function LandingAcademy() {
             <motion.div
               className="lp-faq-item"
               key={f.q}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.6, delay: i * 0.06, ease: EASE }}
@@ -620,7 +620,7 @@ export default function LandingAcademy() {
       <section className="lp-final">
         <div className="container-base">
           <motion.h2
-            initial={{ opacity: 0, y: 26 }}
+            initial={{ y: 26 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-70px" }}
             transition={{ duration: 0.8, ease: EASE }}
@@ -629,7 +629,7 @@ export default function LandingAcademy() {
             <span className="hm-grad">y quieres aprender a dirigir.</span>
           </motion.h2>
           <motion.p
-            initial={{ opacity: 0 }}
+            initial={false}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.15 }}

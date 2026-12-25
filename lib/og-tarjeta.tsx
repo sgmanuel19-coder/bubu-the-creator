@@ -1,9 +1,14 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 // Tarjeta que se ve al compartir una página (WhatsApp, LinkedIn, Meta).
 // Misma línea gráfica que /servicios/opengraph-image, con el título de cada
-// página. Sin assets externos: se genera en el build.
+// página, el logo y las letras de la marca (Montserrat, Inter y Poppins, las
+// mismas del sitio). Todo sale de lib/og-letras: se genera en el build.
 export const OG_SIZE = { width: 1200, height: 630 };
+
+const recurso = (n: string) => readFileSync(join(process.cwd(), "lib/og-letras", n));
 
 function corta(texto: string, max: number) {
   const t = texto.replace(/\s+/g, " ").trim();
@@ -11,7 +16,10 @@ function corta(texto: string, max: number) {
   const recorte = t.slice(0, max);
   // Mejor cortar al final de una frase o de un dato («·») que a media frase.
   const fin = Math.max(recorte.lastIndexOf(". "), recorte.lastIndexOf(" · "));
-  if (fin > max * 0.4) return recorte.slice(0, fin).trim() + (recorte[fin] === "." ? "." : "");
+  if (fin > max * 0.25) return recorte.slice(0, fin).trim() + (recorte[fin] === "." ? "." : "");
+  // Si no entra ni una frase, cortar en una coma o dos puntos antes que con «…».
+  const pausa = Math.max(recorte.lastIndexOf(", "), recorte.lastIndexOf(": "));
+  if (pausa > max * 0.25) return recorte.slice(0, pausa).trim();
   return recorte.slice(0, recorte.lastIndexOf(" ")).replace(/[,;:·.\s]+$/, "") + "…";
 }
 
@@ -29,6 +37,7 @@ export function tarjetaOg({
   cta: string;
 }) {
   const t = corta(titulo, 90);
+  const flecha = `data:image/png;base64,${recurso("flecha.png").toString("base64")}`;
   return new ImageResponse(
     (
       <div
@@ -41,19 +50,23 @@ export function tarjetaOg({
           padding: "64px 72px",
           background: "linear-gradient(135deg, #0D0C08 55%, #0A1E3C 100%)",
           color: "#F4F0DE",
-          fontFamily: "sans-serif",
+          fontFamily: "Inter",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 26, letterSpacing: 6, color: "#8A8570", textTransform: "uppercase" }}>
-            {eyebrow}
+          <div style={{ display: "flex", alignItems: "center" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={flecha} width={34} height={34} alt="" />
+            <div style={{ marginLeft: 20, fontFamily: "Poppins", fontSize: 25, letterSpacing: 9 }}>RESUELTO</div>
+            <div style={{ marginLeft: 24, fontSize: 24, color: "#9E9882" }}>{eyebrow}</div>
           </div>
           <div
             style={{
               marginTop: 36,
-              fontSize: t.length > 60 ? 52 : 60,
-              fontWeight: 700,
-              lineHeight: 1.15,
+              fontFamily: "Montserrat",
+              fontSize: t.length > 60 ? 54 : 64,
+              letterSpacing: "-0.04em",
+              lineHeight: 1.08,
               maxWidth: 1040,
             }}
           >
@@ -75,7 +88,6 @@ export function tarjetaOg({
               background: "#1A80FF",
               color: "#FFFFFF",
               fontSize: 30,
-              fontWeight: 700,
             }}
           >
             {cta}
@@ -83,6 +95,13 @@ export function tarjetaOg({
         </div>
       </div>
     ),
-    { ...OG_SIZE },
+    {
+      ...OG_SIZE,
+      fonts: [
+        { name: "Montserrat", data: recurso("montserrat-800.ttf"), weight: 800 },
+        { name: "Inter", data: recurso("inter-500.ttf"), weight: 500 },
+        { name: "Poppins", data: recurso("poppins-600.ttf"), weight: 600 },
+      ],
+    },
   );
 }

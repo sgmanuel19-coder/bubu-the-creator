@@ -225,7 +225,7 @@ export default function QuizDiagnostico({ whatsapp }: { whatsapp: string }) {
           {!terminado ? (
             <motion.div
               key={PREGUNTAS[paso].id}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -14 }}
               transition={{ duration: 0.4, ease: EASE }}
@@ -256,7 +256,7 @@ export default function QuizDiagnostico({ whatsapp }: { whatsapp: string }) {
           ) : (
             <motion.div
               key="resultado"
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: EASE }}
             >

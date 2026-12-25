@@ -6,15 +6,17 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { SITE } from "@/lib/constants";
+import { cotizarHref } from "@/lib/cotizacion";
 
 const navLinks = [
-  { label: "Inicio", href: "/" },
-  { label: "Sobre nosotros", href: "/sobre-mi" },
-  { label: "Portafolio", href: "/casos" },
+  // En el orden en que decide un cliente: qué hacen, qué han hecho, quiénes
+  // son y qué publican. Al inicio se vuelve por el logo.
   { label: "Servicios", href: "/servicios" },
-  { label: "Guías", href: "/guias" },
+  { label: "Portafolio", href: "/casos" },
+  { label: "Sobre nosotros", href: "/sobre-mi" },
+  { label: "Noticias", href: "/noticias" },
   // Academy: vive en Skool desde 2026-10 (el portal /taller se eliminó).
-  // La noticIA (/noticias) se eliminó el 2026-12-21: redirige a /.
+  // Noticias reemplaza a Blog (/guias) desde el 2026-12-25, pedido de Roberth.
 ];
 
 export default function Navbar({ minimal = false }: { minimal?: boolean }) {
@@ -40,14 +42,14 @@ export default function Navbar({ minimal = false }: { minimal?: boolean }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Desde la página de un servicio, el formulario abre con ese servicio elegido.
+  const cotizar = cotizarHref(pathname.match(/^\/(?:servicios|lp)\/([^/]+)/)?.[1] ?? "");
+
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
 
   return (
-    <motion.header
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] }}
+    <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         menuOpen
           ? "bg-bg border-b border-neon-green/10"
@@ -117,10 +119,13 @@ export default function Navbar({ minimal = false }: { minimal?: boolean }) {
 
           {/* CTA — oculto en modo minimal */}
           {!minimal && (
-            <div className="hidden lg:flex">
-              <a href={SITE.links.whatsapp} data-loc="header" className="btn-glow text-sm py-2.5 px-6" target="_blank" rel="noopener noreferrer">
-                Hablemos <span className="ml-1">→</span>
+            <div className="hidden lg:flex items-center gap-5">
+              <a href={SITE.links.whatsapp} data-loc="header" className="text-sm font-display font-medium text-muted hover:text-cream transition-colors" target="_blank" rel="noopener noreferrer">
+                WhatsApp
               </a>
+              <Link href={cotizar} className="btn-glow text-sm py-2.5 px-6">
+                Cotizar <span className="ml-1">→</span>
+              </Link>
             </div>
           )}
 
@@ -159,19 +164,22 @@ export default function Navbar({ minimal = false }: { minimal?: boolean }) {
                 {link.label}
               </Link>
             ))}
+            <Link href={cotizar} onClick={() => setMenuOpen(false)} className="btn-glow mt-2 justify-center text-sm py-3 px-6">
+              Cotizar →
+            </Link>
             <a
               href={SITE.links.whatsapp}
               data-loc="header_mobile"
               onClick={() => setMenuOpen(false)}
-              className="btn-glow mt-2 justify-center text-sm py-3 px-6"
+              className="btn-outline justify-center text-sm py-3 px-6"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Hablemos →
+              Escribir por WhatsApp
             </a>
           </motion.div>
         )}
       </div>
-    </motion.header>
+    </header>
   );
 }

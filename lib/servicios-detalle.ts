@@ -51,6 +51,7 @@ export type Lider = "manuel" | "julio" | "roberth";
 export type Mockup =
   | { tipo: "ads" | "seo" | "web" | "tienda" | "juego" | "programa" }
   | { tipo: "media"; src: string; poster: string; etiqueta: string }
+  | { tipo: "captura"; src: string; alt: string; pie: string; href: string }
   | { tipo: "reel"; piezas: { src: string; poster: string; etiqueta: string }[] };
 
 export type Destacado =
@@ -113,7 +114,7 @@ export type DetalleServicio = {
   oferta: string;
   promesa: string;
   sin: { miedo: string; porque: string; como: string }[];
-  velocidad: { primera: { cuando: string; que: string }; final: { cuando: string; que: string } };
+  velocidad: { primera: { cuando: string; que: string }; final: { cuando: string; que: string; etiqueta?: string } };
   destacado?: Destacado;
   prometemos: string[];
   noPrometemos: { pregunta: string; respuesta: string };
@@ -159,7 +160,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
     bajada:
       "Campañas que aparecen cuando tu cliente busca lo que vendes, medidas hasta el contacto por WhatsApp. La cuenta queda a tu nombre, la pauta se paga directo a Google y el panel lo ves cuando quieras.",
     pregunta: "¿Por qué tus anuncios en Google traen clics y no ventas?",
-    cierre: "¿Inviertes en Google Ads y no sabes qué clic se volvió venta?",
+    cierre: "Pregunta hoy cuánto te costó cada consulta que llegó por Google. Si nadie lo sabe, hablemos.",
     lidera: ["roberth"],
     mockup: { tipo: "ads" },
     vsl: { src: "/videos/vsl/vsl-01-google-ads.mp4", poster: "/images/vsl/vsl-01-google-ads.jpg", titulo: "El rastro del sol", duracion: "2:55" },
@@ -184,8 +185,8 @@ export const DETALLE: Record<string, DetalleServicio> = {
       },
     ],
     velocidad: {
-      primera: { cuando: "Semana 1", que: "Medición configurada, meta firmada y campañas en línea." },
-      final: { cuando: "Mes 1", que: "La primera revisión de la meta, con cada contacto y su origen." },
+      primera: { cuando: "Semana 1", que: "Medición configurada, meta por escrito y campañas enviadas a revisión de cada plataforma." },
+      final: { cuando: "Mes 1", que: "La primera revisión de la meta, con los contactos de cada campaña." },
     },
     destacado: {
       tipo: "panel",
@@ -209,7 +210,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
     noPrometemos: {
       pregunta: "¿Una agencia de Google Ads puede asegurarte ventas?",
       respuesta:
-        "No, y desconfía de quien lo prometa: las ventas dependen también de tu oferta, tu precio y tu atención. Lo que sí firmamos antes de empezar es una meta medible, y la evaluamos contigo en una fecha fijada.",
+        "No, y desconfía de quien lo prometa. Las ventas dependen también de tu oferta, tu precio y tu atención. Lo que sí firmamos antes de empezar es una meta medible, y la evaluamos contigo en una fecha fijada.",
     },
     noEsPara: "Quien busca resultados garantizados o no puede atender a tiempo las consultas que lleguen.",
     casos: [],
@@ -236,7 +237,6 @@ export const DETALLE: Record<string, DetalleServicio> = {
         nivel: 1,
         nombre: "Arranque medido",
         para: "Una campaña de búsqueda bien medida, para empezar sin gastar a ciegas.",
-        precio: "desde USD 500 al mes, pauta aparte",
         incluye: [
           "Estrategia y palabras clave con intención de compra",
           "Medición de conversiones configurada antes de lanzar",
@@ -262,7 +262,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
       {
         nivel: 3,
         nombre: "A medida",
-        para: "Varias marcas, tienda online o integración con tu CRM.",
+        para: "Varias marcas, tienda online o integración con tu sistema de clientes.",
         base: "Sobre la Gestión completa:",
         incluye: [
           "Varias cuentas o líneas de negocio",
@@ -274,30 +274,30 @@ export const DETALLE: Record<string, DetalleServicio> = {
     ],
     variables: [
       { id: "pauta", label: "Inversión mensual en pauta", opciones: ["Hasta S/ 3,000", "S/ 3,000 a 10,000", "Más de S/ 10,000"] },
-      { id: "campanas", label: "Tipos de campaña", multiple: true, opciones: ["Búsqueda", "YouTube", "Performance Max", "Demand Gen"] },
+      { id: "campanas", label: "Tipos de campaña", multiple: true, opciones: ["Google", "YouTube", "Facebook e Instagram", "TikTok"] },
       { id: "medicion", label: "Medición actual", opciones: ["No tengo", "Tengo algo", "Está completa"] },
       { id: "destino", label: "Página de destino", opciones: ["Ya la tengo", "Necesito una"] },
     ],
     faq: [
       {
-        p: "¿Cuánto cuesta gestionar Google Ads?",
-        r: "Son dos costos separados. La pauta se paga directo a Google, desde tu cuenta y con tu tarjeta. Nuestro honorario de gestión se cotiza según la inversión mensual, el número de campañas y la medición que haga falta configurar. En la primera llamada revisamos tu caso y te enviamos una propuesta cerrada.",
+        p: "¿Cuánto cuesta gestionar campañas en Google, Meta o TikTok?",
+        r: "Son dos costos separados. La pauta se paga directo a cada plataforma, desde tu cuenta y con tu tarjeta. Nuestro honorario se cotiza según la inversión mensual, el número de campañas y la medición que haga falta configurar. En la primera llamada revisamos tu caso y te enviamos una propuesta por escrito.",
       },
       {
         p: "¿Pueden asegurarme resultados?",
         r: "No, y desconfía de quien lo haga. Las ventas dependen también de tu oferta, tu precio y tu atención. Lo que sí firmamos antes de empezar es una meta medible, y la evaluamos contigo en una fecha fijada.",
       },
       {
-        p: "¿La cuenta de Google Ads queda a mi nombre?",
-        r: "Sí. La cuenta es de tu empresa y la pauta se paga directo a Google con tu tarjeta. Si un día dejas de trabajar con nosotros, la cuenta, su historial y su medición se quedan contigo.",
+        p: "¿Las cuentas de anuncios quedan a mi nombre?",
+        r: "Sí. Las cuentas son de tu empresa y la pauta se paga directo a cada plataforma con tu tarjeta. Si un día dejas de trabajar con nosotros, las cuentas, su historial y su medición se quedan contigo.",
       },
       {
-        p: "¿Cuánto demoran los resultados de los anuncios en Google?",
-        r: "Las campañas de búsqueda empiezan a mostrarse desde que se publican. Las dos primeras semanas son de ajuste diario, y la meta se evalúa en la fecha que acordamos contigo antes de empezar.",
+        p: "¿Cuánto demoran los resultados de los anuncios?",
+        r: "Las campañas empiezan a mostrarse cuando la plataforma las aprueba. Las dos primeras semanas son de ajuste diario, y la meta se evalúa en la fecha que acordamos contigo antes de empezar.",
       },
       {
         p: "¿Qué miden como resultado?",
-        r: "Contactos, no clics: mensajes a WhatsApp, llamadas y formularios enviados desde el anuncio, cada uno con la campaña y la búsqueda que lo trajo.",
+        r: "Contamos los clics a WhatsApp, las llamadas y los formularios que llegan desde tus anuncios, y vemos qué campaña los trajo. En las campañas de búsqueda revisamos también las palabras que Google muestra en su reporte.",
       },
       {
         p: "¿Qué tipo de campañas manejan?",
@@ -333,11 +333,11 @@ export const DETALLE: Record<string, DetalleServicio> = {
     bajada:
       "Trabajamos las búsquedas que hace tu cliente antes de comprar y el estado técnico de tu web, para que Google te muestre y cada visita tenga un camino al contacto.",
     pregunta: "¿Por qué tu empresa no aparece en Google cuando te buscan?",
-    cierre: "¿Tu competencia aparece en Google y tú no?",
+    cierre: "Búscate en Google como te buscaría un cliente. Si sale tu competencia, hablemos.",
     lidera: ["roberth"],
     mockup: { tipo: "seo" },
     vsl: { src: "/videos/vsl/vsl-02-posicionamiento-seo.mp4", poster: "/images/vsl/vsl-02-posicionamiento-seo.jpg", titulo: "El libro sin portada", duracion: "3:00" },
-    oferta: "Posicionamiento para conseguir clientes, no solo visitas",
+    oferta: "Que las visitas de Google terminen en consultas",
     promesa:
       "Que aparezcas en las búsquedas que hace tu cliente antes de comprar y que esas visitas terminen en contactos, sin depender de pagar cada clic.",
     sin: [
@@ -365,7 +365,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
       tipo: "comparar",
       label: "SEO o pauta",
       titulo: "¿SEO o Google Ads? Qué le conviene a tu empresa",
-      texto: "No compiten: hacen trabajos distintos en tiempos distintos.",
+      texto: "Google Ads te muestra mientras pagas. El SEO tarda más, pero sus visitas no se cobran por clic.",
       columnas: [
         {
           nombre: "Google Ads",
@@ -391,7 +391,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
       respuesta:
         "No. Nadie controla el algoritmo de Google, y quien te asegura el primer lugar te está vendiendo humo. Lo que sí prometemos es el trabajo técnico y de contenido, medido mes a mes en Search Console.",
     },
-    noEsPara: "Quien necesita consultas este mes y no puede esperar: para eso, Google Ads.",
+    noEsPara: "Quien necesita consultas este mes y no puede esperar. Para eso está Google Ads.",
     casos: [],
     casoPendiente: "Aquí va el primer caso de posicionamiento SEO: datos de Search Console con permiso del cliente.",
     portafolio: [
@@ -429,7 +429,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
         para: "El diagnóstico ejecutado y trabajado mes a mes.",
         base: "Todo lo del Nivel 1, más:",
         incluye: [
-          "Correcciones técnicas: velocidad, estructura, títulos y datos estructurados",
+          "Correcciones técnicas de velocidad, estructura y títulos",
           "Páginas o contenidos que falten para cada búsqueda",
           "Medición de visitas que terminan en contacto",
           "Seguimiento mensual en Search Console y Analytics",
@@ -466,7 +466,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
       },
       {
         p: "¿Qué diferencia hay entre SEO y Google Ads?",
-        r: "Google Ads trae consultas desde la primera semana y pagas cada clic. El SEO tarda meses, pero las visitas que gana llegan sin pagar cada una. La mayoría de empresas usa las dos.",
+        r: "Google Ads trae consultas desde la primera semana y pagas cada clic. El SEO tarda meses, pero las visitas que gana llegan sin pagar cada una. Puedes usar los dos a la vez.",
       },
       {
         p: "¿Necesito una web nueva para hacer SEO?",
@@ -594,7 +594,6 @@ export const DETALLE: Record<string, DetalleServicio> = {
         nivel: 1,
         nombre: "Landing page",
         para: "Una página para una campaña o un servicio, lista para recibir anuncios.",
-        precio: "desde USD 350",
         incluye: [
           "Una página con un solo objetivo",
           "Textos orientados a conversión",
@@ -606,7 +605,6 @@ export const DETALLE: Record<string, DetalleServicio> = {
         nivel: 2,
         nombre: "Web corporativa",
         para: "Tu empresa completa, con una página por servicio lista para posicionar.",
-        precio: "desde USD 1,200",
         base: "Todo lo del Nivel 1, más:",
         incluye: [
           "Estrategia: arquitectura de contenido y palabras clave",
@@ -624,7 +622,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
         incluye: [
           "Tienda virtual o catálogo dentro del mismo sitio",
           "Sitio en más de un idioma",
-          "Integración con CRM, reservas o sistemas propios",
+          "Integración con tu sistema de clientes, reservas o sistemas propios",
           "Varias marcas o sitios",
         ],
       },
@@ -632,8 +630,8 @@ export const DETALLE: Record<string, DetalleServicio> = {
     variables: [
       { id: "tipo", label: "Tipo de sitio", opciones: ["Landing", "Web corporativa"] },
       { id: "secciones", label: "Secciones", opciones: ["Hasta 5", "6 a 10", "Más de 10"] },
-      { id: "contenido", label: "Contenido", multiple: true, opciones: ["Ya lo tengo", "Necesito redacción", "Necesito fotos o video"] },
-      { id: "integraciones", label: "Integraciones", multiple: true, opciones: ["CRM", "Reservas", "WhatsApp Business"] },
+      { id: "contenido", label: "Contenido", multiple: true, opciones: ["Ya lo tengo", "Lo escriben ustedes", "Necesito fotos o video"] },
+      { id: "integraciones", label: "Integraciones", multiple: true, opciones: ["Sistema de clientes", "Reservas", "WhatsApp Business"] },
       { id: "idioma", label: "Idiomas", opciones: ["Español", "Español + inglés"] },
     ],
     faq: [
@@ -711,7 +709,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
       },
     ],
     velocidad: {
-      primera: { cuando: "Semana 1", que: "El catálogo ordenado: categorías, filtros y cómo se cobra." },
+      primera: { cuando: "Semana 1", que: "El catálogo ordenado, con categorías, filtros y cómo se cobra." },
       final: { cuando: "Al lanzar", que: "La tienda publicada, con ventas y consultas medidas desde el primer día." },
     },
     destacado: {
@@ -723,11 +721,11 @@ export const DETALLE: Record<string, DetalleServicio> = {
         {
           nombre: "Tienda con pago en línea",
           cuando: "Volumen y compra repetida",
-          puntos: ["Carrito y pasarela de pago", "El cliente compra solo, a cualquier hora", "Conviene con ticket bajo o medio"],
+          puntos: ["Carrito y pago en línea con tarjeta", "El cliente compra solo, a cualquier hora", "Conviene si tu producto se compra sin mucha consulta"],
         },
         {
           nombre: "Catálogo con WhatsApp",
-          cuando: "Ticket alto o asesoría",
+          cuando: "Compra grande o con asesoría",
           puntos: ["Fichas con fotos y especificaciones", "Botón de cotizar con el producto ya elegido", "El cierre ocurre en la conversación"],
         },
       ],
@@ -741,9 +739,9 @@ export const DETALLE: Record<string, DetalleServicio> = {
     noPrometemos: {
       pregunta: "¿Una tienda virtual vende sola desde el primer día?",
       respuesta:
-        "No. Una tienda sin visitas no vende. La dejamos lista para posicionar y medida, pero las visitas llegan con Google Ads o con SEO, y eso conviene planificarlo desde el inicio.",
+        "No. Una tienda sin visitas no vende. La dejamos preparada para Google y con la medición instalada, pero hay que llevarle visitas con SEO o con campañas en Google, Meta y TikTok, y eso conviene planificarlo desde el inicio.",
     },
-    noEsPara: "Quien busca vender como consumidor por catálogo de otra marca: esto es para empresas con productos propios.",
+    noEsPara: "Quien vende a título personal el catálogo de otra marca. Esto es para empresas que quieren vender en su propia web.",
     casos: [],
     casoPendiente: "Aquí va el primer caso de tienda virtual, o una demo navegable.",
     portafolio: [
@@ -783,10 +781,10 @@ export const DETALLE: Record<string, DetalleServicio> = {
       {
         nivel: 2,
         nombre: "Tienda virtual",
-        para: "Venta completa en línea: carrito, pago y cada pedido medido.",
+        para: "Venta completa en línea, con carrito, pago y cada pedido medido.",
         base: "Todo lo del Nivel 1, más:",
         incluye: [
-          "Carrito y pasarela de pago",
+          "Carrito y pago en línea con tarjeta",
           "Ficha técnica descargable por producto",
           "Cada producto preparado para su búsqueda en Google",
           "Medición de ventas y consultas",
@@ -797,10 +795,10 @@ export const DETALLE: Record<string, DetalleServicio> = {
       {
         nivel: 3,
         nombre: "A medida",
-        para: "Catálogos grandes, venta B2B o integración con tus sistemas.",
+        para: "Catálogos grandes, venta a empresas o integración con tus sistemas.",
         base: "Sobre la Tienda virtual:",
         incluye: [
-          "Catálogo grande con carga masiva de productos",
+          "Catálogo grande, con todos tus productos subidos de una vez",
           "Integración con inventario o facturación",
           "Venta B2B con condiciones por cliente",
           "Publicación coordinada con tus marketplaces",
@@ -811,28 +809,28 @@ export const DETALLE: Record<string, DetalleServicio> = {
       { id: "cierre", label: "Cómo se cierra la venta", opciones: ["Cotización por WhatsApp", "Pago en línea", "Ambas"] },
       { id: "productos", label: "Productos", opciones: ["Hasta 50", "51 a 300", "Más de 300"] },
       { id: "ficha", label: "Ficha técnica descargable", opciones: ["No", "Sí"] },
-      { id: "integraciones", label: "Integraciones", multiple: true, opciones: ["Inventario", "Facturación", "CRM"] },
+      { id: "integraciones", label: "Integraciones", multiple: true, opciones: ["Inventario", "Facturación", "Sistema de clientes"] },
     ],
     faq: [
       {
         p: "¿Qué diferencia hay entre una tienda virtual y un catálogo online?",
-        r: "La tienda suma carrito y pago en línea, y conviene para volumen y compra repetida. El catálogo muestra tus productos con fotos y especificaciones, y el cierre ocurre por WhatsApp o llamada: conviene cuando el ticket es alto o el cliente necesita asesoría. Pueden convivir en el mismo sitio.",
+        r: "La tienda suma carrito y pago en línea, y conviene para volumen y compra repetida. El catálogo muestra tus productos con fotos y especificaciones, y el cierre ocurre por WhatsApp o llamada. Conviene cuando la compra es grande o el cliente necesita asesoría. Pueden convivir en el mismo sitio.",
       },
       {
         p: "¿Cómo funciona la cotización por WhatsApp?",
-        r: "Cada ficha tiene un botón que abre WhatsApp con un mensaje que ya incluye el producto elegido. Tu equipo recibe la consulta con todo lo necesario para responder.",
+        r: "Cada ficha tiene un botón que abre WhatsApp con un mensaje que ya incluye el producto elegido. Tu equipo recibe la consulta con el producto ya identificado y solo confirma cantidad y entrega.",
       },
       {
         p: "¿Puedo cobrar en línea con tarjeta?",
-        r: "Sí, con carrito y pasarela de pago. Qué pasarela conviene se define en la propuesta según tu negocio.",
+        r: "Sí. Tu cliente paga con tarjeta desde el carrito. Qué servicio procesa los pagos se define en la propuesta, según tu negocio.",
       },
       {
         p: "¿Mis productos van a aparecer en Google?",
-        r: "Cada producto tiene su propia página preparada para la búsqueda que le corresponde. Aparecer bien posicionado depende además de tu competencia, y suele tardar meses.",
+        r: "Cada producto tiene su propia página, preparada para que Google la lea. Desde el Nivel 02, también se prepara para su búsqueda. Aparecer bien posicionado depende además de tu competencia, y suele tardar meses.",
       },
       {
         p: "¿Por qué una tienda propia y no solo un marketplace?",
-        r: "En el marketplace la marca, los datos y la relación con el cliente son del marketplace. En tu tienda son tuyos. No es una u otra: pueden convivir.",
+        r: "En un marketplace compites al lado de otras marcas y dependes de sus reglas. En tu tienda, la marca y la relación con el cliente son tuyas. Puedes vender en los dos.",
       },
     ],
     relacionados: {
@@ -862,7 +860,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
     bajada:
       "Spots hechos con inteligencia artificial, con acabado de cine y el contenido del mes que los acompaña, sin set ni rodaje. Dirigidos plano por plano y entregados en semanas.",
     pregunta: "¿Por qué un spot publicitario tradicional cuesta tanto y tarda meses?",
-    cierre: "¿Vendes lo mismo que tu competencia y no se nota la diferencia?",
+    cierre: "Tu competencia vende algo parecido. Hagamos el spot por el que te recuerden a ti.",
     lidera: ["manuel", "julio"],
     mockup: {
       tipo: "reel",
@@ -924,9 +922,9 @@ export const DETALLE: Record<string, DetalleServicio> = {
       },
       {
         cliente: "Livoltek",
-        sector: "Energía solar / B2B",
+        sector: "Energía solar",
         titulo: "Video caso y cobertura en ExpoSolar 2025",
-        texto: "Con IA para explicar lo técnico: cómo encajan inversor, batería y medidor en un mismo sistema.",
+        texto: "Con IA para explicar lo técnico, cómo encajan inversor, batería y medidor en un mismo sistema.",
         servicios: ["Spot publicitario con IA", "Eventos corporativos y ferias"],
         href: "/casos/livoltek",
         poster: "/images/portfolio/posters/trad-comerciales-02.jpg",
@@ -957,8 +955,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
       {
         nivel: 1,
         nombre: "Spot",
-        para: "No es un video suelto: es el spot de una campaña, dirigido plano por plano y listo para cada canal.",
-        precio: "desde USD 1,500",
+        para: "El spot de una campaña, dirigido plano por plano y listo para cada canal.",
         incluye: [
           "Concepto, guion, storyboard y shot list",
           "Generación plano por plano con consistencia de personaje",
@@ -973,7 +970,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
         base: "Todo lo del Nivel 1, más:",
         incluye: [
           "Contenido mensual: videos, carruseles e imágenes de marca",
-          "Grilla del mes con objetivo por pieza",
+          "Calendario de publicaciones del mes, con el objetivo de cada una",
           "Locución y subtítulos en cada pieza",
           "Rondas de revisión antes de cada entrega",
         ],
@@ -1019,13 +1016,13 @@ export const DETALLE: Record<string, DetalleServicio> = {
       },
       {
         p: "¿Sirve para empresas técnicas o industriales?",
-        r: "Sí, y ahí es donde más rinde: lo que no se puede filmar (el interior de un equipo, un corte técnico, la escala real de una obra) se genera. Livoltek es un caso.",
+        r: "Sí. Lo que no se puede filmar, como el interior de un equipo o la escala real de una obra, se genera. Livoltek es un caso.",
       },
     ],
     relacionados: {
       titulo: "Servicios que se combinan con tu spot publicitario",
       texto:
-        "El spot rinde más cuando tiene dónde mostrarse: en la pantalla de tu stand durante una feria o en campañas de video con Google Ads.",
+        "El spot rinde más cuando tiene dónde mostrarse, en la pantalla de tu stand durante una feria o en campañas de video con Google Ads.",
       ids: ["eventos-corporativos", "google-ads"],
     },
     pendientes: [
@@ -1048,7 +1045,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
     bajada:
       "Cubrimos la feria de punta a punta, armamos la activación de tu stand y convertimos todo en contenido para las semanas siguientes. Un solo interlocutor del montaje a la entrega.",
     pregunta: "¿Por qué tu stand deja de rendir cuando termina la feria?",
-    cierre: "¿Tienes una feria o un evento corporativo en agenda?",
+    cierre: "¿Ya separaste tu stand? Asegura también quién lo va a grabar.",
     lidera: ["roberth"],
     mockup: { tipo: "media", src: "/videos/trad-coberturas-02.mp4", poster: "/images/portfolio/posters/trad-coberturas-02.jpg", etiqueta: "Cobertura de evento" },
     vsl: { src: "/videos/vsl/vsl-06-eventos-corporativos.mp4", poster: "/images/vsl/vsl-06-eventos-corporativos.jpg", titulo: "Los otros once meses", duracion: "3:34" },
@@ -1124,7 +1121,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
       },
       {
         cliente: "Livoltek",
-        sector: "Energía solar / B2B",
+        sector: "Energía solar",
         titulo: "ExpoSolar 2025",
         texto: "Video caso y cobertura de su participación, con IA para explicar lo técnico.",
         servicios: ["Eventos corporativos y ferias", "Spot publicitario con IA"],
@@ -1157,7 +1154,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
       {
         nivel: 1,
         nombre: "Cobertura",
-        para: "Ya tienes el stand armado. Falta que se vea y que quede en contenido.",
+        para: "Ya tienes el stand armado y te falta quién lo grabe, lo fotografíe y edite lo que vas a publicar.",
         incluye: [
           "Presencia en montaje y desmontaje",
           "Cobertura de cada día de feria en foto y video",
@@ -1217,7 +1214,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
       },
       {
         p: "¿Trabajan eventos corporativos que no son ferias?",
-        r: "Sí: lanzamientos, convenciones y activaciones de marca, con la misma lógica de cobertura y contenido.",
+        r: "Sí, también lanzamientos, convenciones y activaciones de marca, con la misma lógica de cobertura y contenido.",
       },
     ],
     relacionados: {
@@ -1259,23 +1256,23 @@ export const DETALLE: Record<string, DetalleServicio> = {
     sin: [
       {
         miedo: "Perseguir a la gente con un volante",
-        porque: "Nadie se detiene por un papel que no pidió.",
-        como: "Una experiencia que la gente quiere probar.",
+        porque: "Con tanto que ver en una feria, cuesta empezar una conversación.",
+        como: "Un juego en pantalla táctil, de uno o dos minutos.",
       },
       {
         miedo: "Explicar lo técnico con una charla",
-        porque: "Un folleto o una charla técnica pierde al visitante en el primer minuto.",
+        porque: "En una feria hay poco tiempo para explicar un producto técnico.",
         como: "El visitante entiende cómo funciona tu producto jugando.",
       },
       {
         miedo: "Pagar algo que sirve una sola vez",
-        porque: "Un juego para una sola feria es un gasto, no una inversión.",
-        como: "Se reutiliza en otras ferias, sedes o campañas.",
+        porque: "Una feria dura pocos días y conviene aprovechar lo que creaste para ella.",
+        como: "Con la versión reutilizable, el mismo videojuego te sirve en otras ferias, sedes o campañas.",
       },
     ],
     velocidad: {
-      primera: { cuando: "Primeras semanas", que: "Un prototipo jugable de la mecánica, probado con personas reales." },
-      final: { cuando: "Antes del evento", que: "El juego listo, probado y montado en el stand." },
+      primera: { cuando: "Primeras semanas", que: "Una primera versión que ya se juega." },
+      final: { cuando: "Antes del evento", que: "El videojuego listo y probado. Con el Videojuego de marca también lo montamos en tu stand y damos soporte durante el evento." },
     },
     destacado: {
       tipo: "pasos",
@@ -1293,9 +1290,8 @@ export const DETALLE: Record<string, DetalleServicio> = {
     },
     prometemos: [
       "Una mecánica diseñada para tu objetivo, no un juego genérico con tu logo",
-      "Pruebas con usuarios reales antes del evento",
-      "Montaje y soporte durante el evento",
-      "Una versión que se puede reutilizar",
+      "Pruebas antes del evento",
+      "Montaje, soporte en vivo y versión reutilizable con el Videojuego de marca",
     ],
     noPrometemos: {
       pregunta: "¿Todo juego a medida registra los datos de quien juega?",
@@ -1306,7 +1302,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
     casos: [
       {
         cliente: "Livoltek",
-        sector: "Energía solar / B2B",
+        sector: "Energía solar",
         titulo: "Juego para el stand de ExpoSolar",
         texto: "El visitante instala inversor, batería y medidor en cuatro casas y ve la energía en la app.",
         servicios: ["Videojuegos a medida", "Eventos corporativos y ferias"],
@@ -1371,7 +1367,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
         incluye: [
           "Capacitación interna con puntaje",
           "Simuladores de producto o de proceso",
-          "Registro de participantes e integración con tu CRM",
+          "Registro de participantes e integración con tu sistema de clientes",
           "Despliegue en varias sedes",
         ],
       },
@@ -1385,7 +1381,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
     faq: [
       {
         p: "¿Qué es un videojuego a medida para una marca?",
-        r: "Es un juego o una dinámica hecha para tu objetivo que explica tu producto o servicio de forma amigable: un reto en el stand, un simulador, una trivia o una capacitación con puntaje. La mecánica se diseña alrededor de lo que necesitas: captar datos, enseñar un procedimiento o que alguien entienda tu producto jugando.",
+        r: "Es un juego o una dinámica hecha para tu objetivo que explica tu producto o servicio de forma amigable, como un reto en el stand, un simulador, una trivia o una capacitación con puntaje. La mecánica se diseña alrededor de lo que necesitas, sea captar datos, enseñar un procedimiento o que alguien entienda tu producto jugando.",
       },
       {
         p: "¿En qué se puede jugar?",
@@ -1397,13 +1393,13 @@ export const DETALLE: Record<string, DetalleServicio> = {
       },
       {
         p: "¿Se puede combinar con la cobertura del evento?",
-        r: "Sí. El juego rinde más dentro de un evento bien cubierto, con la activación del stand coordinada por el mismo equipo.",
+        r: "Sí. El mismo equipo hace el juego, coordina la activación del stand y graba la feria.",
       },
     ],
     relacionados: {
-      titulo: "Servicios que se combinan con tu videojuego a medida",
+      titulo: "Graba tu feria o lleva el juego a tu capacitación",
       texto:
-        "El juego rinde más dentro de un evento bien cubierto, con la activación del stand coordinada por el mismo equipo. Y si es para tu personal, se vuelve una capacitación que la gente termina.",
+        "Si ya vas a tener gente jugando en tu stand, conviene grabarlo. También cubrimos tu feria con fotos y videos. Y si el juego es para tu equipo, lo armamos con puntaje.",
       ids: ["eventos-corporativos", "capacitacion-ia"],
     },
     pendientes: [
@@ -1478,7 +1474,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
     noPrometemos: {
       pregunta: "¿Cuatro sesiones convierten a tu equipo en productora?",
       respuesta:
-        "No. Le dan criterio, método y un sistema funcionando para producir el día a día con calidad. Las piezas de mayor exigencia (un spot para televisión, por ejemplo) siguen pidiendo dirección especializada.",
+        "No. Le sirven para crear el contenido de todos los días y para resolver con IA tareas repetidas de su área. Un spot para televisión sigue pidiendo dirección especializada.",
     },
     noEsPara: "Equipos que buscan una demostración de herramientas o un certificado.",
     casos: [],
@@ -1565,7 +1561,7 @@ export const DETALLE: Record<string, DetalleServicio> = {
       },
       {
         p: "¿Se puede hacer presencial o remota?",
-        r: "La modalidad se define en la propuesta, según dónde está tu equipo.",
+        r: "Sí, en las dos modalidades. La elegimos en la propuesta, según dónde está tu equipo.",
       },
     ],
     relacionados: {

@@ -189,7 +189,7 @@ export const TRADITIONAL_CHAPTERS: Chapter[] = [
     n: "01",
     id: "trad-comerciales",
     title: "Comerciales",
-    desc: "Producción comercial tradicional: grabación real con cámara, sin IA.",
+    desc: "Producción comercial tradicional, con grabación real con cámara, sin IA.",
     pieces: [
       { url: "/videos/trad-comerciales-01.mp4", label: "Comercial", client: "Resuelto Agency", wide: true },
       { url: "/videos/trad-comerciales-02.mp4", label: "Comercial", client: "Resuelto Agency", wide: true },

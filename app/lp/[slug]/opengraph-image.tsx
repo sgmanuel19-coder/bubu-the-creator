@@ -15,10 +15,10 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const { slug } = await params;
   const d = detalleNuevo(slug) ?? detalleExterior(slug);
   return tarjetaOg({
-    eyebrow: "RESUELTO · Agencia con IA",
+    eyebrow: "Agencia con IA",
     titulo: d ? `${d.h1} ${d.h1Acento}` : "RESUELTO",
-    bajada: d?.descripcionSeo ?? d?.bajada,
+    bajada: d?.bajada,
     ruta: "resueltoagency.com",
-    cta: "Cotizar →",
+    cta: "Cotizar",
   });
 }

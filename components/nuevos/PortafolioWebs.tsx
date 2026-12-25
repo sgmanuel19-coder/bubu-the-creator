@@ -20,9 +20,19 @@ const WEBS: Web[] = [
   { id: "napoli", nombre: "Napoli", rubro: "Joyería de plata", resuelve: "Catálogo editorial por colección para una marca premium.", chips: ["Colecciones", "Estilo premium", "Regalo"] },
 ];
 
+/* Webs publicadas, con enlace. Las pidió Roberth el 25-dic-2026. La de Livoltek la
+   hizo antes de formarse Resuelto, por eso se dice «trabajo previo de nuestro equipo». */
+const EN_LINEA: (Web & { url: string })[] = [
+  { id: "livoltek-peru", nombre: "Livoltek Perú", rubro: "Energía solar y baterías", resuelve: "Web de la marca en el Perú, con sus productos, noticias y contacto. Trabajo previo de nuestro equipo.", chips: ["Productos", "Noticias", "Contacto"], url: "https://pe.livoltek.com/" },
+  { id: "andet-solar", nombre: "ANDET Solar", rubro: "Equipos solares para tiendas e instaladores", resuelve: "Catálogo de 29 equipos con calculadora y cotización por WhatsApp.", chips: ["Catálogo", "Calculadora", "Cotización"], url: "https://www.andetsolar.com/" },
+  { id: "grimm-store", nombre: "Grimm Store", rubro: "Tienda para jugadores de Atlantica Online", resuelve: "Servicios, ofertas y guías del juego, con pedido por WhatsApp.", chips: ["Ofertas", "Guías", "WhatsApp"], url: "https://grimmstore.com/" },
+  { id: "circuito-media", nombre: "Circuito Media", rubro: "Medio de energía en Latinoamérica", resuelve: "Portal de noticias por país y por tecnología, con newsletter y fichas de proyectos.", chips: ["Noticias", "Proyectos", "Newsletter"], url: "https://www.circuitomedia.com/" },
+  { id: "rocol4", nombre: "ROCOL4", rubro: "Estudio y sello de música urbana", resuelve: "Dos caminos desde la portada, uno para el artista y otro para quien organiza un evento.", chips: ["Servicios", "Artistas", "Cotización"], url: "https://rocol4.com/" },
+];
+
 const INCLUYE = [
   { t: "Identidad propia", d: "Cada web se diseña para su rubro y su cliente. Ninguna parte de una plantilla." },
-  { t: "Catálogo que se recorre", d: "Categorías, buscador y filtros pensados en cómo busca tu cliente: por edad, por talla, por obra." },
+  { t: "Catálogo que se recorre", d: "Categorías, buscador y filtros pensados para la forma en que busca tu cliente, sea por edad, por talla o por obra." },
   { t: "Ficha que vende", d: "Variantes, precio, stock y un botón claro para pedir o agregar al carrito." },
   { t: "Pedido sin fricción", d: "Carrito, WhatsApp o cotización, según cómo vendes hoy." },
   { t: "Primero el celular", d: "Rápida y cómoda en el teléfono, que es donde llega la pauta." },
@@ -32,7 +42,7 @@ const INCLUYE = [
 function Browser({ w, onOpen, big = false }: { w: Web; onOpen: (w: Web) => void; big?: boolean }) {
   return (
     <button type="button" className={`pw-card${big ? " big" : ""}`} onClick={() => onOpen(w)} aria-label={`Ver la web de ${w.nombre}`}>
-      <span className="pw-bar"><i /><i /><i /><em>{w.nombre.toLowerCase().replace(/\s+/g, "")}.pe</em></span>
+      <span className="pw-bar"><i /><i /><i /><em>Diseño · {w.nombre}</em></span>
       <span className="pw-shot">
         <Image src={`/webs/${w.id}.jpg`} alt={`Web de ${w.nombre}, ${w.rubro}`} fill
           sizes={big ? "(max-width:900px) 100vw, 60vw" : "(max-width:900px) 100vw, 33vw"}
@@ -45,6 +55,25 @@ function Browser({ w, onOpen, big = false }: { w: Web; onOpen: (w: Web) => void;
         <span className="pi-facts">{w.chips.map((c) => <i key={c}>{c}</i>)}</span>
       </span>
     </button>
+  );
+}
+
+function EnLinea({ w, big }: { w: Web & { url: string }; big?: boolean }) {
+  const dominio = new URL(w.url).hostname.replace(/^www\./, "");
+  return (
+    <a className={`pw-card pw-enlinea ${big ? "big" : ""}`} href={w.url} target="_blank" rel="noopener noreferrer" aria-label={`Abrir la web de ${w.nombre}`}>
+      <span className="pw-bar"><i /><i /><i /><em>{dominio}</em></span>
+      <span className="pw-shot">
+        <Image src={`/webs/${w.id}.jpg`} alt={`Web de ${w.nombre}, ${w.rubro}`} fill sizes={big ? "(max-width:900px) 100vw, 65vw" : "(max-width:900px) 100vw, 50vw"}
+          style={{ objectFit: "cover", objectPosition: "top" }} />
+      </span>
+      <span className="pw-info">
+        <b>{w.nombre}</b>
+        <small>{w.rubro}</small>
+        <p>{w.resuelve}</p>
+        <span className="pi-facts">{w.chips.map((c) => <i key={c}>{c}</i>)}</span>
+      </span>
+    </a>
   );
 }
 
@@ -66,9 +95,20 @@ export default function PortafolioWebs() {
         <span className="pf-eyebrow">03 · Diseño de páginas web y catálogos</span>
         <h2>Diseño de páginas web <span>y catálogos</span> por rubro.</h2>
         <p className="pi-lead">
-          Una ferretería no se recorre igual que una pastelería. Mira cómo cambian el orden, las fotos y el pedido en
-          siete diseños de tienda, catálogo y carta digital.
+          Entra a cinco páginas web que ya están en línea. Más abajo hay siete diseños de tienda, catálogo y carta digital,
+          donde cambian el orden, las fotos y el pedido según el rubro.
         </p>
+      </section>
+
+      <section className="container-base">
+        <h3 className="pi-h3">Páginas web en línea</h3>
+        <div className="pw-grid pw-grid-2">
+          {EN_LINEA.map((w, i) => <EnLinea key={w.id} w={w} big={i === 0} />)}
+        </div>
+      </section>
+
+      <section className="container-base" style={{ marginTop: 64 }}>
+        <h3 className="pi-h3">Siete diseños por rubro</h3>
       </section>
 
       <section className="container-base pw-grid">

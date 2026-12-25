@@ -24,19 +24,19 @@ export const AREAS: Record<AreaId, { n: string; nombre: string; titulo: string; 
     n: "01",
     nombre: "Marketing digital y ventas online",
     titulo: "Marketing digital para que te encuentren y te escriban",
-    para: "Google Ads, SEO, páginas web y tiendas virtuales: lo que tu cliente ve cuando busca lo que vendes.",
+    para: "Estrategia, SEO, campañas en Google, Meta y TikTok, página web y tienda virtual. Contratas uno o los combinas.",
   },
   2: {
     n: "02",
     nombre: "Publicidad con IA y eventos",
     titulo: "Publicidad con IA y eventos para mostrar lo que vendes",
-    para: "El comercial de tu marca, los videos de tu feria y el juego que la gente prueba en tu stand.",
+    para: "Spots con IA, cobertura audiovisual de tus eventos y videojuegos para tu stand.",
   },
   3: {
     n: "03",
     nombre: "Capacitación en IA",
     titulo: "Capacitación en IA para empresas",
-    para: "Para que tu equipo haga su propio contenido con IA, sin depender de un proveedor para cada pieza.",
+    para: "Cuatro sesiones en vivo para que tu equipo cree sus propias soluciones con IA.",
   },
 };
 
@@ -72,11 +72,11 @@ const APROBADOS: Servicio[] = [
     area: 1,
     accentRgb: "0,169,196",
     title: "Posicionamiento SEO",
-    tagline: "¿Tu competencia aparece en Google y tú no? Trabajamos las búsquedas que hace tu cliente antes de comprar.",
+    tagline: "¿Tu competencia aparece en Google y tú no? Definimos tus palabras clave, mejoramos tu web y creamos el contenido que falta.",
     taglineExterior: "Una web que aparece en Google cuando alguien busca lo que vende tu empresa.",
     problema:
-      "Tu cliente escribe en Google justo lo que vendes y encuentra a tu competencia. Tu web existe, pero Google no entiende qué ofreces o prefiere otra respuesta. Y tú ni te enteras de las consultas que perdiste.",
-    desc: "Hacemos la lista de lo que tu cliente busca antes de comprar y revisamos si tu web lo responde. Corregimos lo que la frena: que cargue lento, que los títulos no digan qué vendes, que Google no pueda leerla. Después hacemos las páginas que faltan, una por cada servicio o producto que la gente busca. Y medimos cuántas de esas visitas terminan en un contacto.",
+      "Google suele mostrar primero las webs que responden con claridad a lo que la gente busca. Si la tuya todavía no lo hace, ahí tienes clientes por ganar.",
+    desc: "Empezamos con una estrategia de palabras clave, a partir de lo que tu cliente busca antes de comprar. Mejoramos la velocidad, la estructura y los títulos de tu web, y creamos las páginas y contenidos que faltan. Cada mes medimos cuántas visitas terminan en un contacto y te explicamos los resultados.",
     resultado: [
       "La lista de lo que busca tu cliente antes de comprar",
       "Una web que Google puede leer, sin errores que la frenen",
@@ -86,17 +86,17 @@ const APROBADOS: Servicio[] = [
     incluye: [
       "Auditoría técnica de tu web",
       "Mapa de las búsquedas que hace tu cliente antes de comprar",
-      "Correcciones técnicas: velocidad, estructura, títulos y datos estructurados",
+      "Correcciones técnicas de velocidad, estructura y títulos",
       "Páginas o contenidos que falten para cada búsqueda",
       "Seguimiento mensual en Search Console y Analytics",
     ],
     proceso: [
-      { paso: "Diagnóstico", texto: "Revisamos qué frena a tu web y hacemos la lista de lo que busca tu cliente antes de comprar. Aquí se decide qué página responde a cada búsqueda." },
+      { paso: "Diagnóstico", texto: "Analizamos tu web y definimos la estrategia de palabras clave, a partir de lo que tu cliente busca antes de comprar. De ahí sale qué página responde a cada búsqueda." },
       { paso: "Optimización", texto: "Corregimos los errores, los títulos y el orden de tu web, y hacemos las páginas que faltan." },
-      { paso: "Seguimiento", texto: "Cada mes recibes un reporte con los datos de Google: qué búsquedas suben, cuántas personas te contactan y qué ajustamos." },
+      { paso: "Seguimiento", texto: "Cada mes recibes un reporte con los datos de Google. Dice qué búsquedas suben, cuántas personas te contactan y qué ajustamos." },
     ],
     paraQuien:
-      "Empresas con un mercado que busca en Google y que quieren depender menos de pagar cada visita.",
+      "Industrias, tiendas virtuales, clínicas, instituciones educativas y empresas de servicios cuyo cliente busca en Google antes de comprar, y que quieren depender menos de pagar cada visita.",
     factores: ["Estado técnico de la web", "Número de páginas a trabajar", "Competencia del sector", "Ritmo de contenido nuevo"],
     precio: null,
     stack: ["Google Search Console", "Google Analytics 4", "Google Tag Manager", "Planificador de Palabras Clave"],
@@ -108,15 +108,15 @@ const APROBADOS: Servicio[] = [
     area: 1,
     accentRgb: "46,158,107",
     title: "Diseño de páginas web",
-    tagline: "¿Tu web existe y nadie te escribe? Hacemos la página de tu campaña o la web completa de tu empresa.",
+    tagline: "Una página web que explica lo que vendes, preparada para Google y pensada para que tu equipo de ventas reciba contactos.",
     problema:
-      "Tu web se ve bien, pero casi nadie llega. O llegan visitas, no entienden qué haces y se van. Mientras tanto, quien busca lo que vendes encuentra primero a tu competencia.",
-    desc: "Empezamos por lo que tu cliente quiere saber antes de escribirte: qué haces, para quién, qué trabajos has hecho y cómo contactarte. Con eso escribimos los textos, diseñamos la página y la programamos para que Google entienda de qué trata. Y dejamos medido cuántas visitas terminan en un clic a WhatsApp o en un formulario. Así hicimos la web que estás viendo.",
+      "Muchas webs se ven bien, pero reciben pocas visitas o no dejan claro cómo pedir una cotización. Son oportunidades de venta que se pueden recuperar.",
+    desc: "Empezamos por entender cómo vende tu empresa y qué preguntan tus clientes. Con eso definimos la estrategia, las palabras clave y las herramientas que tu web necesita, sea un catálogo, una calculadora, una agenda o un formulario. Después escribimos los textos, la diseñamos, la programamos y medimos los contactos que trae.",
     resultado: [
-      "Textos que explican qué vendes, escritos para tu cliente y no copiados de una plantilla",
-      "El botón de WhatsApp o el formulario siempre a la mano",
-      "Una web que se ve y se usa bien en el celular, donde te buscan",
-      "El número de personas que te contactan desde tu web",
+      "Los textos escritos por nosotros, a partir de lo que tus clientes preguntan",
+      "Una forma de pedir desde la página: WhatsApp, formulario o lo que use tu cliente",
+      "La misma web cómoda en el celular y en la computadora",
+      "El número de clics a WhatsApp y formularios, y de dónde llegaron",
     ],
     incluye: [
       "Estrategia: objetivo del sitio, arquitectura de contenido y palabras clave",
@@ -126,16 +126,16 @@ const APROBADOS: Servicio[] = [
       "Textos orientados a conversión y contacto directo por WhatsApp",
     ],
     proceso: [
-      { paso: "Estrategia", texto: "Definimos para qué va a servir tu web, qué páginas lleva y qué busca tu cliente en Google. Aquí se decide entre una página de campaña (landing), una web corporativa o una tienda virtual." },
-      { paso: "Desarrollo", texto: "Diseñamos y programamos a la vez, para que la web cargue rápido y Google la entienda desde que se publica." },
-      { paso: "Lanzamiento", texto: "Publicación, medición de contactos y ajustes con datos reales durante las primeras semanas." },
+      { paso: "Estrategia", texto: "Estudiamos tu negocio, a tu competencia y lo que buscan tus clientes. De ahí sale el plan de tu web, con sus páginas, sus palabras clave y las herramientas que va a tener." },
+      { paso: "Desarrollo", texto: "Escribimos, diseñamos y programamos a la vez. Vas viendo la página funcionando, en el celular y en la computadora." },
+      { paso: "Lanzamiento", texto: "La publicamos con la medición lista. En la web de tu empresa también revisamos cómo la usa la gente y hacemos ajustes." },
     ],
     paraQuien:
-      "Empresas cuyo cliente busca en Google antes de comprar: servicios profesionales, B2B, industria, salud y educación.",
+      "Empresas cuyo cliente pregunta y compara antes de comprar, como industrias, clínicas, instituciones educativas y empresas de servicios.",
     factores: ["Landing o web corporativa", "Número de secciones", "Integraciones", "Contenido que hay que producir"],
     precio: null,
     stack: ["Next.js", "Tailwind CSS", "Vercel", "Google Search Console", "Google Analytics 4"],
-    tags: ["Página de campaña (landing)", "Web de tu empresa", "Escribimos los textos", "Ves cuántos te escriben"],
+    tags: ["Página de campaña (landing)", "Web de tu empresa", "Escribimos los textos", "Contamos los clics a WhatsApp"],
   },
   {
     n: "05",
@@ -143,9 +143,9 @@ const APROBADOS: Servicio[] = [
     area: 2,
     accentRgb: "217,164,65",
     title: "Spot publicitario con IA",
-    tagline: "¿Necesitas un comercial para tu marca? Lo hacemos con IA, sin set ni rodaje, y apruebas las escenas antes de producir.",
+    tagline: "Un comercial hecho con IA, sin set ni rodaje. Apruebas las escenas antes de producir.",
     problema:
-      "En un rodaje pagas actores, locación y equipo antes de ver una toma. Si algo no funciona, corregirlo puede significar volver a grabar. Y muchas veces ya no queda presupuesto para lo que ibas a publicar el resto del mes.",
+      "Con el rodaje ya pagado, corregir una escena puede significar volver a grabar. Y muchas veces ya no queda presupuesto para lo que ibas a publicar el resto del mes.",
     desc: "Te mostramos el guion y las imágenes de cada escena antes de producir. Si algo no te convence, se cambia ahí. Cuando lo apruebas, creamos el video completo, con el mismo personaje de principio a fin. Y si necesitas publicaciones para todo el mes, las hacemos con el estilo del spot, para que se reconozca que son de tu marca.",
     resultado: [
       "Un comercial sin actores ni locación, con la fecha de entrega por escrito",
@@ -161,12 +161,12 @@ const APROBADOS: Servicio[] = [
       "Formatos y cortes listos para cada canal",
     ],
     proceso: [
-      { paso: "Dirección", texto: "La idea, el guion y una imagen de cada escena. Nada se produce hasta que lo apruebas." },
+      { paso: "Dirección", texto: "Escribimos la idea y el guion, y preparamos una imagen de cada escena para que la apruebes." },
       { paso: "Producción", texto: "Creamos cada escena con IA y la corregimos hasta que combina con las demás." },
-      { paso: "Acabado", texto: "Edición, color, sonido y exportación por formato. Se entrega el paquete completo, no piezas sueltas." },
+      { paso: "Acabado", texto: "Edición, color, sonido y exportación por formato. Recibes juntas todas las versiones de tu spot." },
     ],
     paraQuien:
-      "Marcas con un momento comercial concreto (lanzamiento, temporada alta, reposicionamiento) que necesitan que la gente las recuerde.",
+      "Marcas con un momento comercial concreto (lanzamiento, temporada alta, cambio de imagen) que necesitan que la gente las recuerde.",
     factores: ["Duración del spot", "Personajes que hablan en cámara", "Volumen de contenido mensual", "Locución y música"],
     precio: null,
     stack: ["Higgsfield", "Kling 3.0", "Seedance 2.0", "Nano Banana Pro", "ElevenLabs", "HeyGen", "Suno", "CapCut Pro", "DaVinci Resolve"],
@@ -178,10 +178,10 @@ const APROBADOS: Servicio[] = [
     area: 2,
     accentRgb: "224,112,92",
     title: "Eventos corporativos y ferias",
-    tagline: "¿Qué te queda cuando termina la feria? Fotos y videos editados, y un juego o una demostración para tu stand si lo necesitas.",
+    tagline: "Filmación, fotografía y videos editados de tu evento. Y un videojuego o una demostración para tu stand si lo necesitas.",
     problema:
-      "Pagaste el stand, el montaje y varios días de feria. Al terminar tienes una carpeta de fotos sin editar y ningún video para publicar. Solo se enteró quien pasó por ahí.",
-    desc: "Vamos al montaje, a cada día de feria y al desmontaje. Grabamos y fotografiamos tu stand, tus productos y a la gente que te visita. Te entregamos videos cortos durante la feria, para que publiques mientras ocurre, y al final las fotos editadas y un video que resume todo. Si también quieres atraer visitas al stand, armamos la demostración, el juego o la barra y coordinamos a los proveedores.",
+      "Una feria o un lanzamiento toma semanas de preparación y dura pocos días. Con un plan de contenido, también llega a quienes no pudieron ir.",
+    desc: "Preparamos un plan estratégico de cobertura con tus objetivos y los momentos clave. Nos encargamos de la filmación y la fotografía desde el montaje hasta el cierre, y te entregamos videos cortos durante el evento. Después recibes las fotos editadas y un video resumen. Si quieres atraer más visitas a tu stand, sumamos una demostración, un videojuego o una barra y coordinamos a los proveedores.",
     resultado: [
       "Videos cortos para tus redes durante la feria",
       "Fotos editadas, listas para publicar",
@@ -196,7 +196,7 @@ const APROBADOS: Servicio[] = [
       "After movie y piezas post-evento",
     ],
     proceso: [
-      { paso: "Concepto", texto: "Definimos qué quieres mostrar, qué videos necesitas y, si hay activación, qué va a hacer el visitante en tu stand." },
+      { paso: "Plan estratégico", texto: "El plan reúne los objetivos, los momentos clave, las piezas que necesitas y, si hay activación, la experiencia de quien visita tu stand." },
       { paso: "Montaje y feria", texto: "Grabamos desde el montaje hasta el último día y te vamos entregando los videos cortos." },
       { paso: "Contenido", texto: "Editamos las fotos y el video resumen, para que publiques mientras el evento todavía se recuerda." },
     ],
@@ -205,25 +205,47 @@ const APROBADOS: Servicio[] = [
     factores: ["Días de evento", "Bloques que se contratan", "Activación en el stand", "Piezas post-evento"],
     precio: null,
     stack: ["Notion", "CapCut Pro", "Adobe Premiere", "ElevenLabs"],
-    tags: ["Fotos y videos del evento", "Videos para tus redes", "Video resumen", "Juegos para el stand"],
+    tags: ["Fotos y videos del evento", "Videos para tus redes", "Video resumen", "Videojuegos para el stand"],
   },
 ];
 
 // De los otros cuatro, solo la frase corta que sale en «Servicios relacionados».
 const FRASES: Record<string, Partial<Servicio>> = {
   "google-ads": {
-    tagline: "¿Inviertes en anuncios y no sabes cuál te trae clientes? Te mostramos qué campaña trae contactos y cuál solo gasta.",
-    taglineExterior: "Anuncios en Google con medición: qué campaña trae contactos y cuál solo gasta.",
+    tagline: "¿Inviertes en anuncios y no sabes cuál te trae clientes? Definimos la estrategia, optimizamos tus campañas y te explicamos los resultados.",
+    taglineExterior: "Anuncios en Google, Meta y TikTok con medición: qué campaña trae contactos y cuál solo gasta.",
+    problema: "Una campaña puede tener muchos clics y pocas consultas. Sin un análisis de los datos es difícil saber dónde conviene invertir más y qué hay que cambiar.",
+    desc: "Definimos la estrategia, elegimos las palabras clave de quien está por comprar y escribimos los anuncios. Medimos los clics a WhatsApp, las llamadas y los formularios, optimizamos las campañas y movemos la inversión hacia lo que trae consultas. Cada mes traducimos los datos en decisiones que puedes entender.",
+    resultado: ["Saber qué campaña trae clientes y cuál solo gasta", "El presupuesto puesto en lo que trae consultas", "Una cuenta a nombre de tu empresa, con todo su historial", "Cada mes, qué pasó y qué sigue, por escrito"],
+    proceso: [
+      { paso: "Conteo", texto: "Configuramos qué cuenta como consulta y acordamos la meta por escrito, antes de gastar." },
+      { paso: "Encendido", texto: "Publicamos la campaña y los anuncios. Las dos primeras semanas los revisamos todos los días." },
+      { paso: "Ajuste", texto: "Quitamos las búsquedas que no sirven y movemos el presupuesto hacia las que traen consultas. Cada mes recibes un reporte con los resultados y los próximos pasos." },
+    ],
+    tags: ["Google, Meta y TikTok", "Consultas contadas", "Objetivo por escrito", "Cuenta a tu nombre"],
   },
   "tienda-virtual": {
-    tagline: "¿Vendes por chat y quieres tu propia tienda virtual? Una página por producto, con pago en línea o cotización por WhatsApp.",
+    tagline: "Diseñamos tu tienda virtual o tu catálogo online, con una página por producto y pago en línea o cotización por WhatsApp.",
+    desc: "Un mismo equipo define la estrategia, diseña, programa y mide tu tienda, con una página por producto y filtros para encontrarlo rápido. Si tu cliente compra solo, lleva carrito y pago en línea. Si necesita asesoría, un botón para pedir la cotización por WhatsApp.",
     taglineExterior: "Una tienda virtual propia: una página por producto, con pago en línea o cotización por WhatsApp.",
   },
   "videojuegos-a-medida": {
-    tagline: "¿Y si tu cliente entendiera tu producto jugando? Juegos para tu stand, tu marca o tu equipo.",
+    tagline: "Un videojuego con tu marca y tu producto, para que la gente pare en tu stand y entienda lo que vendes.",
+    problema: "Un folleto o una charla técnica no siempre logran que alguien se detenga. Un videojuego le muestra tu producto mientras participa.",
+    desc: "Creamos videojuegos de marca, retos para stands, simuladores y capacitaciones con puntaje. Partimos de tu objetivo, diseñamos la experiencia completa y la probamos antes del evento.",
   },
   "capacitacion-ia": {
-    tagline: "¿Tu equipo usa IA y todo sale genérico? Aprende en cuatro sesiones en vivo, con tu propia marca.",
+    tagline: "Cuatro sesiones en vivo para que tu equipo cree soluciones con IA a la medida de su trabajo.",
+    problema: "Muchas empresas ya usan inteligencia artificial, pero cada persona lo hace a su manera. Sin un método, los resultados cambian de una persona a otra y se pierde tiempo corrigiendo.",
+    desc: "El programa es en vivo, presencial o remoto, y se trabaja con tu propia marca. Tu equipo aprende a plantear un problema, a darle a la IA la información correcta y a revisar lo que entrega. Lo dicta un equipo que usa IA todos los días en proyectos de marketing y publicidad.",
+    resultado: ["Una guía de tu marca que la IA usa cada vez", "Una pieza de tu marca hecha durante la capacitación", "El calendario de contenido de los próximos 30 días", "Un equipo que ya no empieza de cero cada semana"],
+    proceso: [
+      { paso: "Diagnóstico", texto: "Vemos en qué trabaja tu equipo, qué herramientas usa y qué tareas le toman más tiempo." },
+      { paso: "Capacitación", texto: "Cuatro sesiones en vivo, con explicación y trabajo sobre tu marca." },
+      { paso: "Rutina", texto: "Tu equipo arma el calendario del mes siguiente y define quién revisa cada pieza." },
+    ],
+    paraQuien: "Jefes de marketing y de otras áreas con un equipo que ya usa IA, cada persona a su manera, y necesita un método común.",
+    tags: ["Presencial o remoto", "Cuatro sesiones en vivo", "Marketing y otras áreas", "Con tu marca"],
   },
 };
 

@@ -20,7 +20,7 @@ export default function PrivacidadPage() {
                    leading-relaxed [&_strong]:text-cream [&_strong]:font-semibold
                    [&_a]:underline [&_a]:decoration-white/30 hover:[&_a]:text-cream"
       >
-        <h1 className="font-display text-4xl md:text-5xl text-cream mb-2">
+        <h1 className="font-display font-black tracking-[-.04em] text-4xl md:text-5xl text-cream mb-2">
           Política de Privacidad
         </h1>
         <p className="text-sm text-muted/60">Última actualización: 18 de octubre de 2026</p>

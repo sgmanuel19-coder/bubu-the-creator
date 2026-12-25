@@ -38,8 +38,12 @@ No volver a crear rutas `/taller`.
 3. CSP en `next.config.ts`: si se embebe un origen nuevo en iframe,
    agregarlo a `frame-src`.
 4. Identidad visual del sitio: tokens en `app/globals.css` (`--bg` #0D0C08,
-   `--cream` #F4F0DE, azul `--green` #1A80FF, Inter).
+   `--cream` #F4F0DE, azul `--green` #1A80FF, títulos en Montserrat 800 a 900, texto en Inter, datos en IBM Plex Mono).
 5. Probar con `npm run build` antes de push (el push a main deploya solo).
+6. Antes de publicar, correr `node herramientas/control-linea-grafica.mjs http://localhost:3100`.
+   Si dice FALLA, no se publica. Una sola plantilla de servicio (`components/nuevos/ServicioDetalle.tsx`)
+   y una de caso (`app/casos/[slug]/page.tsx`). Ningún texto arranca con `opacity: 0` ni detrás de
+   una cortina (`clip-path`).
 
 ## Env vars (Vercel)
 

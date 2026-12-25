@@ -5,7 +5,7 @@ import { OG_SIZE, tarjetaOg } from "@/lib/og-tarjeta";
 
 // Vista previa al compartir cada servicio. Sin este archivo la página
 // redefine openGraph y se queda sin imagen.
-export const alt = "Servicio de RESUELTO, agencia de publicidad con IA en Lima";
+export const alt = "Servicio de RESUELTO, agencia de marketing y publicidad con IA";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
@@ -18,10 +18,10 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const d = DETALLE_NUEVO[slug] ?? DETALLE[slug];
   const titulo = d ? `${d.h1} ${d.h1Acento}` : "Servicios de RESUELTO";
   return tarjetaOg({
-    eyebrow: "RESUELTO · Servicio",
+    eyebrow: "Servicio",
     titulo,
     bajada: d?.bajada,
     ruta: `resueltoagency.com/servicios/${slug}`,
-    cta: "Cotizar →",
+    cta: "Cotizar",
   });
 }

@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { SITE } from '@/lib/constants';
+import { SITE } from '@/lib/nuevos/constants';
 import { SERVICIOS } from '@/lib/servicios';
 import { GUIAS } from '@/lib/guias';
 
@@ -8,14 +8,11 @@ const BASE = 'https://www.resueltoagency.com';
 // Fecha real del último cambio de contenido de cada grupo. Google deja de
 // creer en un lastmod que no se mueve o que se mueve sin cambios: actualizar
 // solo cuando cambie el texto de esas páginas.
-// Servicios con texto nuevo el 24-dic-2026.
-const SERVICIOS_24_DIC = ['posicionamiento-seo', 'diseno-paginas-web', 'spot-publicitario-ia', 'eventos-corporativos'];
-
 const EDITADO = {
-  inicio: '2026-12-23',
-  servicios: '2026-12-23',
-  casos: '2026-12-23',
-  nosotros: '2026-12-21',
+  inicio: '2026-12-25',
+  servicios: '2026-12-25',
+  casos: '2026-12-25',
+  nosotros: '2026-12-25',
   legal: '2026-12-23',
 };
 
@@ -23,10 +20,8 @@ const EDITADO = {
  * Sitemap servido en /sitemap.xml (lo declara app/robots.ts).
  *
  * Solo entra aquí lo que queremos que Google indexe. Quedan FUERA a propósito:
- *  - /energia            landing de cold email: se llega por link directo, no por búsqueda
  *  - /sistemas-ia        redirect 308 a /servicios
  *  - /ia-content-system  portal privado tras login
- *  - /noticias           eliminada el 2026-12-21 (redirige a /)
  *  - /trap-bot           honeypot
  *  - /masterclass        noindex a propósito (landing de pauta)
  *  - /empezar            noindex a propósito (embudo de pauta)
@@ -50,7 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // ── Una página por servicio: oferta, portafolio y paquetes ──────────────
   const servicios: MetadataRoute.Sitemap = SERVICIOS.map((sv) => ({
     url: `${BASE}/servicios/${sv.id}`,
-    lastModified: new Date(SERVICIOS_24_DIC.includes(sv.id) ? '2026-12-24' : EDITADO.servicios),
+    lastModified: new Date(EDITADO.servicios),
     changeFrequency: 'monthly' as const,
     priority: 0.8,
   }));
@@ -58,13 +53,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // ── Guías: una por pregunta de búsqueda ──────────────────────────────────
   const guias: MetadataRoute.Sitemap = [
     {
-      url: `${BASE}/guias`,
+      url: `${BASE}/noticias`,
       lastModified: new Date(GUIAS.map((g) => g.actualizado).sort().at(-1)!),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
     ...GUIAS.map((g) => ({
-      url: `${BASE}/guias/${g.slug}`,
+      url: `${BASE}/noticias/${g.slug}`,
       lastModified: new Date(g.actualizado),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
@@ -80,6 +75,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: `${BASE}/casos-de-exito-energia-solar`,
+      lastModified: new Date(EDITADO.casos),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
       url: `${BASE}/servicios`,
       lastModified: new Date(EDITADO.servicios),
       changeFrequency: 'monthly',
@@ -87,15 +88,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/casos`,
-      lastModified: new Date('2026-12-24'),
+      lastModified: new Date(EDITADO.casos),
       changeFrequency: 'monthly',
       priority: 0.8,
-    },
-    {
-      url: `${BASE}/casos/andet-solar`,
-      lastModified: new Date('2026-12-24'),
-      changeFrequency: 'monthly',
-      priority: 0.6,
     },
     ...casos,
     ...servicios,

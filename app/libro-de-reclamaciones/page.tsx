@@ -19,7 +19,7 @@ export default function LibroReclamacionesPage() {
         className="mx-auto max-w-3xl px-6 pt-36 pb-24 font-body text-muted leading-relaxed
                    [&_a]:underline [&_a]:decoration-white/30 hover:[&_a]:text-cream"
       >
-        <h1 className="font-display text-4xl md:text-5xl text-cream mb-3">Libro de Reclamaciones</h1>
+        <h1 className="font-display font-black tracking-[-.04em] text-4xl md:text-5xl text-cream mb-3">Libro de Reclamaciones</h1>
         <p className="mb-10">
           Conforme al Código de Protección y Defensa del Consumidor, este establecimiento cuenta con un
           Libro de Reclamaciones a tu disposición.

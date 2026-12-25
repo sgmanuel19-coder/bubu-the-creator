@@ -89,7 +89,7 @@ export default function LandingPortafolio({
       <motion.p
         key={capitulo.id}
         className="lp-pf-desc"
-        initial={{ opacity: 0, y: 8 }}
+        initial={{ y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35 }}
       >
@@ -110,7 +110,7 @@ export default function LandingPortafolio({
             <motion.div
               key={capitulo.id}
               className="lp-pf-track"
-              initial={{ opacity: 0 }}
+              initial={false}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.35, ease: EASE }}
             >

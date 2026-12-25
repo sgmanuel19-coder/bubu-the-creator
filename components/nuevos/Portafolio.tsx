@@ -280,7 +280,7 @@ const ESCALA = [
     poster: "/images/portfolio/posters/comercial-09.jpg",
     tipo: "Una escena, un personaje",
     rondas: "1 o 2 rondas",
-    linea: "Sale en las primeras versiones y queda ahí. Es lo más rápido de producir.",
+    linea: "Queda bien en las primeras versiones. Es lo más rápido de producir.",
   },
   {
     n: "02",
@@ -422,20 +422,13 @@ function EscalaExactitud() {
 
           <div className="pf-scale-foot">
             <p className="pf-scale-note">
-              Cuéntanos tu idea y te decimos a cuál se parece.{" "}
-              <a href="/guias/cuanto-cuesta-un-spot-publicitario" className="underline underline-offset-4">Lee la guía de precios de un spot</a>.
+              Cuéntanos tu idea y preparamos una propuesta para tu proyecto.{" "}
+              <a href="/noticias/cuanto-cuesta-un-spot-publicitario" className="underline underline-offset-4">Lee la guía de precios de un spot</a>.
             </p>
-            {/* El mensaje va precargado: el prospecto llega al chat ya diciendo
-                de dónde salió, sin tener que redactar nada. */}
+            {/* Va al formulario, que guarda de qué campaña llegó. */}
             <a
               className="pf-scale-cta"
-              data-wa="cotizar"
-              data-loc="portafolio"
-              href={`${SITE.links.whatsapp}?text=${encodeURIComponent(
-                "Hola, vengo del portafolio y quiero cotizar un proyecto."
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/cotizar"
             >
               Cotizar mi proyecto <span aria-hidden="true">→</span>
             </a>
@@ -663,9 +656,9 @@ const PORTAFOLIOS: { id: PortafolioId; n: string; title: string; desc: string; t
   {
     id: "interactivas",
     n: "02",
-    title: "Soluciones interactivas",
-    desc: "Juegos, experiencias para stands y piezas que el público toca y usa.",
-    tags: ["Juegos de marca", "Stands", "Activaciones"],
+    title: "Videojuegos y experiencias para stands",
+    desc: "Videojuegos, experiencias para stands y piezas que el público toca y usa.",
+    tags: ["Videojuegos de marca", "Stands", "Activaciones"],
   },
   {
     id: "web",
@@ -705,6 +698,20 @@ function PortafolioSelector({ active, onSelect }: { active: PortafolioId; onSele
   );
 }
 
+// Quien llega con /casos?portafolio=web debe leer sobre webs, no sobre spots.
+const CABECERA: Partial<Record<PortafolioId, { a: string; b: string; texto: ReactNode }>> = {
+  web: {
+    a: "Páginas web que hicimos,", b: "y qué trajeron.",
+    texto: (
+      <>
+        La de <strong>ANDET Solar</strong> pasó de 0 a 70 clics orgánicos al mes desde Google en las
+        primeras semanas. <a href="/casos/andet-solar">Lee el caso</a> o mira más abajo
+        los demás diseños.
+      </>
+    ),
+  },
+};
+
 export default function Portafolio() {
   const [open, setOpen] = useState<Piece | null>(null);
   const [openImage, setOpenImage] = useState<ImagePiece | null>(null);
@@ -714,8 +721,12 @@ export default function Portafolio() {
   // Permite enlazar directo a un portafolio: /casos?portafolio=web
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get("portafolio");
-    if (q && PORTAFOLIOS.some((p) => p.id === q)) setActivo(q as PortafolioId);
+    if (q && q !== "audiovisual" && PORTAFOLIOS.some((p) => p.id === q)) {
+      setActivo(q as PortafolioId);
+    }
   }, []);
+
+  const cab = CABECERA[activo];
 
   const elegir = useCallback((id: PortafolioId) => {
     setActivo(id);
@@ -736,13 +747,14 @@ export default function Portafolio() {
         <div className="container-base" style={{ position: "relative", zIndex: 2 }}>
           <span className="pf-eyebrow">Casos · Resuelto</span>
           <h1 className="pf-h1">
-            Spots, videos y ferias<br /><span className="pf-ia-text">que hicimos, y para quién.</span>
+            {cab?.a ?? "Spots con IA, videojuegos y eventos"}{" "}<br /><span className="pf-ia-text">{cab?.b ?? "que creamos para WIN, Hexing y Wellmax"}</span>
           </h1>
-          <p className="pf-sub">
-            Para <strong>WIN, Livoltek y Wellmax</strong> hicimos spots con IA, videos de producto,
-            contenido para redes y la cobertura de una feria. En cada caso lees qué necesitaba el
-            cliente, qué hicimos y qué se logró. También están los trabajos que el equipo hizo para
-            Wong y Redondos antes de Resuelto.
+          {cab && <p className="pf-sub">{cab.texto}</p>}
+          <p className="pf-sub" hidden={Boolean(cab)}>
+            Nuestro portafolio de marketing y publicidad con IA muestra cómo ayudamos a empresas de
+            telecomunicaciones, energía e iluminación a que sus clientes entiendan lo que venden y las elijan. Un
+            mismo equipo hace la estrategia, produce cada pieza y explica los resultados. En cada caso lees qué necesitaba la empresa, qué solución creamos
+            y qué se logró.
           </p>
 
           {/* stats */}
@@ -778,14 +790,32 @@ export default function Portafolio() {
           <div>
             <span className="hm-eyebrow">Casos de éxito</span>
             <h2 id="casos-de-exito-title">
-              Spots y campañas con IA<br />
-              <span className="hm-grad">para marcas reales.</span>
+              El contenido de WIN en TikTok{" "}<br />
+              <span className="hm-grad">suma +2.5M vistas al año</span>
             </h2>
           </div>
-          <p>Elige una pieza de la lista para verla. Más abajo puedes leer cada caso.</p>
+          <p>Es el contenido que creamos para WIN Internet. Lee este caso y los demás, y después mira las piezas.</p>
         </div>
-        <CasosReel />
         <CasosEnlaces />
+        <CasosReel />
+        <p className="pf-contacto">
+          <a className="sv-btn" href="/cotizar">Cotizar →</a>
+          <a className="sv-btn sd-btn-wa" href={`${SITE.links.whatsapp}?text=${encodeURIComponent("Hola, vi sus casos y quiero contarles mi proyecto.")}`} data-loc="casos" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a>
+        </p>
+      </section>
+
+      {/* ── TESTIMONIOS ── */}
+      <section className="container-base pf-testi">
+        <span className="pf-eyebrow">Lo que dicen</span>
+        <div className="pf-testi-grid">
+          {SITE.proof.testimonials.map((t, i) => (
+            <div className="pf-t" key={i}>
+              <span className="q">&ldquo;</span>
+              <p>{t.text}</p>
+              <footer><b>{t.company}</b><span>{t.role}</span></footer>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* ── SELECTOR — los tres portafolios ── */}
@@ -817,7 +847,7 @@ export default function Portafolio() {
           onOpen={setOpen}
           paused={anyOpen}
           eyebrow="El trabajo"
-          title={<>Spots, video de producto<br />y contenido con IA.</>}
+          title={<>Un comercial con IA se hace{" "}<br />sin set ni rodaje</>}
         />
       </section>
 
@@ -847,10 +877,9 @@ export default function Portafolio() {
       <section className="pf-archive">
         <div className="container-base">
           <span className="pf-eyebrow pf-eyebrow-cream">Trayectoria del equipo</span>
-          <h2>Campañas anteriores,<br /><span>con cámara y rodaje.</span></h2>
+          <h2>Antes de la IA, el equipo ya producía{" "}<br /><span>con cámara para Wong y Redondos</span></h2>
           <p className="pf-lead">
-            Antes de trabajar con IA, el equipo produjo para Wong, Redondos e iO del BCP desde agencias
-            y productoras. De ahí viene la forma de dirigir que hoy usamos en cada spot con IA.
+            También produjo para iO del BCP, desde agencias y productoras. De ahí viene la forma de dirigir que hoy usamos en cada spot con IA.
           </p>
 
           {/* 2026-12-21: se quitó la tira de láminas de casos con texto
@@ -873,29 +902,18 @@ export default function Portafolio() {
       </section>
       </div>)}
 
-      {/* ── TESTIMONIOS ── */}
-      <section className="container-base pf-testi">
-        <span className="pf-eyebrow">Lo que dicen</span>
-        <div className="pf-testi-grid">
-          {SITE.proof.testimonials.map((t, i) => (
-            <div className="pf-t" key={i}>
-              <span className="q">&ldquo;</span>
-              <p>{t.text}</p>
-              <footer><b>{t.company}</b><span>{t.role}</span></footer>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* ── CTA ── */}
       <section className="pf-cta">
         <div className="pf-glow-cta" />
         <div className="container-base" style={{ position: "relative", zIndex: 2 }}>
-          <h2>Cuéntanos<br />tu proyecto.</h2>
-          <p>Puede ser un spot, una página web, tus anuncios en Google, una feria o un juego para tu stand. Dinos qué vendes y para cuándo lo necesitas, y te respondemos en 1 día hábil.</p>
-          <a className="pf-btn" href={SITE.links.whatsapp} data-loc="cierre" target="_blank" rel="noopener noreferrer">
-            Hablemos por WhatsApp →
-          </a>
+          <h2>Cuéntanos qué quieres lograr{" "}<br />y creamos la solución contigo</h2>
+          <p>Puede ser un spot con IA, una página web, una campaña en Google, la cobertura de tu evento o un videojuego para tu stand. Te respondemos en 1 día hábil. Apruebas cada etapa antes de que sigamos con la siguiente.</p>
+          <div className="hm-cta-row">
+            <a className="pf-btn" href="/cotizar">Cotizar →</a>
+            <a className="hm-btn-outline" href={SITE.links.whatsapp} data-loc="cierre" target="_blank" rel="noopener noreferrer">
+              Hablemos por WhatsApp
+            </a>
+          </div>
         </div>
       </section>
     </div>

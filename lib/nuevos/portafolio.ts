@@ -125,7 +125,7 @@ export const CHAPTERS: Chapter[] = [
     n: "05",
     id: "content-ia",
     title: "Avatar IA",
-    desc: "Avatares generados con IA que presentan, explican y venden, una cara digital consistente para la marca, sin cámara ni actor.",
+    desc: "Presentadores creados con IA que explican tu producto. Tu marca usa siempre la misma cara, sin cámara ni actor.",
     pieces: [
       { url: "/videos/avatar-1014.mp4", label: "Avatar IA", client: "Resuelto Agency", wide: true },
       { url: "/videos/avatar-01.mp4", label: "Avatar IA", client: "Resuelto Agency" },
@@ -191,7 +191,7 @@ export const TRADITIONAL_CHAPTERS: Chapter[] = [
     n: "01",
     id: "trad-comerciales",
     title: "Comerciales",
-    desc: "Producción comercial tradicional: grabación real con cámara, sin IA.",
+    desc: "Producción comercial tradicional, con grabación real con cámara, sin IA.",
     pieces: [
       { url: "/videos/trad-comerciales-01.mp4", label: "Comercial", client: "Resuelto Agency", wide: true },
       { url: "/videos/trad-comerciales-02.mp4", label: "Comercial", client: "Resuelto Agency", wide: true },
@@ -203,7 +203,7 @@ export const TRADITIONAL_CHAPTERS: Chapter[] = [
     n: "02",
     id: "trad-coberturas",
     title: "Coberturas",
-    desc: "Cobertura de eventos y rodajes grabada y producida de forma tradicional.",
+    desc: "Cobertura de eventos y rodajes con cámara, de antes y de ahora, como ExpoSolar 2026 con Livoltek.",
     pieces: [
       { url: "/videos/livoltek-exposolar-autosolar.mp4", label: "Cobertura · Entrevista AutoSolar", client: "Livoltek · ExpoSolar 2026" },
       { url: "/videos/cobertura-1002.mp4", label: "Cobertura de evento", client: "Resuelto Agency" },

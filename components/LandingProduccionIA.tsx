@@ -17,27 +17,9 @@ function waLink(): string {
   return `${SITE.links.whatsapp}?text=${encodeURIComponent(WA_MSG)}`;
 }
 
-/* ── Contador animado ── */
-function Counter({ to, suffix = "", duration = 1.6 }: { to: number; suffix?: string; duration?: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-  const [val, setVal] = useState(0);
-
-  useEffect(() => {
-    if (!inView) return;
-    let raf: number;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const p = Math.min((now - start) / (duration * 1000), 1);
-      const eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
-      setVal(Math.round(to * eased));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [inView, to, duration]);
-
-  return <span ref={ref}>{val.toLocaleString("en-US")}{suffix}</span>;
+/* ── Cifra fija: un contador que parte de 0 muestra datos falsos a media animación ── */
+function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
+  return <span>{to.toLocaleString("en-US")}{suffix}</span>;
 }
 
 /* ── Bloque CTA reutilizable ── */
@@ -45,7 +27,7 @@ function CtaBlock({ label, sub, cotizar }: { label: string; sub?: string; cotiza
   return (
     <motion.div
       className="lp-cta-block"
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.7, ease: EASE }}
@@ -218,7 +200,7 @@ export default function LandingProduccionIA() {
         <div className="container-base" style={{ position: "relative", zIndex: 2 }}>
           <motion.div
             className="hm-eyebrow-wrap"
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.1 }}
           >
@@ -233,7 +215,7 @@ export default function LandingProduccionIA() {
 
           <motion.h1
             className="lp-h1"
-            initial={{ opacity: 0, y: 26 }}
+            initial={{ y: 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.25, ease: EASE }}
           >
@@ -243,7 +225,7 @@ export default function LandingProduccionIA() {
 
           <motion.p
             className="lp-sub"
-            initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
+            initial={{ y: 20 }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 0.9, delay: 0.45, ease: EASE }}
           >
@@ -255,7 +237,7 @@ export default function LandingProduccionIA() {
           {/* VSL */}
           <motion.div
             className="lp-vsl-wrap"
-            initial={{ opacity: 0, y: 34 }}
+            initial={{ y: 34 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.6, ease: EASE }}
           >
@@ -277,7 +259,7 @@ export default function LandingProduccionIA() {
           {/* Credenciales */}
           <motion.div
             className="hm-cred lp-cred"
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 1 }}
           >
@@ -330,7 +312,7 @@ export default function LandingProduccionIA() {
             <motion.div
               className="lp-prob"
               key={p.label}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-70px" }}
               transition={{ duration: 0.7, delay: i * 0.08, ease: EASE }}
@@ -343,7 +325,7 @@ export default function LandingProduccionIA() {
 
         <motion.p
           className="lp-closing"
-          initial={{ opacity: 0 }}
+          initial={false}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
@@ -368,7 +350,7 @@ export default function LandingProduccionIA() {
             <motion.article
               className="lp-caso"
               key={c.cliente}
-              initial={{ opacity: 0, y: 34 }}
+              initial={{ y: 34 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-70px" }}
               transition={{ duration: 0.75, delay: i * 0.08, ease: EASE }}
@@ -401,7 +383,7 @@ export default function LandingProduccionIA() {
             <motion.blockquote
               className="lp-testi"
               key={t.cargo}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-70px" }}
               transition={{ duration: 0.7, delay: i * 0.1, ease: EASE }}
@@ -434,7 +416,7 @@ export default function LandingProduccionIA() {
             <motion.div
               className="lp-metodo-item"
               key={m.n}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-70px" }}
               transition={{ duration: 0.7, delay: i * 0.1, ease: EASE }}
@@ -457,7 +439,7 @@ export default function LandingProduccionIA() {
         <div className="lp-autor">
           <motion.div
             className="lp-autor-bio"
-            initial={{ opacity: 0, y: 26 }}
+            initial={{ y: 26 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-70px" }}
             transition={{ duration: 0.8, ease: EASE }}
@@ -510,7 +492,7 @@ export default function LandingProduccionIA() {
             de en una columna lateral. */}
         <motion.figure
           className="lp-marcas"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-70px" }}
           transition={{ duration: 0.8, ease: EASE }}
@@ -547,7 +529,7 @@ export default function LandingProduccionIA() {
             <motion.div
               className="lp-faq-item"
               key={f.q}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.6, delay: i * 0.06, ease: EASE }}
@@ -563,7 +545,7 @@ export default function LandingProduccionIA() {
       <section className="lp-final">
         <div className="container-base">
           <motion.h2
-            initial={{ opacity: 0, y: 26 }}
+            initial={{ y: 26 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-70px" }}
             transition={{ duration: 0.8, ease: EASE }}
@@ -572,7 +554,7 @@ export default function LandingProduccionIA() {
             <span className="hm-grad">produciendo en esta era.</span>
           </motion.h2>
           <motion.p
-            initial={{ opacity: 0 }}
+            initial={false}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.15 }}

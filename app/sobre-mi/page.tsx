@@ -3,16 +3,17 @@ import Nosotros from "@/components/Nosotros";
 import Footer from "@/components/Footer";
 import { SITE } from "@/lib/constants";
 import type { Metadata } from "next";
+import BarraMovil from "@/components/nuevos/BarraMovil";
 
 export const metadata: Metadata = {
-  title: `Sobre nosotros: agencia de publicidad con IA | ${SITE.brandName}`,
+  title: `Sobre nosotros, el equipo de ${SITE.brandName}`,
   description:
-    "Tres socios: estrategia, producción con IA y tecnología, con un criterio forjado en Fahrenheit DDB, Quanticofilms y TBWA Perú para Wong, BCP y Cencosud.",
+    "El equipo de Resuelto, agencia de marketing y publicidad con IA. Estrategia, dirección creativa, diseño, páginas web, campañas y eventos.",
   alternates: { canonical: "https://www.resueltoagency.com/sobre-mi" },
   openGraph: {
-    title: `Sobre nosotros: agencia de publicidad con IA | ${SITE.brandName}`,
+    title: `Sobre nosotros, el equipo de ${SITE.brandName}`,
     description:
-      "Tres socios, un solo estándar: estrategia, producción con IA y tecnología. Criterio de agencia global, velocidad de IA.",
+      "El equipo de Resuelto, agencia de marketing y publicidad con IA. Estrategia, dirección creativa, diseño, páginas web, campañas y eventos.",
     url: "https://www.resueltoagency.com/sobre-mi",
   },
 };
@@ -23,6 +24,7 @@ export default function SobreNosotrosPage() {
       <Navbar />
       <Nosotros />
       <Footer />
+      <BarraMovil />
     </main>
   );
 }

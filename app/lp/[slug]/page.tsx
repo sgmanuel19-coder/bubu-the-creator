@@ -1,30 +1,15 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { IBM_Plex_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ServicioDetalle from "@/components/ServicioDetalle";
-import ServicioDetalleNuevo from "@/components/nuevos/ServicioDetalle";
-import { SERVICIOS as SERVICIOS_BASE } from "@/lib/servicios";
-import { SERVICIOS as SERVICIOS_NUEVOS } from "@/lib/nuevos/servicios";
-import type { DetalleServicio as DetalleNuevo } from "@/lib/nuevos/servicios-detalle";
-import { detalleExterior as detalleNuevo, servicioExterior } from "@/lib/nuevos/servicios-exterior";
-import type { DetalleServicio } from "@/lib/servicios-detalle";
-import { SLUGS_EXTERIOR, detalleExterior as detalleBase, PAISES_EXTERIOR } from "@/lib/servicios-exterior";
-
-// La página de Spot ya usa el texto aprobado (lib/nuevos); las demás siguen igual.
-const detalleExterior = (slug: string) => detalleNuevo(slug) ?? detalleBase(slug);
+import ServicioDetalle from "@/components/nuevos/ServicioDetalle";
+import { SERVICIOS } from "@/lib/nuevos/servicios";
+import type { DetalleServicio } from "@/lib/nuevos/servicios-detalle";
+import { SLUGS_EXTERIOR, detalleExterior, PAISES_EXTERIOR, servicioExterior } from "@/lib/nuevos/servicios-exterior";
 
 // Páginas de destino de la pauta fuera del Perú (doc 67). Misma oferta que
 // /servicios/[slug], sin «Lima» y sin botón para llamar. noindex: no están
 // en el sitemap ni deben competir con /servicios en Google.
-
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-plex-mono",
-  display: "swap",
-});
 
 const BASE = "https://www.resueltoagency.com";
 
@@ -65,15 +50,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function LandingExterior({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const nuevo = Boolean(detalleNuevo(slug));
-  const SERVICIOS = nuevo ? SERVICIOS_NUEVOS : SERVICIOS_BASE;
   const i = SERVICIOS.findIndex((x) => x.id === slug);
   const base = detalleExterior(slug);
   if (i === -1 || !base) notFound();
   const revision = process.env.VERCEL_ENV !== "production";
   const d = revision ? base : paraPublico(base);
-  const s = nuevo ? servicioExterior(SERVICIOS[i]) : SERVICIOS[i];
-  const siguiente = SERVICIOS[(i + 1) % SERVICIOS.length];
+  const s = servicioExterior(SERVICIOS[i]);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -86,14 +68,10 @@ export default async function LandingExterior({ params }: { params: Promise<{ sl
   };
 
   return (
-    <main className={`relative ${mono.variable}`}>
+    <main className="relative">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Navbar />
-      {nuevo ? (
-        <ServicioDetalleNuevo s={s} d={d as DetalleNuevo} total={SERVICIOS.length} siguiente={siguiente} revision={revision} exterior />
-      ) : (
-        <ServicioDetalle s={s} d={d} total={SERVICIOS.length} siguiente={siguiente} revision={revision} exterior />
-      )}
+      <ServicioDetalle s={s} d={d} revision={revision} exterior />
       <Footer />
     </main>
   );

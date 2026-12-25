@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Poppins, Montserrat, Inter } from "next/font/google";
+import { Poppins, Montserrat, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/lib/constants";
 import LandingChrome from "@/components/LandingChrome";
@@ -32,13 +32,21 @@ const inter = Inter({
   display: "swap",
 });
 
+// Etiquetas y datos, en todo el sitio.
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-plex-mono",
+  display: "swap",
+});
+
 const BASE_URL = "https://www.resueltoagency.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
-  title: `${SITE.brandName} | Agencia de marketing y publicidad con IA en Lima`,
+  title: `${SITE.brandName} | Agencia de marketing y publicidad con IA`,
   description:
-    "Spots y contenido con IA, eventos y ferias, páginas web, tiendas virtuales, Google Ads y SEO para empresas en Lima. Precio cerrado y fecha por escrito.",
+    "Spots con IA sin set ni rodaje, páginas web, tiendas virtuales, Google Ads, SEO y eventos. Mira lo que hicimos para WIN, Livoltek y Wellmax.",
   keywords: [
     "creación de contenido con IA",
     "videos con IA para empresas",
@@ -54,8 +62,8 @@ export const metadata: Metadata = {
   authors: [{ name: SITE.visibleName }],
   creator: SITE.brandName,
   openGraph: {
-    title: `${SITE.brandName} | Agencia de marketing y publicidad con IA en Lima`,
-    description: "Spots y contenido con IA, eventos y ferias, páginas web, tiendas virtuales, Google Ads y SEO para empresas en Lima. Precio cerrado y fecha por escrito.",
+    title: `${SITE.brandName} | Agencia de marketing y publicidad con IA`,
+    description: "Spots con IA sin set ni rodaje, páginas web, tiendas virtuales, Google Ads, SEO y eventos. Mira lo que hicimos para WIN, Livoltek y Wellmax.",
     url: BASE_URL,
     siteName: SITE.brandName,
     type: "website",
@@ -65,14 +73,14 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: `${SITE.brandName} | Agencia de marketing y publicidad con IA en Lima`,
+        alt: `${SITE.brandName} | Agencia de marketing y publicidad con IA`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.brandName} | Agencia de marketing y publicidad con IA en Lima`,
-    description: "Spots y contenido con IA, eventos y ferias, páginas web, tiendas virtuales, Google Ads y SEO para empresas en Lima. Precio cerrado y fecha por escrito.",
+    title: `${SITE.brandName} | Agencia de marketing y publicidad con IA`,
+    description: "Spots con IA sin set ni rodaje, páginas web, tiendas virtuales, Google Ads, SEO y eventos. Mira lo que hicimos para WIN, Livoltek y Wellmax.",
     images: ["/opengraph-image"],
   },
   verification: {
@@ -195,7 +203,7 @@ export default function RootLayout({
         <GoogleAnalytics />
       </head>
       <body
-        className={`${poppins.variable} ${montserrat.variable} ${inter.variable} bg-bg text-cream antialiased`}
+        className={`${poppins.variable} ${montserrat.variable} ${inter.variable} ${mono.variable} bg-bg text-cream antialiased`}
       >
         <GoogleTagManagerNoScript />
         <a
