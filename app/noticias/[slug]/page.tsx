@@ -9,6 +9,7 @@ import { SERVICIOS } from "@/lib/servicios";
 import { cotizarHref, fraseServicio } from "@/lib/cotizacion";
 import { SITE } from "@/lib/constants";
 import { jsonLd } from "@/lib/jsonld";
+import BarraMovil from "@/components/nuevos/BarraMovil";
 
 const BASE = "https://www.resueltoagency.com";
 
@@ -20,7 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const g = guiaPor((await params).slug);
   if (!g) return {};
-  const url = `${BASE}/guias/${g.slug}`;
+  const url = `${BASE}/noticias/${g.slug}`;
   return {
     title: { absolute: g.tituloSeo },
     description: g.descripcion,
@@ -81,11 +82,11 @@ function Contenido({ b }: { b: Bloque }) {
 export default async function GuiaPage({ params }: { params: Promise<{ slug: string }> }) {
   const g = guiaPor((await params).slug);
   if (!g) notFound();
-  const s = SERVICIOS.find((x) => x.id === g.servicio)!;
-  const url = `${BASE}/guias/${g.slug}`;
+  const s = SERVICIOS.find((x) => x.id === g.servicio);
+  const url = `${BASE}/noticias/${g.slug}`;
   const relacionadas = g.relacionadas.map(guiaPor).filter((x) => x !== undefined);
   const org = { "@type": "Organization", "@id": `${BASE}/#organization`, name: "Resuelto", url: BASE };
-  const wa = `${SITE.links.whatsapp}?text=${encodeURIComponent(`Hola, leí su guía y quiero cotizar ${fraseServicio(s.id, s.title)}.`)}`;
+  const wa = `${SITE.links.whatsapp}?text=${encodeURIComponent(s ? `Hola, leí su artículo y quiero cotizar ${fraseServicio(s.id, s.title)}.` : "Hola, leí su artículo y quiero conversar sobre el marketing de mi empresa.")}`;
 
   const datos = [
     {
@@ -115,7 +116,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Inicio", item: BASE },
-        { "@type": "ListItem", position: 2, name: "Guías", item: `${BASE}/guias` },
+        { "@type": "ListItem", position: 2, name: "Noticias", item: `${BASE}/noticias` },
         { "@type": "ListItem", position: 3, name: g.titulo, item: url },
       ],
     },
@@ -128,11 +129,11 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
       <article className="gu">
         <header className="gu-cab">
           <nav aria-label="Ruta" className="gu-ruta">
-            <Link href="/guias">Guías</Link>
+            <Link href="/noticias">Noticias</Link>
           </nav>
           <h1>{g.titulo}</h1>
           <p className="gu-meta">
-            Por el equipo de <Link href="/sobre-mi">Resuelto</Link>, agencia de publicidad con IA en Lima · Actualizado el{" "}
+            Por el equipo de <Link href="/sobre-mi">Resuelto</Link>, agencia de marketing y publicidad con IA · Actualizado el{" "}
             <time dateTime={g.actualizado}>{fechaLarga(g.actualizado)}</time> · {minutosDe(g)} min de lectura
           </p>
           <p className="gu-respuesta">{junto(g.respuesta)}</p>
@@ -147,8 +148,8 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
           </figcaption>
         </figure>
 
-        <nav aria-label="Contenido de la guía" className="gu-indice-int">
-          <strong>En esta guía</strong>
+        <nav aria-label="Contenido del artículo" className="gu-indice-int">
+          <strong>En este artículo</strong>
           <ul>
             {g.secciones.map((x) => (
               <li key={x.h2}><a href={`#${ancla(x.h2)}`}>{x.h2}</a></li>
@@ -174,25 +175,27 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
         </section>
 
         <aside className="gu-cta">
-          <h2>¿Quieres el precio de tu proyecto?</h2>
+          <h2>{g.cierre?.h2 ?? "¿Quieres el precio de tu proyecto?"}</h2>
           <p>
-            Cuéntanos qué necesitas y te respondemos en el día. Si prefieres ver primero qué incluye, entra a{" "}
-            <Link href={`/servicios/${s.id}`}>{s.title}</Link>.
+            {g.cierre?.texto ?? "Cuéntanos qué necesitas y te respondemos en 1 día hábil."} Si prefieres ver primero qué
+            incluye, entra a{" "}
+            <Link href={s ? `/servicios/${s.id}` : "/servicios"}>{s ? s.title : "nuestros servicios"}</Link>.
           </p>
           <div>
-            <Link href={cotizarHref(s.id)} className="btn-glow">Cotizar</Link>
-            <a href={wa} className="btn-outline" data-wa="cotizar" data-loc="cierre" data-service={s.id} target="_blank" rel="noopener noreferrer">
-              Escribir por WhatsApp
+            <Link href={cotizarHref(g.servicio)} className="btn-glow">Cotizar</Link>
+            <a href={wa} className="btn-outline" data-wa="cotizar" data-loc="cierre" data-service={g.servicio || undefined} target="_blank" rel="noopener noreferrer">
+              Hablar por WhatsApp
             </a>
           </div>
         </aside>
 
-        {relacionadas.length > 0 && (
+        {(relacionadas.length > 0 || g.caso) && (
           <section className="gu-mas">
             <h2>También te puede servir</h2>
             <ul>
+              {g.caso && <li><Link href={g.caso.href}>{g.caso.titulo}</Link></li>}
               {relacionadas.map((r) => (
-                <li key={r.slug}><Link href={`/guias/${r.slug}`}>{r.titulo}</Link></li>
+                <li key={r.slug}><Link href={`/noticias/${r.slug}`}>{r.titulo}</Link></li>
               ))}
             </ul>
           </section>
@@ -207,10 +210,11 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
               </li>
             ))}
           </ul>
-          <p>Los precios de Resuelto son los publicados en esta web y no incluyen IGV.</p>
+          {s && <p>Los precios de Resuelto son los publicados en esta web y no incluyen IGV.</p>}
         </footer>
       </article>
       <Footer />
+      <BarraMovil />
     </main>
   );
 }

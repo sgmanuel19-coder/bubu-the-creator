@@ -3,16 +3,17 @@ import Footer from "@/components/Footer";
 import Portafolio from "@/components/nuevos/Portafolio";
 import { SITE } from "@/lib/nuevos/constants";
 import type { Metadata } from "next";
+import BarraMovil from "@/components/nuevos/BarraMovil";
 
 export const metadata: Metadata = {
-  title: `Casos de WIN, Livoltek y Wellmax | ${SITE.brandName}`,
+  title: `Portafolio de marketing y publicidad con IA | ${SITE.brandName}`,
   description:
-    "Videos y contenido con IA para WIN, Livoltek y Wellmax, y campañas anteriores del equipo para Wong y Redondos. Mira las piezas y lee cada caso.",
+    "Spots con IA, videojuegos y eventos para WIN, Hexing y Wellmax, y páginas web para vender. Lee qué solución creamos para cada empresa.",
   alternates: { canonical: "https://www.resueltoagency.com/casos" },
   openGraph: {
-    title: `Casos de WIN, Livoltek y Wellmax | ${SITE.brandName}`,
+    title: `Portafolio de marketing y publicidad con IA | ${SITE.brandName}`,
     description:
-      "Videos y contenido con IA para WIN, Livoltek y Wellmax, y campañas anteriores del equipo para Wong y Redondos. Mira las piezas y lee cada caso.",
+      "Spots con IA, videojuegos y eventos para WIN, Hexing y Wellmax, y páginas web para vender. Lee qué solución creamos para cada empresa.",
     url: "https://www.resueltoagency.com/casos",
   },
 };
@@ -23,6 +24,7 @@ export default function CasosPage() {
       <Navbar />
       <Portafolio />
       <Footer />
+      <BarraMovil />
     </main>
   );
 }

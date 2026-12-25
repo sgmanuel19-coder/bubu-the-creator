@@ -26,7 +26,6 @@ export default function AnimatedSection({
     ? { hidden: {}, visible: {} }
     : {
         hidden: {
-          opacity: 0,
           y: direction === "up" ? 40 : 0,
           x: direction === "left" ? -40 : direction === "right" ? 40 : 0,
         },
@@ -96,7 +95,7 @@ export function StaggerItem({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 30 },
+        hidden: { y: 30 },
         visible: {
           opacity: 1,
           y: 0,

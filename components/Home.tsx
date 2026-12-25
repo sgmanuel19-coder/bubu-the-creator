@@ -28,14 +28,15 @@ function waLink(msg: string): string {
 function LineReveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   return (
     <motion.span
-      style={{ display: "block", overflow: "hidden" }}
+      // El título solo se desliza: siempre se lee, aunque la animación no se dispare.
+      style={{ display: "block" }}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-60px" }}
     >
       <motion.span
         style={{ display: "block" }}
-        variants={{ hidden: { y: "110%" }, visible: { y: "0%" } }}
+        variants={{ hidden: { y: 18 }, visible: { y: 0 } }}
         transition={{ duration: 1, delay, ease: EASE }}
       >
         {children}
@@ -44,31 +45,19 @@ function LineReveal({ children, delay = 0 }: { children: React.ReactNode; delay?
   );
 }
 
-/* ── Contador animado (credenciales) ── */
-function Counter({ to, suffix = "", duration = 1.6 }: { to: number; suffix?: string; duration?: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-  // Arranca en el valor final: el HTML del servidor (lo que lee Google)
-  // muestra la cifra real y no "0". La animación parte de 0 al entrar en vista.
-  const [val, setVal] = useState(to);
+/* Línea del título principal. La animación vive en CSS (.lg-linea) y no en JavaScript:
+   así el título se ve desde la primera pintura, aunque el resto todavía cargue. */
+function LineaTitulo({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
+  return (
+    <span className="lg-linea" style={{ ["--lg-d" as string]: `${delay}s` }}>
+      <span>{children}</span>
+    </span>
+  );
+}
 
-  useEffect(() => {
-    if (!inView) return;
-    setVal(0);
-    let raf: number;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const p = Math.min((now - start) / (duration * 1000), 1);
-      // ease-out expo
-      const eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
-      setVal(Math.round(to * eased));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [inView, to, duration]);
-
-  return <span ref={ref}>{val.toLocaleString("en-US")}{suffix}</span>;
+/* ── Cifra de credenciales. Es fija: un contador que parte de 0 muestra datos falsos a media animación. ── */
+function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
+  return <span>{to.toLocaleString("en-US")}{suffix}</span>;
 }
 
 /* ── Botón magnético ── */
@@ -113,29 +102,16 @@ function PrincipioIcon({ id }: { id: string }) {
   }
 }
 
-const PRINCIPIOS = [
-  { id: "velocidad", n: "01", title: "Velocidad real", text: "De la idea a la entrega en semanas, no meses. Los cambios se regeneran, no exigen re-rodaje." },
-  { id: "logistica", n: "02", title: "Cero logística", text: "Sin cámaras, luces, set, locación ni cast. Toda la producción es dirección + IA." },
-  { id: "motores", n: "03", title: "Motores de frontera", text: "Higgsfield, Kling 3.0, Seedance 2.0, ElevenLabs, HeyGen y Suno: lo más avanzado en imagen, video y sonido." },
-  { id: "respaldo", n: "04", title: "Respaldo real", text: "Marcas de consumo y de lanzamiento ya producen sus campañas con nosotros. Esto no es un experimento." },
-];
-
-const METODO = [
-  { n: "I", title: "Dirección y concepto", text: "Idea, guion, storyboard y definición del look. La visión que hace que la pieza se sienta de marca, no genérica. Esta capa es 100% humana." },
-  { n: "II", title: "Generación", text: "Cada plano se genera y regenera decenas de veces hasta lograr consistencia, encuadre y movimiento de nivel cinematográfico." },
-  { n: "III", title: "Acabado", text: "Edición, color grade, diseño sonoro y música. Lo que convierte generaciones sueltas en una pieza pulcra y coherente." },
-];
-
 const AREA_DIFERENCIA: Record<AreaId, string> = {
-  1: "Cada contacto se mide hasta su origen. Páginas que venden, no folletos en línea.",
-  2: "Un spot, un stand o un juego que nadie más tiene: la IA ejecuta, el criterio dirige.",
-  3: "Tu equipo aprende con tu propia marca, no con ejemplos genéricos.",
+  1: "Posicionamiento SEO, campañas en Google, Meta y TikTok, páginas web y tiendas virtuales que trabajan juntos para conseguirte más consultas. Cada mes medimos de dónde llegan.",
+  2: "Spots con IA, la cobertura audiovisual de tus eventos y videojuegos para tu stand.",
+  3: "Tu equipo aprende a crear soluciones con IA para su propio trabajo.",
 };
 
 const CONSTANTES = [
-  { n: "1", t: "Criterio antes que herramienta" },
-  { n: "2", t: "Lo medimos y lo cerramos en precio" },
-  { n: "3", t: "Fecha de entrega por escrito" },
+  { n: "1", t: "Un solo equipo, de principio a fin" },
+  { n: "2", t: "Apruebas antes de producir" },
+  { n: "3", t: "Reportes que entiendes y te ayudan a decidir" },
 ];
 
 // Una sola línea —el criterio— atraviesa la sección y de ella cuelgan las
@@ -147,28 +123,22 @@ function DiferenciaServicios() {
     <section className="container-base hm-section">
       <div className="hm-section-head">
         <div>
-          <span className="hm-eyebrow">Qué hacemos y en qué somos distintos</span>
+          <span className="hm-eyebrow">Qué hacemos y en qué nos diferenciamos</span>
           <h2>
-            <LineReveal>Spots con IA, páginas web</LineReveal>
-            <LineReveal delay={0.12}><span className="hm-grad">y Google Ads para empresas.</span></LineReveal>
+            <LineReveal>Un solo equipo de marketing y publicidad con IA</LineReveal>{" "}
+            <LineReveal delay={0.12}><span className="hm-grad">para planificar, producir y medir</span></LineReveal>
           </h2>
         </div>
         <p>
-          Spots publicitarios con inteligencia artificial, páginas web, Google Ads, eventos y
-          capacitación: tres áreas, ocho servicios y una sola forma de trabajar. Una idea dirigida
-          con criterio, medida y entregada a precio cerrado.
+          Spots publicitarios con inteligencia artificial, páginas web, SEO, campañas en Google, Meta y TikTok, eventos,
+          videojuegos y capacitación. Contratas uno o los combinas en un solo plan. Trabajamos con empresas de
+          telecomunicaciones, energía, iluminación y otros rubros que quieren vender más.
         </p>
       </div>
 
       <div className="hm-dif">
         <div className="hm-dif-eje">
-          <motion.span
-            className="hm-dif-linea"
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 1.4, ease: EASE }}
-          />
+          <span className="hm-dif-linea" />
           <span className="hm-dif-eje-label">Criterio</span>
         </div>
 
@@ -177,7 +147,7 @@ function DiferenciaServicios() {
             <motion.div
               key={a}
               className="hm-dif-col"
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.7, delay: 0.5 + i * 0.12, ease: EASE }}
@@ -208,10 +178,15 @@ function DiferenciaServicios() {
   );
 }
 
-const PUERTAS = [
-  { n: "01", href: "/casos", title: "Portafolio", sub: "El trabajo habla primero. Comerciales, contenido, diseño y todo lo producido, con IA y antes de ella.", video: "/videos/portafolio-hero-v2.mp4" },
-  { n: "02", href: "/servicios", title: "Servicios", sub: "Ocho servicios en tres áreas: marketing digital y ventas online, publicidad con IA y eventos, y capacitación en IA para tu equipo." },
-  // Academy: vive en Skool desde 2026-10 (el portal /taller se eliminó).
+const SERVICIOS_PORTADA = [
+  { id: "spot-publicitario-ia", t: "Spot con IA" },
+  { id: "diseno-paginas-web", t: "Páginas web" },
+  { id: "tienda-virtual", t: "Tienda virtual" },
+  { id: "google-ads", t: "Google, Meta y TikTok Ads" },
+  { id: "posicionamiento-seo", t: "SEO" },
+  { id: "eventos-corporativos", t: "Eventos y ferias" },
+  { id: "videojuegos-a-medida", t: "Videojuegos" },
+  { id: "capacitacion-ia", t: "Capacitación en IA" },
 ];
 
 export default function Home({
@@ -246,47 +221,87 @@ export default function Home({
         </motion.span>
 
         <motion.div className="container-base" style={{ position: "relative", zIndex: 2, opacity: heroFade }}>
-          <motion.div
-            className="hm-eyebrow-wrap"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.15 }}
+          <div
+            className="hm-eyebrow-wrap lg-entra"
+            style={{ ["--lg-d" as string]: "0.07s" }}
           >
-            <motion.span
-              className="hm-eyebrow-line"
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
-            />
-            <span className="hm-eyebrow-text">Lima, Perú</span>
-          </motion.div>
+            <span className="hm-eyebrow-line" aria-hidden="true" />
+            <span className="hm-eyebrow-text">Estrategia, producción y resultados medidos</span>
+          </div>
 
           <h1 className="hm-h1">
-            <LineReveal delay={0.25}>Agencia y consultora</LineReveal>
-            <LineReveal delay={0.37}>de publicidad</LineReveal>
-            <LineReveal delay={0.52}><span className="hm-grad">impulsada con IA.</span></LineReveal>
+            <LineaTitulo delay={0.05}>Agencia de marketing</LineaTitulo>{" "}
+            <LineaTitulo delay={0.12}>y publicidad con IA</LineaTitulo>{" "}
+            <LineaTitulo delay={0.2}><span className="hm-grad">desde tu spot publicitario</span></LineaTitulo>{" "}
+            <LineaTitulo delay={0.28}><span className="hm-grad">hasta tus campañas de anuncios</span></LineaTitulo>
           </h1>
 
-          <motion.p
-            className="hm-sub"
-            initial={{ opacity: 0, y: 22, filter: "blur(6px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 0.9, delay: 0.95, ease: EASE }}
+          <p
+            className="hm-sub lg-entra"
+            style={{ ["--lg-d" as string]: "0.47s" }}
           >
-            <strong>7+ años de criterio en agencias globales</strong>, con IA en todo lo que hacemos:
-            spots y contenido de marca, eventos y ferias, páginas web y tiendas virtuales, Google Ads
-            y SEO, videojuegos a medida y capacitación para tu equipo. Con precio cerrado y
-            fecha de entrega por escrito.
-          </motion.p>
+            Somos una agencia de marketing y publicidad con IA. Creamos spots con inteligencia
+            artificial sin set ni rodaje, y apruebas cada escena antes de producirla. El mismo equipo se encarga de
+            la estrategia comercial de tu empresa, con tu web, el SEO y las campañas en Google, Meta y TikTok.
+          </p>
 
+          <div
+            className="hm-cta-row lg-entra"
+            style={{ ["--lg-d" as string]: "0.55s" }}
+          >
+            <Magnetic>
+              {/* El formulario es la puerta principal y WhatsApp la segunda (Roberth, 16-nov-2026) */}
+              <a className="hm-btn" href="/cotizar">Cotizar →</a>
+            </Magnetic>
+            <Magnetic>
+              <a className="hm-btn-outline" href={waLink("Hola, vi su página web y quisiera cotizar mi proyecto.")} data-loc="hero" target="_blank" rel="noopener noreferrer">
+                Hablar por WhatsApp
+              </a>
+            </Magnetic>
+          </div>
+
+          {/* Los ocho servicios a la vista, cada uno con enlace a su página */}
+          <nav
+            className="hm-servicios lg-entra"
+            aria-label="Servicios"
+            style={{ ["--lg-d" as string]: "0.62s" }}
+          >
+            {SERVICIOS_PORTADA.map((s) => (
+              <a key={s.id} href={`/servicios/${s.id}`}>{s.t}</a>
+            ))}
+          </nav>
         </motion.div>
 
       </header>
 
+      {/* ── CASOS DE ÉXITO ── */}
+      <section className="container-base hm-section">
+        <div className="hm-section-head">
+          <div>
+            <span className="hm-eyebrow">Casos de éxito</span>
+            <h2>
+              <LineReveal>Spots con IA y campañas</LineReveal>{" "}
+              <LineReveal delay={0.12}><span className="hm-grad">que hicimos para WIN, Hexing y Wellmax</span></LineReveal>
+            </h2>
+          </div>
+          <p>Elige una pieza para verla o <a href="/casos#casos-de-exito" className="text-cream underline decoration-[#1A80FF] underline-offset-4">lee los casos</a>, con lo que necesitaba cada cliente.</p>
+        </div>
+        <CasosReel />
+        <p className="hm-clientes-title">Nuestros clientes</p>
+        <div className="hm-clientes" aria-label="Nuestros clientes">
+          {CLIENTES.map((l) => (
+            <span key={l.name} className="hm-cliente">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={l.src} alt={l.name} loading="lazy" style={{ "--h": `${logoAlto(l)}px` } as React.CSSProperties} />
+            </span>
+          ))}
+        </div>
+      </section>
+
       {/* ── VSL — Video Sales Letter ── */}
       <section className="container-base hm-section hm-vsl-section">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.9, ease: EASE }}
@@ -306,113 +321,38 @@ export default function Home({
           </div>
         </motion.div>
 
-        <motion.div
-          className="hm-cta-row"
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.15, ease: EASE }}
-        >
-          <Magnetic>
-            <a className="hm-btn" href="/casos">Ver el trabajo <i>→</i></a>
-          </Magnetic>
-          <Magnetic>
-            <a className="hm-btn-outline" href={waLink("Hola, vi su página web y quisiera agendar una llamada para cotizar mi proyecto.")} data-loc="hero" target="_blank" rel="noopener noreferrer">
-              Hablar por WhatsApp
-            </a>
-          </Magnetic>
-        </motion.div>
-
         {/* Credenciales con count-up */}
         <motion.div
           className="hm-cred"
-          initial={{ opacity: 0 }}
+          initial={false}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 1, delay: 0.3 }}
         >
-          <span><b><Counter to={5} suffix="M+" /></b> vistas generadas</span>
+          <span><b><Counter to={3} suffix="+" /></b> años con WIN Internet</span>
           <i />
-          <span><b><Counter to={20} suffix="+" /></b> marcas</span>
+          <span><b><Counter to={99} suffix="+" /></b> piezas para WIN</span>
           <i />
-          <span><b><Counter to={2000} suffix="+" /></b> piezas</span>
+          <span><b>2.5M+</b> vistas al año en el TikTok de WIN</span>
           <i />
-          <span className="hm-cred-ag">TBWA · Fahrenheit DDB</span>
+          <span className="hm-cred-ag">Parte de nuestro equipo trabajó en TBWA y Fahrenheit DDB</span>
         </motion.div>
 
-        {/* Scroll cue */}
-        <motion.div
-          className="hm-scrollcue"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5, duration: 0.8 }}
-          aria-hidden="true"
-        >
-          <span>scroll</span>
-          <span className="hm-scrollcue-line" />
-        </motion.div>
       </section>
-
-      {/* ── MARQUEE CINÉTICO — statement tipográfico ── */}
-      <div className="hm-kinetic" aria-hidden="true">
-        <div className="hm-kinetic-row hm-kinetic-a">
-          {[0, 1].map((r) => (
-            <span key={r}>
-              {["Dirección creativa", "Motores IA", "Nivel televisión", "Precio cerrado"].map((t) => (
-                <span className="hm-kinetic-item" key={`${r}-${t}`}>{t}<i>✦</i></span>
-              ))}
-            </span>
-          ))}
-        </div>
-        <div className="hm-kinetic-row hm-kinetic-b">
-          {[0, 1].map((r) => (
-            <span key={r}>
-              {["Fecha de entrega por escrito", "Cero logística", "Criterio humano", "Generación 4K"].map((t) => (
-                <span className="hm-kinetic-item hm-kinetic-solid" key={`${r}-${t}`}>{t}<i>✦</i></span>
-              ))}
-            </span>
-          ))}
-        </div>
-      </div>
 
       {/* ── SERVICIOS: CÓMO NOS DIFERENCIAMOS ── */}
       <DiferenciaServicios />
-
-      {/* ── CASOS DE ÉXITO ── */}
-      <section className="container-base hm-section">
-        <div className="hm-section-head">
-          <div>
-            <span className="hm-eyebrow">Casos de éxito</span>
-            <h2>
-              <LineReveal>Casos de spot con IA</LineReveal>
-              <LineReveal delay={0.12}><span className="hm-grad">y campañas para marcas.</span></LineReveal>
-            </h2>
-          </div>
-          <p>Cada caso cuenta la idea, la ejecución y cómo se hizo. Elige uno de la lista para verlo.</p>
-        </div>
-        <CasosReel />
-        <p className="hm-clientes-title">Nuestros clientes</p>
-        <div className="hm-clientes" aria-label="Nuestros clientes">
-          {CLIENTES.map((l) => (
-            <span key={l.name} className="hm-cliente">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={l.src} alt={l.name} loading="lazy" style={{ "--h": `${logoAlto(l)}px` } as React.CSSProperties} />
-            </span>
-          ))}
-        </div>
-      </section>
 
       {/* ── GUÍAS: lo que se busca antes de contratar ── */}
       {guias.length > 0 && (
         <section className="container-base hm-section">
           <div className="hm-section-head">
-            <h2>¿Cuánto cuesta un spot con IA o una página web?</h2>
-            <p>Escribimos guías con precios publicados, plazos y lo que conviene pedir antes de contratar.</p>
+            <h2>Noticias de marketing y publicidad con IA para decidir en qué invertir</h2>
+            <p>Cómo se hace un spot con inteligencia artificial, qué herramientas usamos y cuánto cuestan un spot y una página web. <a href="/noticias" className="text-cream underline decoration-[#1A80FF] underline-offset-4">Ver todas las noticias</a></p>
           </div>
           <div className="gu-lista" style={{ marginTop: 40 }}>
             {guias.map((g) => (
-              <a key={g.slug} href={`/guias/${g.slug}`} className="gu-tarjeta">
+              <a key={g.slug} href={`/noticias/${g.slug}`} className="gu-tarjeta">
                 <span className="gu-tarjeta-img">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={g.poster} alt="" loading="lazy" style={{ width: "100%", height: "100%" }} />
@@ -425,67 +365,38 @@ export default function Home({
         </section>
       )}
 
-      {/* ── LAS PUERTAS ── */}
-      <section className="hm-puertas">
-        <div className="container-base">
-          <span className="hm-eyebrow">Explora la agencia</span>
-        </div>
-        <div className="container-base hm-puertas-list">
-          {PUERTAS.map((p, i) => (
-            <motion.a
-              className="hm-puerta"
-              href={p.href}
-              key={p.href}
-              initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-              whileInView={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.85, delay: i * 0.1, ease: EASE }}
-            >
-              {p.video && (
-                <video className="hm-puerta-video" src={p.video} muted loop playsInline autoPlay preload="metadata" aria-hidden="true" />
-              )}
-              <div className="hm-puerta-shade" />
-              <div className="hm-puerta-inner">
-                <span className="hm-puerta-n">{p.n}</span>
-                <div className="hm-puerta-text">
-                  <h3>{p.title}</h3>
-                  <p>{p.sub}</p>
-                </div>
-                <span className="hm-puerta-arrow" aria-hidden="true">→</span>
-              </div>
-              <span className="hm-puerta-fill" aria-hidden="true" />
-            </motion.a>
-          ))}
-        </div>
-      </section>
-
       {/* ── CTA FINAL ── */}
       <section className="hm-cta">
         <div className="hm-glow-cta" />
         <div className="container-base" style={{ position: "relative", zIndex: 2 }}>
           <h2>
-            <LineReveal>Cotiza tu spot, tu web</LineReveal>
-            <LineReveal delay={0.12}><span className="hm-grad">o tu campaña de Google Ads.</span></LineReveal>
+            <LineReveal>Cuéntanos qué quieres lograr</LineReveal>{" "}
+            <LineReveal delay={0.12}><span className="hm-grad">y te marcamos el camino</span></LineReveal>
           </h2>
           <motion.p
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.3, ease: EASE }}
           >
-            Cuéntanos la idea. Respondemos en el día con una propuesta cerrada.
+            Definimos la estrategia y las palabras clave de tu marca, ponemos en marcha las piezas y las campañas, y las optimizamos con reportes que te enseñamos a leer. Te respondemos en 1 día hábil.
           </motion.p>
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.45, ease: EASE }}
           >
-            <Magnetic>
-              <a className="hm-btn hm-btn-lg" href={waLink("Hola, vi su página web y quisiera agendar una llamada para cotizar mi proyecto.")} data-loc="cierre" target="_blank" rel="noopener noreferrer">
-                Hablemos por WhatsApp <i>→</i>
-              </a>
-            </Magnetic>
+            <div className="hm-cta-row" style={{ justifyContent: "center" }}>
+              <Magnetic>
+                <a className="hm-btn hm-btn-lg" href="/cotizar">Cotizar →</a>
+              </Magnetic>
+              <Magnetic>
+                <a className="hm-btn-outline" href={waLink("Hola, vi su página web y quisiera cotizar mi proyecto.")} data-loc="cierre" target="_blank" rel="noopener noreferrer">
+                  Hablar por WhatsApp
+                </a>
+              </Magnetic>
+            </div>
           </motion.div>
         </div>
       </section>

@@ -14,6 +14,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import type { Mockup } from "@/lib/nuevos/servicios-detalle";
 
 function Ventana({ titulo, vivo, children, pie }: { titulo: string; vivo?: boolean; children: React.ReactNode; pie?: string }) {
@@ -53,7 +54,7 @@ function Ads() {
           <div className="mk-bubble">Hola, quiero cotizar inversores para mi planta.</div>
         </li>
         <li style={{ "--i": 2 } as React.CSSProperties}>
-          <span className="mk-k">Registrado en tu panel, con su origen</span>
+          <span className="mk-k">Registrado en tu cuenta de Google Ads, con su origen</span>
           <div className="mk-chips"><code>Clic a WhatsApp</code><code>Anuncio en Google</code><code>Campaña: inversores</code></div>
         </li>
       </ol>
@@ -124,7 +125,7 @@ function Tienda() {
           <div className="mk-ficha-btns"><em>Agregar al carrito</em><em className="wa">Cotizar por WhatsApp</em></div>
         </div>
       </div>
-      <div className="mk-bubble mk-bubble-sm">Hola, quiero cotizar: Panel LED 60×60 · 20 unidades.</div>
+      <div className="mk-bubble mk-bubble-sm">Hola, quiero cotizar 20 unidades del Panel LED 60×60.</div>
     </Ventana>
   );
 }
@@ -154,10 +155,10 @@ function Juego() {
 // ── Capacitación: cuatro sesiones, cuatro entregables ────────
 function Programa() {
   const ses = [
-    ["Pensar la idea", "La idea de su marca"],
-    ["Enseñarle tu marca a la IA", "Las instrucciones para la IA"],
-    ["Hacer el contenido", "Un contenido terminado"],
-    ["Organizar al equipo", "Plan de 30 días"],
+    ["Pensar la idea", "La idea de tu marca"],
+    ["Enseñarle tu marca a la IA", "La guía de tu marca para la IA"],
+    ["Hacer el contenido", "Una pieza terminada"],
+    ["Organizar al equipo", "El calendario de 30 días"],
   ];
   return (
     <Ventana titulo="4 sesiones de 3.5 horas" pie="Estructura del programa">
@@ -234,6 +235,18 @@ function Reel({ piezas, onAbrir }: { piezas: PiezaReel[]; onAbrir?: (p: PiezaRee
   );
 }
 
+// ── Captura de un trabajo publicado, con enlace a su caso ──
+function Captura({ src, alt, pie, href }: { src: string; alt: string; pie: string; href: string }) {
+  return (
+    <div className="mk-win mk-media">
+      <Link href={href} className="mk-media-in">
+        <Image src={src} alt={alt} fill priority sizes="560px" style={{ objectFit: "cover", objectPosition: "top" }} />
+      </Link>
+      <p className="mk-pie">{pie}</p>
+    </div>
+  );
+}
+
 export default function ServicioMockup({ m, onAbrirMedia }: { m: Mockup; onAbrirMedia?: (p: PiezaReel) => void }) {
   switch (m.tipo) {
     case "reel": return <Reel piezas={m.piezas} onAbrir={onAbrirMedia} />;
@@ -243,6 +256,7 @@ export default function ServicioMockup({ m, onAbrirMedia }: { m: Mockup; onAbrir
     case "tienda": return <Tienda />;
     case "juego": return <Juego />;
     case "programa": return <Programa />;
+    case "captura": return <Captura src={m.src} alt={m.alt} pie={m.pie} href={m.href} />;
     case "media": return <Media src={m.src} poster={m.poster} etiqueta={m.etiqueta} onAbrir={onAbrirMedia && (() => onAbrirMedia(m))} />;
   }
 }

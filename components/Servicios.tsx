@@ -12,13 +12,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { SITE } from "@/lib/constants";
-import { AREAS, SERVICIOS, SERVICIOS_STACK, SITUACIONES, type AreaId, type Servicio } from "@/lib/servicios";
-
-function precioLinea(s: Servicio): { texto: string; definido: boolean } {
-  if (!s.precio) return { texto: "Inversión a cotizar", definido: false };
-  const rango = s.precio.hasta ? `${s.precio.desde} – ${s.precio.hasta}` : `Desde ${s.precio.desde}`;
-  return { texto: rango, definido: true };
-}
+import { SERVICIOS } from "@/lib/nuevos/servicios";
+import { AREAS, SITUACIONES, type AreaId, type Servicio } from "@/lib/servicios";
 
 // ── Glifos únicos por servicio ──────────────────────────────
 export function ServicioIcon({ id }: { id: string }) {
@@ -99,8 +94,6 @@ export function ServicioIcon({ id }: { id: string }) {
 // Cerrado: columna delgada con glifo + título vertical + número.
 // Al hover/focus se expande (flex) y revela el contenido completo.
 function ServicioPanel({ s, active, onActivate }: { s: Servicio; active: boolean; onActivate: () => void }) {
-  const precio = precioLinea(s);
-
   return (
     <Link
       href={`/servicios/${s.id}`}
@@ -109,13 +102,7 @@ function ServicioPanel({ s, active, onActivate }: { s: Servicio; active: boolean
       onMouseEnter={onActivate}
       onFocus={onActivate}
       // En desktop el hover ya lo dejó activo, así que el clic entra directo.
-      // En móvil el primer toque solo lo despliega y el segundo entra.
-      onClick={(e) => {
-        if (!active) {
-          e.preventDefault();
-          onActivate();
-        }
-      }}
+      // En celular los paneles van abiertos (CSS) y el primer toque entra.
       aria-label={`${s.title}: ver el detalle del servicio`}
     >
       <span className="sv-panel-tex" aria-hidden="true" />
@@ -147,7 +134,6 @@ function ServicioPanel({ s, active, onActivate }: { s: Servicio; active: boolean
           </span>
         </span>
         <span className="sv-panel-open-foot">
-          <span className={`sv-precio${precio.definido ? "" : " sv-precio-tbd"}`}>{precio.texto}</span>
           <span className="sv-arrow">Ver el servicio →</span>
         </span>
       </span>
@@ -157,6 +143,13 @@ function ServicioPanel({ s, active, onActivate }: { s: Servicio; active: boolean
 
 const AREA_IDS: AreaId[] = [1, 2, 3];
 const porId = (id: string) => SERVICIOS.find((x) => x.id === id)!;
+
+// Un trabajo que se puede abrir por cada grupo de servicios.
+const TRABAJO: Record<AreaId, { t: string; href: string }> = {
+  1: { t: "Mira las páginas web que hicimos", href: "/casos?portafolio=web" },
+  2: { t: "Mira los spots, eventos y videojuegos", href: "/casos#portafolios" },
+  3: { t: "Mira los trabajos hechos con IA", href: "/casos" },
+};
 
 export default function Servicios() {
   // Cada área tiene su propio panel abierto.
@@ -174,12 +167,12 @@ export default function Servicios() {
         <div className="container-base" style={{ position: "relative", zIndex: 2 }}>
           <span className="sv-eyebrow">{SERVICIOS.length} servicios · 3 áreas</span>
           <h1 className="sv-h1">
-            Servicios de marketing y publicidad<br /><span className="sv-grad">con IA en Lima</span>
+            Servicios de marketing y publicidad con IA,{" "}<br /><span className="sv-grad">de la estrategia a los resultados</span>
           </h1>
           <p className="sv-sub">
-            Si no apareces cuando te buscan o quieres vender en línea, empieza por el primer grupo.
-            Si tu marca no convence o tienes una feria en agenda, por el segundo. Si tu equipo
-            quiere producir con IA, por el tercero.
+            ¿No sales en Google, vendes todo por chat o quieres atraer más gente a tu stand? Somos una
+            agencia de marketing y publicidad con IA, y un mismo equipo se encarga de la estrategia, los spots con
+            inteligencia artificial, las páginas web, el SEO, las campañas en Google, Meta y TikTok, la cobertura de eventos y los videojuegos.
           </p>
           <nav className="sv-area-nav" aria-label="Áreas de servicio">
             {AREA_IDS.map((a) => (
@@ -192,56 +185,12 @@ export default function Servicios() {
         </div>
       </header>
 
-      {/* ── LAS TRES ÁREAS ── */}
-      {AREA_IDS.map((a) => {
-        const items = SERVICIOS.filter((s) => s.area === a);
-        const cinta = `${AREAS[a].nombre} ✦ ${items.map((i) => i.title).join(" ✦ ")} ✦ `;
-        return (
-          <section key={a} id={`area-${a}`} className="sv-area">
-            {/* Franja de texto en contorno que corre. Se repite dos veces y la
-                animación recorre la mitad, así el bucle no deja corte. */}
-            <div className="sv-cinta" aria-hidden="true">
-              <div className="sv-cinta-track">
-                <span>{cinta}</span>
-                <span>{cinta}</span>
-              </div>
-            </div>
-            <div className="container-base">
-              <div className="sv-area-head">
-                <span className="sv-area-n" aria-hidden="true">{AREAS[a].n}</span>
-                <div>
-                  <span className="sv-eyebrow">{AREAS[a].nombre}</span>
-                  <h2>{AREAS[a].titulo}</h2>
-                </div>
-                <p>{AREAS[a].para}</p>
-              </div>
-              <div className="sv-acc">
-                <div className={`sv-acc-row sv-acc-n${items.length}`}>
-                  {items.map((s, i) => (
-                    <ServicioPanel
-                      key={s.id}
-                      s={s}
-                      active={activos[a] === i}
-                      onActivate={() => setActivos((prev) => ({ ...prev, [a]: i }))}
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-        );
-      })}
-
-      <p className="container-base sv-acc-hint sv-hint-desktop" aria-hidden="true">Pasa el mouse por cada panel y haz clic para entrar al servicio</p>
-      <p className="container-base sv-acc-hint sv-hint-mobile" aria-hidden="true">Toca un servicio para desplegarlo y vuelve a tocar para entrar</p>
-
       {/* ── SEGÚN TU SITUACIÓN ── */}
       <section className="container-base sv-sit">
         <span className="sv-eyebrow">Según tu situación</span>
         <h2>¿Qué servicio de marketing y publicidad necesita tu empresa?</h2>
         <p className="sv-sit-sub">
-          Depende de dónde se te va el cliente. Ubica tu situación: el primer servicio resuelve el
-          cuello de botella y el segundo es el que suele venir después.
+          Para cada objetivo te mostramos el servicio principal y el que refuerza sus resultados.
         </p>
         <ol className="sv-sit-list">
           {SITUACIONES.map((x) => {
@@ -264,23 +213,53 @@ export default function Servicios() {
         </ol>
       </section>
 
-      {/* ── STACK ── */}
-      <section className="container-base sv-stack">
-        <span className="sv-eyebrow">El stack detrás de cada servicio</span>
-        <div className="sv-stack-row">
-          {SERVICIOS_STACK.map((t) => <i key={t}>{t}</i>)}
-        </div>
-      </section>
+      {/* ── LAS TRES ÁREAS ── */}
+      {AREA_IDS.map((a) => {
+        const items = SERVICIOS.filter((s) => s.area === a);
+        return (
+          <section key={a} id={`area-${a}`} className="sv-area">
+            <div className="container-base">
+              <div className="sv-area-head">
+                <span className="sv-area-n" aria-hidden="true">{AREAS[a].n}</span>
+                <div>
+                  <span className="sv-eyebrow">{AREAS[a].nombre}</span>
+                  <h2>{AREAS[a].titulo}</h2>
+                </div>
+                <p>
+                  {AREAS[a].para}{" "}
+                  <Link href={TRABAJO[a].href} className="text-cream underline decoration-[#1A80FF] underline-offset-4">
+                    {TRABAJO[a].t}
+                  </Link>
+                </p>
+              </div>
+              <div className="sv-acc">
+                <div className={`sv-acc-row sv-acc-n${items.length}`}>
+                  {items.map((s, i) => (
+                    <ServicioPanel
+                      key={s.id}
+                      s={s}
+                      active={activos[a] === i}
+                      onActivate={() => setActivos((prev) => ({ ...prev, [a]: i }))}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      })}
+
+      <p className="container-base sv-acc-hint sv-hint-desktop" aria-hidden="true">Pasa el mouse por cada panel y haz clic para entrar al servicio</p>
+      <p className="container-base sv-acc-hint sv-hint-mobile" aria-hidden="true">Toca un servicio para verlo</p>
 
       {/* ── CTA FINAL ── */}
       <section className="sv-cta">
         <div className="sv-glow-cta" />
         <div className="container-base" style={{ position: "relative", zIndex: 2 }}>
-          <h2>¿No sabes qué servicio necesitas?<br />Te ayudamos.</h2>
-          <p>Cuéntanos qué vendes y a quién. Te respondemos en el día con una propuesta cerrada.</p>
-          <a className="sv-btn" href={SITE.links.whatsapp} data-loc="cierre" target="_blank" rel="noopener noreferrer">
-            Hablemos por WhatsApp →
-          </a>
+          <h2>¿No sabes qué servicio necesitas?{" "}<br />Preparamos un plan estratégico según las necesidades de tu empresa.</h2>
+          <p>Cotiza con nosotros o agenda una consultoría. Definimos la estrategia, los servicios que te convienen y cómo vamos a medir los resultados. Te respondemos en 1 día hábil.</p>
+          <Link className="sv-btn" href="/cotizar">Cotizar →</Link>
+          <p className="mt-5"><a href={SITE.links.whatsapp} data-loc="cierre" target="_blank" rel="noopener noreferrer" className="sv-btn sd-btn-wa">Agendar una consultoría por WhatsApp</a></p>
         </div>
       </section>
     </div>

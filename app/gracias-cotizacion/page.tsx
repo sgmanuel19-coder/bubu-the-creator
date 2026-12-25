@@ -17,11 +17,11 @@ export default function GraciasCotizacionPage() {
       <Navbar minimal />
       <article className="mx-auto max-w-2xl px-4 sm:px-6 pt-28 sm:pt-36 pb-24 font-body text-muted leading-relaxed">
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#1A80FF]">Pedido recibido</p>
-        <h1 className="mt-3 font-display text-4xl md:text-5xl text-cream">Recibimos su pedido</h1>
-        <p className="mt-4 mb-10">Gracias, nos pondremos en contacto con ustedes lo más pronto posible.</p>
+        <h1 className="mt-3 font-display font-black tracking-[-.04em] text-4xl md:text-5xl text-cream">Recibimos tu pedido</h1>
+        <p className="mt-4 mb-10">Ya le llegó al equipo de Resuelto. Te escribimos por WhatsApp en 1 día hábil.</p>
         <div className="rounded-2xl border border-[#1A80FF]/40 bg-[#1A80FF]/[0.06] p-6 sm:p-8">
-          <p className="text-cream">¿Necesitan reunirse con urgencia?</p>
-          <p className="mt-2 text-sm">Agenden una reunión de 30 minutos en el horario que les acomode.</p>
+          <p className="text-cream">¿Prefieres conversarlo de una vez?</p>
+          <p className="mt-2 text-sm">Agenda una reunión de 30 minutos en el horario que te acomode.</p>
           <a
             href={CALENDLY}
             target="_blank"

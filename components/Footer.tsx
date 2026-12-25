@@ -1,4 +1,40 @@
 import { SITE } from "@/lib/constants";
+import { SERVICIOS } from "@/lib/servicios";
+
+// Mapa corto del sitio: desde cualquier página se llega a todas las demás.
+const COLUMNAS = [
+  { titulo: "Servicios", enlaces: SERVICIOS.map((s) => ({ t: s.title, h: `/servicios/${s.id}` })) },
+  {
+    titulo: "Trabajos",
+    enlaces: [
+      { t: "Portafolio", h: "/casos" },
+      { t: "WIN Internet", h: "/casos/win-internet" },
+      { t: "Hexing Group", h: "/casos/hexing-group" },
+      { t: "Wellmax", h: "/casos/wellmax" },
+      { t: "Livoltek", h: "/casos/livoltek" },
+      { t: "ANDET Solar", h: "/casos/andet-solar" },
+      { t: "Páginas web", h: "/casos?portafolio=web" },
+      { t: "Casos de éxito en energía solar", h: "/casos-de-exito-energia-solar" },
+    ],
+  },
+  {
+    titulo: "Noticias",
+    enlaces: [
+      { t: "Cuánto cuesta un spot con IA", h: "/noticias/cuanto-cuesta-un-spot-publicitario" },
+      { t: "Cuánto cuesta una página web", h: "/noticias/cuanto-cuesta-una-pagina-web-en-peru" },
+      { t: "Cómo se hace un spot con IA", h: "/noticias/como-se-hace-un-spot-publicitario-con-ia" },
+      { t: "Ver todas las noticias", h: "/noticias" },
+    ],
+  },
+  {
+    titulo: "Resuelto",
+    enlaces: [
+      { t: "Sobre nosotros", h: "/sobre-mi" },
+      { t: "Academy", h: "https://www.skool.com/the-ai-creative-process-3410/about" },
+      { t: "Cotizar", h: "/cotizar" },
+    ],
+  },
+];
 
 const socialLinks = [
   { label: "LinkedIn", href: SITE.links.linkedin, icon: "in" },
@@ -10,6 +46,33 @@ export default function Footer() {
   return (
     <footer className="relative bg-surface border-t border-white/5 py-12">
       <div className="container-base">
+        <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <p className="max-w-3xl font-body text-sm leading-relaxed text-muted">
+            Resuelto es una agencia de marketing y publicidad con IA en Lima, Perú. Hacemos spots publicitarios con
+            inteligencia artificial, diseño de páginas web y tiendas virtuales, posicionamiento SEO, campañas en Google, Meta y TikTok Ads, cobertura de eventos corporativos, videojuegos a medida y capacitación en IA para empresas. Definimos
+            la estrategia, producimos cada pieza y te explicamos los resultados en reportes que entiendes.
+          </p>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <a href="/cotizar" className="btn-glow justify-center text-sm py-3 px-6">Cotizar →</a>
+            <a href={SITE.links.whatsapp} data-loc="footer" target="_blank" rel="noopener noreferrer" className="btn-outline justify-center text-sm py-3 px-6">
+              Hablar por WhatsApp
+            </a>
+          </div>
+        </div>
+        <nav aria-label="Mapa del sitio" className="mb-12 grid grid-cols-2 gap-x-6 gap-y-9 border-b border-white/5 pb-12 lg:grid-cols-4">
+          {COLUMNAS.map((c) => (
+            <div key={c.titulo}>
+              <p className="mb-3 font-display text-sm font-bold text-cream">{c.titulo}</p>
+              <ul className="space-y-2">
+                {c.enlaces.map((e) => (
+                  <li key={e.h}>
+                    <a href={e.h} className="font-body text-sm text-muted hover:text-cream transition-colors">{e.t}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           {/* Brand */}
           <div className="text-center md:text-left">
@@ -72,7 +135,6 @@ export default function Footer() {
           className="mt-10 flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-3 border-t border-white/5 pt-6
                      text-xs font-body text-muted/90 [&_a:hover]:text-cream"
         >
-          <a href="/guias">Guías</a>
           <a href="/privacidad">Política de Privacidad</a>
           <a href="/privacidad#cookies">Política de Cookies</a>
           <a href="/privacidad#terminos">Términos y Condiciones</a>

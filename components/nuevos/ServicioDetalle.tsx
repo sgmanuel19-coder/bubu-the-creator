@@ -17,6 +17,7 @@
 // Datos: lib/servicios.ts + lib/servicios-detalle.ts · Estilos: `.sd-`/`.mk-`.
 // ============================================================
 
+import BarraMovil from "@/components/nuevos/BarraMovil";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -39,7 +40,14 @@ import {
 
 const RATIO: Record<Formato, number> = { "16/9": 16 / 9, "9/16": 9 / 16, "1/1": 1, "4/5": 0.8 };
 
-const ACTOS = [
+// Con trabajos propios, van primero. Sin ellos, primero qué incluye.
+type Acto = { id: string; n: string; label: string };
+const CON_PRUEBA: Acto[] = [
+  { id: "acto-2", n: "I", label: "Trabajos" },
+  { id: "acto-1", n: "II", label: "Qué incluye" },
+  { id: "acto-3", n: "III", label: "Paquetes" },
+];
+const SIN_PRUEBA: Acto[] = [
   { id: "acto-1", n: "I", label: "Qué incluye" },
   { id: "acto-2", n: "II", label: "Trabajos" },
   { id: "acto-3", n: "III", label: "Paquetes" },
@@ -81,10 +89,10 @@ function useRevelado(root: React.RefObject<HTMLDivElement | null>) {
 // ── Riel de los tres actos ───────────────────────────────────
 // El avance se escribe directo en una variable CSS del riel: si pasara por
 // estado de React, la página entera se volvería a renderizar en cada scroll.
-function useActos(railRef: React.RefObject<HTMLElement | null>) {
+function useActos(railRef: React.RefObject<HTMLElement | null>, actos: Acto[]) {
   const [acto, setActo] = useState(0);
   useEffect(() => {
-    const secciones = ACTOS.map((a) => document.getElementById(a.id)).filter(
+    const secciones = actos.map((a) => document.getElementById(a.id)).filter(
       (x): x is HTMLElement => x !== null,
     );
     const io = new IntersectionObserver(
@@ -113,7 +121,7 @@ function useActos(railRef: React.RefObject<HTMLElement | null>) {
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(raf);
     };
-  }, [railRef]);
+  }, [railRef, actos]);
   return acto;
 }
 
@@ -199,6 +207,19 @@ function PiezaCard({ p, i, puedeHover, onAbrir }: { p: Pieza; i: number; puedeHo
   );
 }
 
+// ── Detalle plegado: el texto sigue en la página, sin alargarla ──
+function Plegable({ titulo, children }: { titulo: string; children: React.ReactNode }) {
+  return (
+    <details className="sd-pliegue">
+      <summary>
+        <h3>{titulo}</h3>
+        <i aria-hidden />
+      </summary>
+      <div className="sd-pliegue-in">{children}</div>
+    </details>
+  );
+}
+
 // ── Bloque destacado del Acto I (varía por servicio) ─────────
 function BloqueDestacado({ x, revision }: { x: Destacado; revision: boolean }) {
   if (x.tipo === "pasos" && x.requiereAutorizacion && !revision) return null;
@@ -208,7 +229,6 @@ function BloqueDestacado({ x, revision }: { x: Destacado; revision: boolean }) {
       <div className="sd-block sd-dest sd-dest-panel">
         <div data-reveal>
           <span className="sd-label">{x.label}</span>
-          <h2 className="sd-h3">{x.titulo}</h2>
           <p className="sd-dest-txt">{x.texto}</p>
           <ul className="sd-checks">
             {x.items.map((it) => <li key={it}>{it}</li>)}
@@ -226,7 +246,6 @@ function BloqueDestacado({ x, revision }: { x: Destacado; revision: boolean }) {
       <div className="sd-block sd-dest">
         <div className="sd-dest-head" data-reveal>
           <span className="sd-label">{x.label}</span>
-          <h2 className="sd-h3">{x.titulo}</h2>
           <p className="sd-dest-txt">{x.texto}</p>
         </div>
         <div className={`sd-cmp sd-cmp-${x.columnas.length}`}>
@@ -248,7 +267,6 @@ function BloqueDestacado({ x, revision }: { x: Destacado; revision: boolean }) {
       <div className="sd-dest-head" data-reveal>
         <span className="sd-label">{x.label}</span>
         {x.requiereAutorizacion && <span className="sd-draft sd-draft-inline">Requiere autorización · solo en revisión</span>}
-        <h2 className="sd-h3">{x.titulo}</h2>
         <p className="sd-dest-txt">{x.texto}</p>
       </div>
       <ol className="sd-pasos">
@@ -304,28 +322,23 @@ function CasoCard({ c, k }: { c: Caso; k: number }) {
 export default function ServicioDetalle({
   s,
   d,
-  total,
-  siguiente,
   revision,
   exterior = false,
   guias = [],
 }: {
   s: Servicio;
   d: DetalleServicio;
-  total: number;
-  siguiente: Servicio;
   revision: boolean;
   /** Página para pauta fuera del Perú (/lp): sin botón para llamar al número de
       Lima y con los textos fijos sin conjugar en tú (en Argentina suena ajeno). */
   exterior?: boolean;
-  /** Guías de /guias que hablan de este servicio. Llegan ya recortadas desde el
+  /** Artículos de /noticias que hablan de este servicio. Llegan ya recortadas desde el
       servidor: importar lib/guias aquí metería todos los textos en el JS. */
   guias?: { slug: string; titulo: string; resumen: string }[];
 }) {
   const raiz = useRef<HTMLDivElement>(null);
   const rail = useRef<HTMLElement>(null);
   useRevelado(raiz);
-  const acto = useActos(rail);
   const area = AREAS[s.area];
 
   // Casos: los que requieren autorización solo se ven en revisión.
@@ -339,6 +352,8 @@ export default function ServicioDetalle({
   const pendientes = piezas.filter((p) => p.tipo === "pendiente").length;
   const reales = piezas.length - pendientes;
   const hayPrueba = casos.length > 0 || reales > 0;
+  const actos = hayPrueba ? CON_PRUEBA : SIN_PRUEBA;
+  const acto = useActos(rail, actos);
   const [abierta, setAbierta] = useState<Pieza | null>(null);
   const [puedeHover, setPuedeHover] = useState(false);
   useEffect(() => {
@@ -365,8 +380,6 @@ export default function ServicioDetalle({
       return { ...prev, [v.id]: cur[0] === op ? [] : [op] };
     });
   const paquete = d.paquetes[nivel - 1];
-  // Precio de entrada en el hero: el mismo «desde» que dice el anuncio.
-  const desde = d.paquetes.find((p) => p.precio)?.precio;
   const definidas = d.variables.filter((v) => (sel[v.id] ?? []).length > 0);
   const mensaje = [
     `Hola, quiero cotizar ${fraseServicio(s.id, s.title)}.`,
@@ -377,9 +390,12 @@ export default function ServicioDetalle({
     .filter(Boolean)
     .join("\n");
 
+  // El configurador se abre al elegir un nivel.
+  const [armar, setArmar] = useState(false);
   const irAConfigurador = (n: 1 | 2 | 3) => {
     setNivel(n);
-    document.getElementById("configurador")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setArmar(true);
+    requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById("configurador")?.scrollIntoView({ behavior: "smooth", block: "start" })));
   };
   // Pendientes (solo revisión)
   const [verPend, setVerPend] = useState(false);
@@ -387,100 +403,7 @@ export default function ServicioDetalle({
   const relacionados = d.relacionados.ids.map(porId).filter((x): x is Servicio => Boolean(x));
   const largoH1 = `${d.h1} ${d.h1Acento}`.length;
 
-  return (
-    <div
-      ref={raiz}
-      className="sd sd-nuevo"
-      style={{ "--sd-a": s.accentRgb, "--sd-next": siguiente.accentRgb } as React.CSSProperties}
-    >
-      {/* ── RIEL DE ACTOS ── */}
-      <nav ref={rail} className="sd-rail" aria-label="Partes de esta página">
-        <span className="sd-rail-track" aria-hidden>
-          <span className="sd-rail-fill" />
-        </span>
-        {ACTOS.map((a, k) => (
-          <a key={a.id} href={`#${a.id}`} className={k === acto ? "on" : ""}>
-            <b>{a.n}</b>
-            <span>{a.label}</span>
-          </a>
-        ))}
-      </nav>
-
-      {/* ══════════════ HERO — el expediente se revela ══════════════ */}
-      <header className="sd-hero">
-        <div className="sd-hero-grid" aria-hidden />
-        <div className="sd-hero-glow" aria-hidden />
-        <span className="sd-hero-ghost" aria-hidden>{s.n}</span>
-        <span className="sd-scan" aria-hidden />
-
-        <div className="sd-hero-reveal">
-          <div className="container-base sd-hero-in">
-            <nav className="sd-crumbs" aria-label="Ruta">
-              <Link href="/">Inicio</Link>
-              <span aria-hidden>›</span>
-              <Link href="/servicios">Servicios</Link>
-              <span aria-hidden>›</span>
-              <span aria-current="page">{s.title}</span>
-              {revision && d.borrador && <span className="sd-draft">Borrador · por validar</span>}
-            </nav>
-
-            <div className="sd-hero-cols">
-              <div className="sd-hero-txt">
-                <p className="sd-hero-kicker">
-                  <span className="sd-hero-glyph" aria-hidden><ServicioIcon id={s.id} /></span>
-                  {area.nombre} · Servicio {s.n}
-                </p>
-                {/* Los H1 salen de la tabla de palabras clave y algunos son
-                    largos: bajan de cuerpo para que el CTA quede a la vista. */}
-                <h1 className={`sd-h1${largoH1 > 80 ? " sd-h1-xl" : largoH1 > 58 ? " sd-h1-l" : ""}`}>
-                  {d.h1} <span className="sd-h1-acento">{d.h1Acento}</span>
-                </h1>
-                <p className="sd-hero-bajada">{d.bajada}</p>
-                <ul className="sd-hero-tags">
-                  {s.tags.map((t) => <li key={t}>{t}</li>)}
-                </ul>
-                {desde && <p className="sd-hero-precio">Inversión {desde}</p>}
-                <div className="sd-hero-cta">
-                  <Link className="sv-btn sd-btn" href={cotizarHref(s.id)}>
-                    Cotizar →
-                  </Link>
-                  <a className="sd-btn-ghost" href="#acto-3">Ver paquetes</a>
-                  {!exterior && <a className="sd-btn-ghost" href="tel:+51936529753" data-call="hero">Llamar al 936 529 753</a>}
-                </div>
-                <div className="sd-lidera">
-                  <span className="sd-mono">{d.lidera.length > 1 ? "Lo dirigen" : "Lo dirige"}</span>
-                  {d.lidera.map((l) => (
-                    <span key={l} className="sd-lider">
-                      <Image src={LIDERES[l].foto} alt="" width={34} height={34} />
-                      <b>{LIDERES[l].nombre}</b>
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div className="sd-hero-mock">
-                <ServicioMockup
-                  m={d.mockup}
-                  onAbrirMedia={(p) => setAbierta({ tipo: "video", src: p.src, poster: p.poster, titulo: p.etiqueta, formato: "16/9" })}
-                />
-              </div>
-            </div>
-
-            <ol className="sd-hero-acts">
-              {ACTOS.map((a) => (
-                <li key={a.id}>
-                  <a href={`#${a.id}`}>
-                    <span className="sd-mono" aria-hidden>{a.n}</span>
-                    <b>{a.label}</b>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </header>
-
-      {/* ══════════════ VSL — el servicio explicado en video ══════════════ */}
-      {d.vsl && (
+  const video = d.vsl && (
         <section className="sd-vsl container-base" aria-label={`Video: ${d.vsl.titulo}`}>
           <div className="sd-vsl-head" data-reveal>
             <span className="sd-label">El servicio en video · {d.vsl.duracion}</span>
@@ -497,124 +420,11 @@ export default function ServicioDetalle({
             />
           </div>
         </section>
-      )}
+      );
 
-      {/* ══════════════ ACTO I — LA OFERTA ══════════════ */}
-      <section id="acto-1" className="sd-act container-base">
-        <ActoHeader n="I" titulo={d.titulos.oferta.h2} kicker={d.titulos.oferta.texto} />
-
-        <div className="sd-split">
-          <div data-reveal>
-            <span className="sd-label">El problema</span>
-            <h2 className="sd-pregunta">{d.pregunta}</h2>
-            <p className="sd-problema">{s.problema}</p>
-          </div>
-          <div data-reveal style={{ "--d": "120ms" } as React.CSSProperties}>
-            <span className="sd-label">Qué hacemos</span>
-            <p className="sd-desc">{s.desc}</p>
-          </div>
-        </div>
-
-        <div className="sd-block sd-promesa" data-reveal>
-          <span className="sd-label">El resultado que buscamos</span>
-          <p className="sd-promesa-nombre">{d.oferta}</p>
-          <p className="sd-promesa-txt">{d.promesa}</p>
-        </div>
-
-        <div className="sd-block">
-          <h3 className="sd-h3" data-reveal>
-            {exterior ? "Lo que se evita" : "Lo que te evitas"}
-          </h3>
-          <div className="sd-sin">
-            {d.sin.map((x, k) => (
-              <article key={x.miedo} className="sd-sin-card" data-reveal style={{ "--d": `${k * 140}ms` } as React.CSSProperties}>
-                <span className="sd-mono">{pad(k + 1)}</span>
-                <p className="sd-sin-miedo-wrap">
-                  <span className="sd-sin-miedo">{x.miedo}</span>
-                </p>
-                <p className="sd-sin-porque">{x.porque}</p>
-                <p className="sd-sin-como">{x.como}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-
-        <div className="sd-block sd-gets">
-          <h3 className="sd-h3" data-reveal>{exterior ? "El resultado" : "Lo que te llevas"}</h3>
-          <ol>
-            {s.resultado.map((r, k) => (
-              <li key={r} data-reveal style={{ "--d": `${k * 70}ms` } as React.CSSProperties}>{r}</li>
-            ))}
-          </ol>
-        </div>
-
-        {d.destacado && <BloqueDestacado x={d.destacado} revision={revision} />}
-
-        {d.tambien && (
-          <div className="sd-block" data-reveal>
-            <h2 className="sd-h3">{d.tambien.titulo}</h2>
-            <p className="sd-desc" style={{ maxWidth: 760, marginTop: 18 }}>{d.tambien.texto}</p>
-          </div>
-        )}
-
-        <div className="sd-block sd-tempo">
-          <div data-reveal>
-            <h3 className="sd-h3">Plazos</h3>
-            <div className="sd-clock">
-              <div className="sd-clock-card">
-                <span className="sd-mono">{exterior ? "Primera entrega" : "Lo primero que ves"}</span>
-                <b>{d.velocidad.primera.cuando}</b>
-                <p>{d.velocidad.primera.que}</p>
-              </div>
-              <div className="sd-clock-card sd-clock-final">
-                <span className="sd-mono">Cuando está terminado</span>
-                <b>{d.velocidad.final.cuando}</b>
-                <p>{d.velocidad.final.que}</p>
-              </div>
-            </div>
-          </div>
-          {s.proceso && (
-            <div data-reveal style={{ "--d": "120ms" } as React.CSSProperties}>
-              <h3 className="sd-h3">Cómo trabajamos</h3>
-              <ol className="sd-steps">
-                {s.proceso.map((p) => (
-                  <li key={p.paso}><b>{p.paso}</b><p>{p.texto}</p></li>
-                ))}
-              </ol>
-            </div>
-          )}
-        </div>
-
-        {/* Qué prometemos y qué no (propuesta): la honestidad como argumento */}
-        <div className="sd-block sd-honesto">
-          <div className="sd-honesto-si sd-corners" data-reveal>
-            <span className="sd-label">Lo que va por escrito</span>
-            <ul className="sd-checks">
-              {d.prometemos.map((x) => <li key={x}>{x}</li>)}
-            </ul>
-          </div>
-          <div className="sd-honesto-no" data-reveal style={{ "--d": "120ms" } as React.CSSProperties}>
-            <span className="sd-label">Lo que no prometemos</span>
-            <p className="sd-honesto-q">{d.noPrometemos.pregunta}</p>
-            <p className="sd-honesto-a">{d.noPrometemos.respuesta}</p>
-          </div>
-        </div>
-
-        <div className="sd-fit" data-reveal>
-          <div className="sd-fit-si">
-            <span className="sd-label">Para quién es</span>
-            <p>{s.paraQuien}</p>
-          </div>
-          <div className="sd-fit-no">
-            <span className="sd-label">Para quién no es</span>
-            <p>{d.noEsPara}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════ ACTO II — LA PRUEBA ══════════════ */}
+  const prueba = (
       <section id="acto-2" className="sd-act container-base">
-        <ActoHeader n="II" titulo={d.titulos.prueba.h2} kicker={d.titulos.prueba.texto} />
+        <ActoHeader acto={actos.find((a) => a.id === "acto-2")} titulo={d.titulos.prueba.h2} kicker={d.titulos.prueba.texto} />
 
         {casos.length > 0 ? (
           <div className="sd-block">
@@ -644,7 +454,7 @@ export default function ServicioDetalle({
             // Producción sin casos ni piezas publicadas: se dice tal cual, sin
             // rellenar con trabajo de otro servicio.
             <div className="sd-block sd-caso-slot sd-caso-pub" data-reveal>
-              <span className="sd-label">Casos de {s.title}</span>
+              <span className="sd-label">{s.id === "google-ads" ? "La medición que usamos" : s.id === "capacitacion-ia" ? "Cómo usamos la IA en nuestros proyectos" : `Casos de ${s.title}`}</span>
               <b>
                 {exterior
                   ? "Todavía no publicamos un caso de este servicio. Por WhatsApp contamos qué trabajos parecidos podemos mostrar."
@@ -692,10 +502,233 @@ export default function ServicioDetalle({
           <Link href="/casos" className="sd-gal-more" data-reveal>Ver el portafolio completo →</Link>
         )}
       </section>
+  );
+
+  return (
+    <div
+      ref={raiz}
+      className="sd sd-nuevo"
+      style={{ "--sd-a": s.accentRgb } as React.CSSProperties}
+    >
+      {/* ── RIEL DE ACTOS ── */}
+      <nav ref={rail} className="sd-rail" aria-label="Partes de esta página">
+        <span className="sd-rail-track" aria-hidden>
+          <span className="sd-rail-fill" />
+        </span>
+        {actos.map((a, k) => (
+          <a key={a.id} href={`#${a.id}`} className={k === acto ? "on" : ""}>
+            <b>{a.n}</b>
+            <span>{a.label}</span>
+          </a>
+        ))}
+      </nav>
+
+      {/* ══════════════ HERO — el expediente se revela ══════════════ */}
+      <header className="sd-hero">
+        <div className="sd-hero-grid" aria-hidden />
+        <div className="sd-hero-glow" aria-hidden />
+        <span className="sd-hero-ghost" aria-hidden>{s.n}</span>
+        <span className="sd-scan" aria-hidden />
+
+        <div className="sd-hero-reveal">
+          <div className="container-base sd-hero-in">
+            <nav className="sd-crumbs" aria-label="Ruta">
+              <Link href="/">Inicio</Link>
+              <span aria-hidden>›</span>
+              <Link href="/servicios">Servicios</Link>
+              <span aria-hidden>›</span>
+              <span aria-current="page">{s.title}</span>
+              {revision && d.borrador && <span className="sd-draft">Borrador · por validar</span>}
+            </nav>
+
+            <div className="sd-hero-cols">
+              <div className="sd-hero-txt">
+                <p className="sd-hero-kicker">
+                  <span className="sd-hero-glyph" aria-hidden><ServicioIcon id={s.id} /></span>
+                  {area.nombre} · Servicio {s.n}
+                </p>
+                {/* Los H1 salen de la tabla de palabras clave y algunos son
+                    largos: bajan de cuerpo para que el CTA quede a la vista. */}
+                <h1 className={`sd-h1${largoH1 > 80 ? " sd-h1-xl" : largoH1 > 58 ? " sd-h1-l" : ""}`}>
+                  {d.h1} <span className="sd-h1-acento">{d.h1Acento}</span>
+                </h1>
+                <p className="sd-hero-bajada">{d.bajada}</p>
+                <ul className="sd-hero-tags">
+                  {s.tags.map((t) => <li key={t}>{t}</li>)}
+                </ul>
+                <div className="sd-hero-cta">
+                  <Link className="sv-btn sd-btn" href={cotizarHref(s.id)}>
+                    Cotizar →
+                  </Link>
+                  <a
+                    className="sv-btn sd-btn sd-btn-wa"
+                    href={waLink(`Hola, tengo una consulta sobre ${fraseServicio(s.id, s.title)}.`)}
+                    data-loc="hero"
+                    data-service={s.id}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Hablar por WhatsApp
+                  </a>
+                </div>
+                <p className="sd-hero-otros">
+                  <a href="#acto-3">Ver paquetes</a>
+                  {!exterior && <a href="tel:+51936529753" data-call="hero">Llamar al 936 529 753</a>}
+                </p>
+                <div className="sd-lidera">
+                  <span className="sd-equipo" aria-hidden>
+                    {Object.values(LIDERES).map((l) => (
+                      <Image key={l.nombre} src={l.foto} alt="" width={34} height={34} />
+                    ))}
+                  </span>
+                  <span className="sd-lider"><b>Hablas directo con nuestro equipo</b></span>
+                </div>
+              </div>
+              <div className="sd-hero-mock">
+                <ServicioMockup
+                  m={d.mockup}
+                  onAbrirMedia={(p) => setAbierta({ tipo: "video", src: p.src, poster: p.poster, titulo: p.etiqueta, formato: "16/9" })}
+                />
+              </div>
+            </div>
+
+            <ol className="sd-hero-acts">
+              {actos.map((a) => (
+                <li key={a.id}>
+                  <a href={`#${a.id}`}>
+                    <span className="sd-mono" aria-hidden>{a.n}</span>
+                    <b>{a.label}</b>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </header>
+
+      {hayPrueba && prueba}
+      {video}
+
+      {/* ══════════════ ACTO I — LA OFERTA ══════════════ */}
+      <section id="acto-1" className="sd-act container-base">
+        <ActoHeader acto={actos.find((a) => a.id === "acto-1")} titulo={d.titulos.oferta.h2} kicker={d.titulos.oferta.texto} />
+
+        <div className="sd-split">
+          <div data-reveal>
+            <span className="sd-label">El problema</span>
+            <h2 className="sd-pregunta">{d.pregunta}</h2>
+            <p className="sd-problema">{s.problema}</p>
+          </div>
+          <div data-reveal style={{ "--d": "120ms" } as React.CSSProperties}>
+            <span className="sd-label">Qué hacemos</span>
+            <p className="sd-desc">{s.desc}</p>
+          </div>
+        </div>
+
+        <div className="sd-block sd-promesa" data-reveal>
+          <span className="sd-label">El resultado que buscamos</span>
+          <p className="sd-promesa-nombre">{d.oferta}</p>
+          <p className="sd-promesa-txt">{d.promesa}</p>
+        </div>
+
+        <div className="sd-pliegues">
+        <Plegable titulo={exterior ? "Lo que se evita" : "Lo que te evitas"}>
+          <div className="sd-sin">
+            {d.sin.map((x, k) => (
+              <article key={x.miedo} className="sd-sin-card" data-reveal style={{ "--d": `${k * 140}ms` } as React.CSSProperties}>
+                <span className="sd-mono">{pad(k + 1)}</span>
+                <p className="sd-sin-miedo-wrap">
+                  <span className="sd-sin-miedo">{x.miedo}</span>
+                </p>
+                <p className="sd-sin-porque">{x.porque}</p>
+                <p className="sd-sin-como">{x.como}</p>
+              </article>
+            ))}
+          </div>
+        </Plegable>
+
+        {d.destacado && !(d.destacado.tipo === "pasos" && d.destacado.requiereAutorizacion && !revision) && (
+          <Plegable titulo={d.destacado.titulo}>
+            <BloqueDestacado x={d.destacado} revision={revision} />
+          </Plegable>
+        )}
+
+        <Plegable titulo={s.proceso ? "Qué recibes y cuándo" : "Cuánto toma"}>
+        <div className="sd-block sd-tempo">
+          <div data-reveal>
+            <h3 className="sd-h3">Plazos</h3>
+            <div className="sd-clock">
+              <div className="sd-clock-card">
+                <span className="sd-mono">{exterior ? "Primera entrega" : "Lo primero que ves"}</span>
+                <b>{d.velocidad.primera.cuando}</b>
+                <p>{d.velocidad.primera.que}</p>
+              </div>
+              <div className="sd-clock-card sd-clock-final">
+                <span className="sd-mono">{d.velocidad.final.etiqueta ?? "Cuando está terminado"}</span>
+                <b>{d.velocidad.final.cuando}</b>
+                <p>{d.velocidad.final.que}</p>
+              </div>
+            </div>
+          </div>
+          {s.proceso && (
+            <div data-reveal style={{ "--d": "120ms" } as React.CSSProperties}>
+              <h3 className="sd-h3">Cómo trabajamos</h3>
+              <ol className="sd-steps">
+                {s.proceso.map((p) => (
+                  <li key={p.paso}><b>{p.paso}</b><p>{p.texto}</p></li>
+                ))}
+              </ol>
+            </div>
+          )}
+        </div>
+
+        </Plegable>
+
+        {/* Qué prometemos y qué no (propuesta): la honestidad como argumento */}
+        <Plegable titulo="Lo que va por escrito y lo que no prometemos">
+        <div className="sd-block sd-honesto">
+          <div className="sd-honesto-si sd-corners" data-reveal>
+            <span className="sd-label">Lo que va por escrito</span>
+            <ul className="sd-checks">
+              {d.prometemos.map((x) => <li key={x}>{x}</li>)}
+            </ul>
+          </div>
+          <div className="sd-honesto-no" data-reveal style={{ "--d": "120ms" } as React.CSSProperties}>
+            <span className="sd-label">Lo que no prometemos</span>
+            <p className="sd-honesto-q">{d.noPrometemos.pregunta}</p>
+            <p className="sd-honesto-a">{d.noPrometemos.respuesta}</p>
+          </div>
+        </div>
+
+        </Plegable>
+
+        <Plegable titulo="Para quién es y para quién no">
+        <div className="sd-fit" data-reveal>
+          <div className="sd-fit-si">
+            <span className="sd-label">Para quién es</span>
+            <p>{s.paraQuien}</p>
+          </div>
+          <div className="sd-fit-no">
+            <span className="sd-label">Para quién no es</span>
+            <p>{d.noEsPara}</p>
+          </div>
+        </div>
+        </Plegable>
+        </div>
+
+        {d.tambien && (
+          <div className="sd-block" data-reveal>
+            <h2 className="sd-h3">{d.tambien.titulo}</h2>
+            <p className="sd-desc" style={{ maxWidth: 760, marginTop: 18 }}>{d.tambien.texto}</p>
+          </div>
+        )}
+      </section>
+
+      {!hayPrueba && prueba}
 
       {/* ══════════════ ACTO III — LA DECISIÓN ══════════════ */}
       <section id="acto-3" className="sd-act container-base">
-        <ActoHeader n="III" titulo={d.titulos.decision.h2} kicker={d.titulos.decision.texto} />
+        <ActoHeader acto={actos.find((a) => a.id === "acto-3")} titulo={d.titulos.decision.h2} kicker={d.titulos.decision.texto} />
 
         <div className="sd-tiers">
           {d.paquetes.map((pq, k) => (
@@ -726,7 +759,7 @@ export default function ServicioDetalle({
         {d.notaPaquetes && <p className="sd-tiers-nota" data-reveal>{d.notaPaquetes}</p>}
 
         {/* ── Configurador: arma tu alcance → orden de trabajo ── */}
-        <div id="configurador" className="sd-conf">
+        <div id="configurador" className="sd-conf" hidden={!armar}>
           <div className="sd-conf-l" data-reveal>
             <span className="sd-label">{exterior ? "Alcance del proyecto" : "Arma tu alcance"}</span>
             <h3 className="sd-h3">{exterior ? "Con estos datos preparamos la propuesta." : "Dinos qué necesitas y preparamos tu propuesta."}</h3>
@@ -813,7 +846,7 @@ export default function ServicioDetalle({
               Enviar orden por WhatsApp →
             </a>
             <p className="sd-orden-nota">
-              Te respondemos en 1 día hábil, sin compromiso. ·{" "}
+              Te respondemos en 1 día hábil. ·{" "}
               <Link href={cotizarHref(s.id)}>{exterior ? "También por formulario" : "O pídela por formulario"}</Link>
             </p>
             <span className="sd-barcode" aria-hidden />
@@ -884,21 +917,21 @@ export default function ServicioDetalle({
         {guias.length > 0 && (
           <div className="sd-rel" style={{ marginTop: 72 }}>
             <div className="sd-rel-head" data-reveal>
-              <span className="sd-label">Guías</span>
-              <h3 className="sd-h3">Antes de cotizar, lee esto</h3>
+              <span className="sd-label">Noticias</span>
+              <h3 className="sd-h3">Para conocer más antes de empezar</h3>
             </div>
             <div className="sd-rel-grid">
               {guias.map((g, k) => (
                 <Link
                   key={g.slug}
-                  href={`/guias/${g.slug}`}
+                  href={`/noticias/${g.slug}`}
                   className="sd-rel-card"
                   data-reveal
                   style={{ "--d": `${k * 110}ms`, "--rel": s.accentRgb } as React.CSSProperties}
                 >
                   <b>{g.titulo}</b>
                   <p>{g.resumen}</p>
-                  <span className="sd-rel-go">Leer la guía →</span>
+                  <span className="sd-rel-go">Leer el artículo →</span>
                 </Link>
               ))}
             </div>
@@ -929,14 +962,7 @@ export default function ServicioDetalle({
         </div>
       </section>
 
-      {/* ══════════════ SIGUIENTE EXPEDIENTE ══════════════ */}
-      <Link href={`/servicios/${siguiente.id}`} className="sd-next">
-        <div className="container-base">
-          <span className="sd-mono">Siguiente servicio · {siguiente.n} / {pad(total)}</span>
-          <h2>{siguiente.title} <span aria-hidden>→</span></h2>
-          <p>{(exterior && siguiente.taglineExterior) || siguiente.tagline}</p>
-        </div>
-      </Link>
+      <BarraMovil cotizar={cotizarHref(s.id)} wa={waLink(`Hola, tengo una consulta sobre ${fraseServicio(s.id, s.title)}.`)} servicio={s.id} />
 
       {/* ── Pendientes (solo revisión): lo que falta decidir en esta página ── */}
       {revision && d.pendientes.length > 0 && (
@@ -971,13 +997,12 @@ export default function ServicioDetalle({
   );
 }
 
-function ActoHeader({ n, titulo, kicker }: { n: string; titulo: string; kicker: string }) {
-  const etiqueta = ACTOS.find((a) => a.n === n)?.label;
+function ActoHeader({ acto, titulo, kicker }: { acto?: Acto; titulo: string; kicker: string }) {
   return (
     <header className="sd-act-head" data-reveal>
-      <span className="sd-act-num" aria-hidden>{n}</span>
+      <span className="sd-act-num" aria-hidden>{acto?.n}</span>
       <div>
-        <span className="sd-mono">{etiqueta}</span>
+        <span className="sd-mono">{acto?.label}</span>
         <h2>{titulo}</h2>
         <p>{kicker}</p>
       </div>

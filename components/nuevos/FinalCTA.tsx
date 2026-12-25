@@ -1,14 +1,27 @@
 "use client";
 
+import { LIDERES } from "@/lib/nuevos/servicios-detalle";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { SITE } from "@/lib/nuevos/constants";
 import AnimatedSection from "@/components/AnimatedSection";
 
-// ─── Reemplaza con tu foto real ─────────────────────────────────────────────
-const CTA_PHOTO: string = "/foto-cta.jpg";
 
-export default function FinalCTA() {
+// Pregunta propia de cada caso; los demás usan la general.
+const TITULO: Record<string, string[]> = {
+  "hexing-group": ["Lleva tu tecnología", "a más clientes"],
+  livoltek: ["¿Quieres llegar a clientes", "fuera de tu nicho?"],
+  wellmax: ["Muestra tu catálogo", "con videos hechos con IA."],
+  "andet-solar": ["Haz de tu web", "una herramienta de ventas."],
+  "win-internet": ["Haz que tu marca", "se entienda y se recuerde."],
+};
+
+const TEXTO: Record<string, string> = {
+  livoltek: "Convertimos un producto técnico en videos, videojuegos y campañas que también entiende quien no es de tu rubro. Así puedes llegar a más personas y a nuevos mercados.",
+};
+
+export default function FinalCTA({ slug }: { slug?: string }) {
+  const titulo = (slug && TITULO[slug]) || SITE.cta.title;
   return (
     <section className="relative section-padding overflow-hidden">
       {/* Dual glow */}
@@ -32,49 +45,15 @@ export default function FinalCTA() {
         {/* ── Circular photo + text layout ── */}
         <div className="flex flex-col items-center text-center">
 
-          {/* ── CIRCULAR PHOTO PLACEHOLDER ── */}
-          <AnimatedSection className="mb-8">
-            <div className="relative inline-block">
-              {/* Glow rings */}
-              <div className="absolute -inset-4 rounded-full pointer-events-none">
-                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-neon-green/20 to-neon-purple/20 blur-xl animate-pulse" />
-              </div>
-
-              {/* Outer ring — green→purple gradient */}
-              <div className="relative w-44 h-44 rounded-full p-[2.5px]"
-                style={{ background: "linear-gradient(135deg, #1A80FF 0%, #4D9FFF 100%)" }}>
-                <div className="w-full h-full rounded-full overflow-hidden bg-[#060709] flex items-center justify-center relative">
-
-                  {CTA_PHOTO !== "[FOTO_CTA_CIRCULAR]" ? (
-                    <Image src={CTA_PHOTO} alt={SITE.visibleName}
-                      fill className="object-cover object-top" />
-                  ) : (
-                    /* Placeholder */
-                    <div className="w-full h-full flex flex-col items-center justify-center gap-1">
-                      <span className="text-3xl">👤</span>
-                      <p className="text-[8px] font-display text-neon-green/85 tracking-wider text-center px-1">
-                        FOTO
-                      </p>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Online indicator */}
-              <div className="absolute bottom-2 right-2 w-6 h-6 rounded-full bg-bg border-2 border-bg flex items-center justify-center">
-                <span className="w-3 h-3 rounded-full bg-neon-green slot-available" />
-              </div>
+          {/* El equipo, sin poner a una sola persona por delante */}
+          <AnimatedSection className="mb-10">
+            <div className="flex justify-center">
+              {Object.values(LIDERES).map((l, i) => (
+                <Image key={l.nombre} src={l.foto} alt="" width={84} height={84}
+                  className={`h-[84px] w-[84px] rounded-full border-[3px] border-[#0D0C08] object-cover ${i ? "-ml-5" : ""}`} />
+              ))}
             </div>
-          </AnimatedSection>
-
-          {/* Name + title under photo */}
-          <AnimatedSection delay={0.05} className="mb-10">
-            <p className="font-display font-bold text-cream text-lg tracking-wide">
-              {SITE.visibleName}
-            </p>
-            <p className="font-body text-muted text-sm mt-1">
-              {SITE.professionalTitle}
-            </p>
+            <p className="mt-4 font-display font-bold text-cream text-lg">El equipo de Resuelto</p>
           </AnimatedSection>
 
           {/* ── Headline ── */}
@@ -83,8 +62,9 @@ export default function FinalCTA() {
               className="font-display font-bold tracking-tighter leading-[1.05]"
               style={{ fontSize: "clamp(2.2rem, 5.5vw, 5rem)" }}
             >
-              {SITE.cta.title.map((line, i) => (
+              {titulo.map((line, i) => (
                 <span key={i} className="block">
+                  {i > 0 && " "}
                   {i === 1 ? (
                     <span className="text-holo">{line}</span>
                   ) : (
@@ -98,19 +78,19 @@ export default function FinalCTA() {
           {/* Body */}
           <AnimatedSection delay={0.15} className="mb-10">
             <p className="font-body text-muted text-lg lg:text-xl leading-relaxed max-w-2xl mx-auto">
-              {SITE.cta.body}
+              {(slug && TEXTO[slug]) || SITE.cta.body}
             </p>
           </AnimatedSection>
 
           {/* ── CTAs ── */}
           <AnimatedSection delay={0.25} className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
-            <a href={SITE.links.calendly}
+            <a href="/cotizar"
               className="btn-glow w-full sm:w-auto justify-center text-base lg:text-lg px-10 py-5">
-              {SITE.cta.ctaPrimary} →
+              Cotizar →
             </a>
             <a href={SITE.links.whatsapp}
               className="btn-outline w-full sm:w-auto justify-center text-base lg:text-lg px-10 py-5">
-              {SITE.cta.ctaSecondary} →
+              {SITE.cta.ctaSecondary}
             </a>
           </AnimatedSection>
 
@@ -119,7 +99,7 @@ export default function FinalCTA() {
               {SITE.cta.disclaimer}
             </p>
             <p className="text-xs font-body text-neon-green/85 tracking-wide">
-              ✓ {SITE.cta.riskReversal}
+              Apruebas cada etapa antes de que sigamos con la siguiente.
             </p>
           </AnimatedSection>
         </div>

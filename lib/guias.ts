@@ -1,5 +1,5 @@
 // ============================================================
-// GUÍAS — CONTENIDO DE /guias/[slug]
+// GUÍAS — CONTENIDO DE /noticias/[slug]
 //
 // Una guía responde una pregunta que la gente escribe en Google antes de
 // contratar («cuánto cuesta un spot publicitario»). El texto trabaja
@@ -27,12 +27,15 @@ export type Guia = {
   titulo: string; // H1
   tituloSeo: string; // ≤ 60 caracteres
   descripcion: string; // ≤ 155 caracteres
-  resumen: string; // tarjeta en /guias
+  resumen: string; // tarjeta en /noticias
   respuesta: string; // primer párrafo: la respuesta completa
   publicado: string; // ISO
   actualizado: string; // ISO
   servicio: string; // id de /servicios
+  tema?: string; // etiqueta de la tarjeta en /noticias
+  cierre?: { h2: string; texto: string }; // cuando el artículo habla de todo el marketing y no de un solo servicio
   relacionadas: string[]; // slugs de otras guías
+  caso?: { titulo: string; href: string }; // caso real que se enlaza al final
   video: { src: string; poster: string; titulo: string; pie: string; href: string };
   secciones: { h2: string; bloques: Bloque[] }[];
   faq: { p: string; r: string }[];
@@ -46,7 +49,7 @@ export const GUIAS: Guia[] = [
     tituloSeo: "Cuánto cuesta un spot publicitario con IA, sin rodaje",
     descripcion:
       "Un spot con IA, sin set ni rodaje, parte de USD 1,500. Mira qué incluye, qué sube el precio y cuánto cuesta uno tradicional.",
-    resumen: "Desde cuánto, qué incluye, qué sube el precio y cómo se compara con un spot tradicional.",
+    resumen: "Cuánto cuesta, qué incluye, qué sube el precio y en qué se diferencia de un spot tradicional.",
     respuesta:
       "Un spot publicitario hecho con IA, sin set ni rodaje, parte de USD 1,500 más impuestos en Resuelto. Incluye la idea, el guion, la producción, el sonido y las versiones para TV y redes. Nada se graba: cada escena se crea con IA y la dirige nuestro equipo. Aparte va la pauta, que es lo que pagas para que el anuncio se vea.",
     publicado: "2026-12-23",
@@ -89,7 +92,7 @@ export const GUIAS: Guia[] = [
               { t: "La música y la voz.", d: "Una canción original o un locutor profesional suman al precio base." },
             ],
           },
-          { tipo: "p", texto: "Cuéntanos esos datos cuando pidas tu cotización y recibes una propuesta cerrada." },
+          { tipo: "p", texto: "Cuéntanos esos datos cuando pidas tu cotización y recibes una propuesta por escrito." },
         ],
       },
       {
@@ -189,12 +192,13 @@ export const GUIAS: Guia[] = [
     tituloSeo: "Cuánto cuesta una página web en Perú para empresas",
     descripcion:
       "Precios de landing, web corporativa y tienda virtual en el Perú, cuánto cuesta mantenerla cada año y qué pedir antes de contratar.",
-    resumen: "Landing, web corporativa o tienda: rangos publicados, costo de mantenerla y qué exigir por escrito.",
+    resumen: "Precios publicados en el Perú para una página de campaña, una web de empresa o una tienda virtual, cuánto cuesta mantenerla y qué pedir por escrito.",
     respuesta:
       "Depende del tipo. En el Perú, una web de una sola página, o landing, se ofrece desde S/ 199. Una web corporativa de 5 a 8 páginas va de S/ 1,800 a S/ 6,000, y una tienda virtual con más de 100 productos parte de S/ 8,000, según lo que recopila Flama Creators. En Resuelto la landing parte de USD 350 y la web corporativa, de USD 1,200, más IGV.",
     publicado: "2026-12-23",
     actualizado: "2026-12-23",
     servicio: "diseno-paginas-web",
+    caso: { titulo: "Así hicimos la página web de ANDET Solar, con catálogo y calculadora", href: "/casos/andet-solar" },
     relacionadas: ["cuanto-cuesta-un-spot-publicitario"],
     video: {
       src: "/videos/vsl/vsl-03-diseno-paginas-web.mp4",
@@ -462,6 +466,157 @@ export const GUIAS: Guia[] = [
     ],
     fuentes: [
       { nombre: "Ayuda de YouTube, cómo divulgar el uso de contenido alterado o generado por IA", url: "https://support.google.com/youtube/answer/14328491?hl=es-419", fecha: "consultado en diciembre de 2026" },
+    ],
+  },
+  {
+    // Búsquedas de apoyo (Planificador, Perú, dic-2025 a nov-2026): agencia de
+    // marketing 1.600, agencia de marketing digital 880. «Tercerizar marketing»
+    // queda sin volumen leído: el tema lo eligió Roberth el 25-dic-2026.
+    slug: "tercerizar-departamento-de-marketing",
+    titulo: "¿Por qué hay empresas que tercerizan todo su departamento de marketing?",
+    tituloSeo: "Tercerizar el marketing con una agencia, ¿conviene?",
+    descripcion:
+      "Por qué algunas empresas dejan todo su marketing a una agencia, qué dicen las encuestas, qué conviene conservar adentro y cuándo no hacerlo.",
+    resumen: "En una encuesta de 2023 a grandes anunciantes de Estados Unidos, el 82 % tenía agencia propia y el 92 % también contrataba agencias externas. Vemos cuándo conviene cada camino.",
+    respuesta:
+      "Porque el marketing pide estrategia, diseño, video, web, SEO, anuncios, datos e inteligencia artificial, y reunir a todos esos especialistas en una planilla es difícil para muchas empresas. Por eso algunas prefieren tercerizar el marketing con una agencia que ya reúne esos perfiles. Otras hacen lo contrario. En una encuesta de 2023 a grandes anunciantes de Estados Unidos, el 82 % tenía agencia propia, y aun así el 92 % también contrataba agencias externas.",
+    publicado: "2026-12-25",
+    actualizado: "2026-12-25",
+    servicio: "",
+    tema: "Mercado y debate",
+    cierre: {
+      h2: "Conversemos sobre el marketing de tu empresa",
+      texto: "Cuéntanos qué haces hoy con tu equipo y qué quieres lograr. Preparamos un plan estratégico con lo que haría nuestro equipo, lo que seguiría en el tuyo y cómo mediríamos los resultados. Te respondemos en 1 día hábil.",
+    },
+    relacionadas: ["como-se-hace-un-spot-publicitario-con-ia", "cuanto-cuesta-una-pagina-web-en-peru"],
+    video: {
+      src: "/videos/vsl/vsl-12-home.mp4",
+      poster: "/images/vsl/vsl-12-home.jpg",
+      titulo: "El primer vistazo, video de Resuelto",
+      pie: "El primer vistazo, el video de nuestra portada.",
+      href: "/servicios",
+    },
+    secciones: [
+      {
+        h2: "¿De verdad las empresas están dejando su marketing a las agencias?",
+        bloques: [
+          {
+            tipo: "p",
+            texto:
+              "No encontramos datos que digan que la mayoría lo haga. Entre los grandes anunciantes de Estados Unidos crece el camino contrario. En 2023, el 82 % de los miembros encuestados por la ANA, su asociación de anunciantes, tenía una agencia propia dentro de la empresa. En 2008 era el 42 %.",
+          },
+          {
+            tipo: "p",
+            texto:
+              "Lo interesante es que casi ninguno trabaja solo. En esa misma encuesta, de 162 participantes, el 92 % seguía contratando agencias externas. Las dos razones principales fueron que el equipo interno no se daba abasto o que no tenía cierta especialidad.",
+          },
+          {
+            tipo: "p",
+            texto:
+              "Las agencias tampoco se salvan de los recortes. En 2025, el 39 % de los directores de marketing consultados por Gartner planeaba gastar menos en ellas, y el mismo porcentaje planeaba gastar menos en personal. Ese año el presupuesto de marketing se mantuvo en 7.7 % de los ingresos, así que la presión fue para los dos lados.",
+          },
+          {
+            tipo: "p",
+            texto:
+              "La encuesta de la ANA reúne a grandes anunciantes de Estados Unidos y ninguna de las dos mide el Perú. Una empresa mediana con una o dos personas en marketing parte de otra realidad. Lo que sigue es nuestra lectura como agencia, y ya sabes de qué lado estamos.",
+          },
+        ],
+      },
+      {
+        h2: "Cuatro razones para trabajar con una agencia de marketing",
+        bloques: [
+          {
+            tipo: "lista",
+            items: [
+              { t: "Un equipo completo.", d: "Una sola persona rara vez domina estrategia, diseño, video, programación, SEO y anuncios. Una buena agencia ya los tiene trabajando juntos." },
+              { t: "Un solo responsable.", d: "Cuando la web la hace un proveedor, los anuncios otro y los videos un tercero, alguien de tu empresa termina coordinándolos. Con un solo equipo a cargo es más fácil que el mensaje y la medición sean los mismos en todos los canales." },
+              { t: "Inteligencia artificial en el trabajo diario.", d: "Las herramientas cambian cada pocos meses. Una agencia que las usa todos los días ya sabe cuál sirve para cada tarea y qué debe revisar una persona." },
+              { t: "Una mirada de afuera.", d: "Quien trabaja con varios rubros puede notar lo que adentro ya se da por hecho, como un producto que tu cliente todavía no entiende." },
+            ],
+          },
+        ],
+      },
+      {
+        h2: "Qué delegar y qué conservar dentro de tu empresa",
+        bloques: [
+          { tipo: "p", texto: "Tercerizar todo el departamento no significa desentenderse. Este es el reparto que recomendamos." },
+          {
+            tipo: "tabla",
+            titulo: "Reparto recomendado entre la agencia y tu empresa",
+            cabeza: ["Tema", "La agencia", "Tu empresa"],
+            filas: [
+              ["Estrategia", "La propone con datos", "Define los objetivos y la aprueba"],
+              ["Presupuesto", "Recomienda dónde invertir", "Decide el monto"],
+              ["Contenido, web y anuncios", "Los crea y los mejora", "Revisa que lo técnico sea correcto"],
+              ["Ventas", "Consigue consultas y mide de dónde llegan", "Atiende, cotiza y cierra"],
+              ["Cuentas, dominio y datos", "Trabaja con accesos de administrador", "Es la dueña de todo"],
+            ],
+          },
+          {
+            tipo: "p",
+            texto:
+              "Revisa bien la última fila antes de firmar. La cuenta de anuncios, el dominio, la web y la lista de contactos deben estar a nombre de tu empresa. Así puedes cambiar de agencia sin empezar de cero.",
+          },
+        ],
+      },
+      {
+        h2: "¿Cuándo conviene más un equipo interno?",
+        bloques: [
+          {
+            tipo: "lista",
+            items: [
+              { t: "Cuando el contenido sale todos los días desde tu operación.", d: "Una tienda que publica lo que llegó esta mañana necesita a alguien ahí." },
+              { t: "Cuando nadie puede decidir ni responder.", d: "Si una aprobación tarda semanas, la agencia avanza a ciegas. Primero hace falta una persona a cargo, aunque sea a medio tiempo." },
+              { t: "Cuando ya tienes un buen equipo.", d: "Ahí suele funcionar el modelo mixto. Tu equipo lleva el día a día y la agencia suma lo que falta, como un spot, una web o el SEO." },
+            ],
+          },
+        ],
+      },
+      {
+        h2: "Cómo empezar a tercerizar tu marketing sin perder el control",
+        bloques: [
+          {
+            tipo: "lista",
+            orden: true,
+            items: [
+              { t: "Elige un objetivo que se pueda medir.", d: "Por ejemplo, cuántas consultas quieres recibir al mes y de qué tipo de cliente." },
+              { t: "Nombra a una persona de contacto.", d: "Alguien que conozca el negocio y pueda aprobar." },
+              { t: "Revisa a nombre de quién está todo.", d: "Las cuentas, el dominio y los archivos editables, por escrito en el contrato." },
+              { t: "Pide un reporte que se entienda.", d: "Debe decir qué se hizo, qué resultado dio y qué se va a cambiar." },
+              { t: "Empieza por una parte.", d: "Con un proyecto o un canal ves cómo trabaja la agencia antes de entregarle todo el departamento." },
+            ],
+          },
+        ],
+      },
+      {
+        h2: "Tercerizar todo funciona si alguien decide dentro de tu empresa",
+        bloques: [
+          {
+            tipo: "p",
+            texto:
+              "Creemos que se puede tercerizar toda la ejecución del marketing si en tu empresa queda una persona que decide. En Resuelto un mismo equipo hace la estrategia, los spots con IA, la web, el SEO y los anuncios, y te explica los resultados. Tú apruebas el plan y sigues siendo dueño de las cuentas y los datos.",
+          },
+          { tipo: "p", texto: "¿Y tú qué harías, armar un equipo propio o dejarle el departamento completo a una agencia? Cuéntanos tu caso por WhatsApp y lo conversamos." },
+        ],
+      },
+    ],
+    faq: [
+      {
+        p: "¿Qué significa tercerizar el marketing?",
+        r: "Es contratar a una empresa externa para que haga una parte o todo el trabajo de marketing. También se le llama outsourcing de marketing. Puede ser un solo canal, como los anuncios, o el departamento completo.",
+      },
+      {
+        p: "¿Es más barato que contratar un equipo?",
+        r: "No siempre. Compara el costo completo de cada opción, con sueldos, beneficios, herramientas y capacitación de un lado, y la tarifa de la agencia más la inversión en anuncios del otro. En la encuesta de la ANA, el ahorro fue justamente la principal ventaja que los grandes anunciantes le ven a su equipo interno.",
+      },
+      {
+        p: "¿Qué pasa si quiero cambiar de agencia?",
+        r: "Si las cuentas, el dominio y los archivos están a nombre de tu empresa, la nueva agencia puede continuar el trabajo sin empezar de cero. Por eso conviene acordarlo antes de firmar.",
+      },
+    ],
+    fuentes: [
+      { nombre: "ANA, informe sobre agencias internas, 162 encuestados", url: "https://ana.net/content/show/id/79185", fecha: "mayo de 2023" },
+      { nombre: "Chief Marketer, encuesta de presupuesto de marketing de Gartner, 402 encuestados", url: "https://www.chiefmarketer.com/gartner-39-of-cmos-plan-to-reduce-labor-costs-and-cut-agency-allocations", fecha: "mayo de 2025" },
     ],
   },
 ];

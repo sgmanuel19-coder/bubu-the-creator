@@ -285,7 +285,7 @@ export default function FormularioCotizacion({ inicial }: { inicial?: string }) 
           {enviando ? "Enviando…" : "Pedir cotización →"}
         </button>
         <p className="text-xs text-muted/80">
-          Te respondemos en el día por WhatsApp. Usamos tus datos solo para preparar tu propuesta
+          Te respondemos por WhatsApp en 1 día hábil. Usamos tus datos solo para preparar tu propuesta
           (<a href="/privacidad" className="underline decoration-white/30">privacidad</a>).
         </p>
       </div>

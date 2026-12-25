@@ -17,13 +17,13 @@ export default function CasosEnlaces() {
             </Link>
           </li>
         ))}
-        <li className="bg-[#0d0c08]">
-          <Link href="/servicios/spot-publicitario-ia" className="block h-full p-5 transition-colors hover:bg-white/[0.05]">
-            <span className="block font-display font-bold text-cream">Spot con IA</span>
-            <span className="mt-1 block text-sm leading-relaxed text-muted">Qué incluye un spot para tu marca, desde USD 1,500</span>
-          </Link>
-        </li>
       </ul>
+      <p className="mt-5 text-sm text-muted">
+        ¿Quieres un spot con IA para tu marca? Mira{" "}
+        <Link href="/servicios/spot-publicitario-ia" className="text-cream underline decoration-[#1A80FF] underline-offset-4">qué incluye un spot con IA</Link>.
+        {" "}¿Tu empresa es de energía solar? Tenemos una página con{" "}
+        <Link href="/casos-de-exito-energia-solar" className="text-cream underline decoration-[#1A80FF] underline-offset-4">casos de éxito para tu rubro</Link>.
+      </p>
     </div>
   );
 }

@@ -116,13 +116,15 @@ const nextConfig: NextConfig = {
       // une a la página del servicio. El archivo app/produccion-ia sigue en
       // el repo para poder revertir quitando esta línea.
       { source: "/produccion-ia", destination: "/servicios/spot-publicitario-ia", permanent: true },
-      // No hay página de contacto: el contacto es por WhatsApp desde cada servicio.
+      // Quien escribe /contacto quiere contactar: va al formulario, no a la lista de servicios.
       // Permanente (308) para que Google no la trate como página pendiente;
       // si luego se crea /contacto, basta con quitar esta línea.
-      { source: "/contacto", destination: "/servicios", permanent: true },
-      // La noticIA se eliminó el 2026-12-21: sus URLs indexadas van al inicio.
-      { source: "/noticias", destination: "/", permanent: true },
-      { source: "/noticias/:path*", destination: "/", permanent: true },
+      { source: "/contacto", destination: "/cotizar", permanent: true },
+      // El blog pasó de /guias a /noticias el 2026-12-25 (pedido de Roberth).
+      { source: "/guias", destination: "/noticias", permanent: true },
+      { source: "/guias/:path*", destination: "/noticias/:path*", permanent: true },
+      // La página para el canal de energía cambió de nombre el 2026-12-25.
+      { source: "/energia", destination: "/casos-de-exito-energia-solar", permanent: true },
     ];
   },
   async headers() {

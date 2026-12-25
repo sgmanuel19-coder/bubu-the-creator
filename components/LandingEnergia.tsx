@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { SITE } from "@/lib/constants";
-import { SERVICIOS } from "@/lib/servicios";
+import { SERVICIOS } from "@/lib/nuevos/servicios";
 import {
   SquishyServices,
   FondoCirculos,
@@ -25,7 +25,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 /* Mensaje propio de esta landing: permite distinguir en WhatsApp si el lead
    vino del cold email al canal de energía o del sitio orgánico. */
 const WA_MSG =
-  "Hola, vi la página de IA Visual System y quisiera agendar el diagnóstico visual de 20 minutos.";
+  "Hola, vi la página de casos de éxito para energía solar y quisiera agendar una reunión.";
 
 const waLink = () => `${SITE.links.whatsapp}?text=${encodeURIComponent(WA_MSG)}`;
 
@@ -41,11 +41,11 @@ const VSL_ID = "30bVmigalKQ";
 const SERVICIOS_CARDS: SquishyItem[] = [
   {
     etiqueta: "Web",
-    titulo: "Sitio web",
+    titulo: "Páginas web",
     descripcion:
-      SERVICIOS.find((s) => s.id === "paginas-web")?.tagline ?? "",
+      SERVICIOS.find((s) => s.id === "diseno-paginas-web")?.tagline ?? "",
     cta: "Ver servicio",
-    href: "/servicios",
+    href: "/servicios/diseno-paginas-web",
     /* Crema de marca. Es el único fondo claro, por eso lleva tono "claro":
        la tarjeta invierte texto, botón y figuras sola. */
     fondo: "bg-[#E8E2C4]",
@@ -54,22 +54,22 @@ const SERVICIOS_CARDS: SquishyItem[] = [
   },
   {
     etiqueta: "Campañas",
-    titulo: "Campañas integrales",
+    titulo: "Google, Meta y TikTok Ads",
     descripcion:
-      SERVICIOS.find((s) => s.id === "campanas-integrales")?.tagline ?? "",
+      SERVICIOS.find((s) => s.id === "google-ads")?.tagline ?? "",
     cta: "Ver servicio",
-    href: "/servicios",
+    href: "/servicios/google-ads",
     fondo: "bg-[#4A3A24]",
     tono: "oscuro",
     Fondo: FondoBloques,
   },
   {
-    etiqueta: "Diseño",
-    titulo: "Diseño",
+    etiqueta: "Video",
+    titulo: "Spot publicitario con IA",
     descripcion:
-      SERVICIOS.find((s) => s.id === "diseno-ia-btl")?.tagline ?? "",
+      SERVICIOS.find((s) => s.id === "spot-publicitario-ia")?.tagline ?? "",
     cta: "Ver servicio",
-    href: "/servicios",
+    href: "/servicios/spot-publicitario-ia",
     /* Azul de marca (#1A80FF) bajado un paso: en su tono original el texto
        crema quedaba en 3,3:1 y así pasa 5:1. */
     fondo: "bg-[#1668D6]",
@@ -86,14 +86,14 @@ const MUESTRA = [
   "/videos/web/producto-02.mp4",
   "/videos/web/story-07.mp4",
   "/videos/web/producto-05.mp4",
-  "/videos/web/story-12.mp4",
+  "/videos/web/livoltek-stand.mp4",
   "/videos/web/producto-07.mp4",
   "/videos/web/story-03.mp4",
 ];
 
 /* ── Animación de entrada estándar de la página ── */
 const fadeUp = {
-  initial: { opacity: 0, y: 26 },
+  initial: { y: 26 },
   whileInView: { opacity: 1, y: 0 },
   /* amount: 0 — basta con que asome un píxel para revelar. Esta landing llega
      por correo frío: el visitante arrastra la barra de scroll y salta, y con un
@@ -119,14 +119,12 @@ function Head({ n, title, sub }: { n: string; title: React.ReactNode; sub?: stri
 
 /* ── Botón principal — agenda. El WhatsApp queda como vía secundaria
    porque en B2B de este ticket la llamada agendada convierte mejor. ── */
-function Cta({ label = "Agendar diagnóstico visual", sub }: { label?: string; sub?: string }) {
+function Cta({ label = "Agendar una reunión", sub }: { label?: string; sub?: string }) {
   return (
     <motion.div className="flex flex-col items-start gap-4" {...fadeUp}>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <a
-          href={SITE.links.calendly}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={label === "Pedir mi propuesta" ? "/cotizar" : SITE.links.calendly}
           className="group/btn inline-flex items-center justify-center gap-2 rounded-full bg-brand-blue px-8 py-4 font-brand text-sm font-semibold uppercase tracking-wider text-white shadow-[0_0_0_rgba(26,128,255,0)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-violet-light hover:shadow-[0_10px_34px_rgba(26,128,255,0.45)] active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
         >
           {label}{" "}
@@ -143,7 +141,7 @@ function Cta({ label = "Agendar diagnóstico visual", sub }: { label?: string; s
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 rounded-full border border-cream/25 px-8 py-4 font-brand text-sm font-semibold uppercase tracking-wider text-cream transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-blue hover:bg-brand-blue/10 hover:text-brand-blue"
         >
-          o escríbeme por WhatsApp
+          o escríbenos por WhatsApp
         </a>
       </div>
       {sub && <p className="max-w-md font-body text-sm text-muted">{sub}</p>}
@@ -164,7 +162,7 @@ function VslConPortada() {
       <div className="hm-vsl-frame">
         <iframe
           src={`https://www.youtube.com/embed/${VSL_ID}?autoplay=1&rel=0&modestbranding=1&cc_load_policy=0`}
-          title="RESUELTO — IA Visual System para el sector energía"
+          title="Cómo combinamos grabación real con IA"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
         />
@@ -313,7 +311,7 @@ function Entregable({
 const BLOQUE_1 = [
   {
     t: "1 videocaso de 2 minutos",
-    d: "Tu proyecto contado como caso: el reto del cliente, tu solución técnica, el resultado medible. Grabado en campo y potenciado con IA.",
+    d: "Tu proyecto contado como un caso, con el reto del cliente, tu solución técnica y el resultado medible. Grabado en campo y potenciado con IA.",
     icono: Videocaso,
     v: "/videos/web/trad-comerciales-02.mp4",
     etiqueta: "Videocaso · Livoltek",
@@ -328,7 +326,7 @@ const BLOQUE_1 = [
   },
   {
     t: "8 imágenes profesionales con IA",
-    d: "Tu equipo en contextos que no se pueden fotografiar: instalado, en corte técnico, a escala real. Para catálogo, fichas y propuestas.",
+    d: "Tu equipo en contextos que no se pueden fotografiar, instalado, en corte técnico, a escala real. Para catálogo, fichas y propuestas.",
     icono: ImagenIA,
     v: "/videos/web/producto-02.mp4",
     etiqueta: "Producto generado con IA",
@@ -346,8 +344,8 @@ const BLOQUE_2 = [
     t: "Hasta 3 stories en vivo",
     d: "Cobertura en tiempo real durante el evento, publicada el mismo día. Los que no fueron ven que estuviste.",
     icono: EnVivo,
-    v: "/videos/web/story-12.mp4",
-    etiqueta: "Registro en obra",
+    v: "/videos/web/livoltek-stand.mp4",
+    etiqueta: "Stand de Livoltek, ExpoSolar 2026",
     vertical: true,
   },
   {
@@ -360,42 +358,69 @@ const BLOQUE_2 = [
   },
   {
     t: "Más de 15 fotografías profesionales",
-    d: "Banco fotográfico editado: stand, equipo, producto, retratos corporativos y momentos de reunión.",
+    d: "Banco fotográfico editado con stand, equipo, producto, retratos corporativos y momentos de reunión.",
     icono: Foto,
   },
 ];
 
 const PROBLEMAS = [
   {
-    t: "Vendes con el catálogo del fabricante",
-    d: "Los mismos renders y fichas que usan los otros distribuidores de tu marca. Nada ahí explica por qué el proyecto debería ser tuyo.",
+    t: "Cuando otros venden la misma marca",
+    d: "Los distribuidores comparten catálogo y fichas. Un video de tu propia instalación muestra por qué conviene hacerlo contigo.",
     icono: Catalogo,
   },
   {
-    t: "Tus mejores instalaciones no tienen registro",
-    d: "La planta quedó operando y no te llevaste ni una toma. Cuando llega la siguiente licitación no tienes nada que mostrar.",
+    t: "Cuando te piden experiencia",
+    d: "En la siguiente licitación o cotización ya tienes tus proyectos documentados, con el reto, la solución y el resultado.",
     icono: SinRegistro,
   },
   {
-    t: "La feria se acaba y no queda nada",
-    d: "Pagaste stand, pasajes y viáticos. Tres días después no hay un video, ni una entrevista, ni un banco de fotos.",
+    t: "Cuando termina la feria",
+    d: "Con un plan de cobertura, la feria te deja videos, entrevistas y fotos para seguir vendiendo.",
     icono: FeriaVacia,
   },
   {
-    t: "Lo técnico se muere en la reunión",
-    d: "Tu solución es mejor y sabes sustentarla. Pero quien firma no es el ingeniero, y lo que no se entiende rápido no se aprueba.",
+    t: "Cuando quien aprueba no es ingeniero",
+    d: "Un video corto explica tu solución técnica en palabras simples, para que la gerencia también la entienda.",
     icono: Reunion,
+  },
+];
+
+const CASOS_ENERGIA = [
+  {
+    marca: "Livoltek",
+    t: "Un videojuego que explica un sistema de energía solar",
+    d: "En Solar Island el visitante instala los equipos de la marca hasta encender cuatro casas. Calculamos que lo jugaron unas 100 personas en dos días de ExpoSolar 2026.",
+    img: "/interactivas/livoltek-juego-portada.jpg",
+    alt: "Videojuego Solar Island creado para el stand de Livoltek",
+    href: "/casos/livoltek",
+  },
+  {
+    marca: "Livoltek",
+    t: "Su stand y la cobertura de ExpoSolar",
+    d: "Trabajamos el planteamiento de su stand para ExpoSolar 2025, cubrimos la feria e hicimos el video de su participación junto a BCP. En 2026 volvimos a cubrirla.",
+    img: "/interactivas/livoltek-stand-portada.jpg",
+    alt: "Stand de Livoltek en ExpoSolar 2026",
+    href: "/casos/livoltek",
+  },
+  {
+    marca: "Wellmax",
+    t: "Videos de producto hechos con IA",
+    d: "Wellmax vende iluminación LED y luminarias con panel solar. Cada mes recibe videos de producto e historias de marca hechos con IA, sin organizar rodajes, y nuestro equipo corrige cada pieza.",
+    img: "/images/casos/wellmax-luminaria-solar.jpg",
+    alt: "Luminaria Wellmax con panel solar, en un video hecho con IA",
+    href: "/casos/wellmax",
   },
 ];
 
 const FAQ = [
   {
     q: "¿Cuánto cuesta?",
-    a: "Depende del alcance: piezas al mes, ferias en el calendario, sedes u obras a cubrir y ciudad. En el diagnóstico de 20 minutos te enviamos la propuesta con el monto cerrado.",
+    a: "Depende del alcance, es decir, piezas al mes, ferias en el calendario, sedes u obras a cubrir y ciudad. Después de la reunión de 30 minutos te enviamos la propuesta con el monto cerrado.",
   },
   {
     q: "¿Se nota que hay IA?",
-    a: "No se usa para simular la realidad, sino para mostrar lo que la cámara no alcanza. Lo que es registro real se graba. Y siempre te decimos qué elemento es generado: nunca presentamos una simulación como si fuera una foto de tu obra.",
+    a: "Usamos la IA para mostrar lo que la cámara no alcanza, como el corte por dentro de un equipo. Lo que es registro real se graba. Siempre te decimos qué elemento es generado y nunca presentamos una simulación como si fuera una foto de tu obra.",
   },
   {
     q: "¿Y si estoy fuera de Lima?",
@@ -403,15 +428,11 @@ const FAQ = [
   },
   {
     q: "¿Qué necesitan de mi lado?",
-    a: "Tres cosas: un vocero disponible, una persona que apruebe (una sola, no un comité), y acceso coordinado a las instalaciones o la feria. El resto lo ponemos nosotros.",
+    a: "Tres cosas, un vocero disponible, una persona que apruebe (una sola, no un comité), y acceso coordinado a las instalaciones o la feria. El resto lo ponemos nosotros.",
   },
   {
     q: "¿Y si este mes no tengo ninguna feria?",
-    a: "El bloque de coberturas se ejecuta como jornada en tu planta, obra o showroom, con los mismos entregables: 1 video, 3 entrevistas y más de 15 fotos. No pierdes el mes.",
-  },
-  {
-    q: "¿Por qué el mínimo de 3 meses?",
-    a: "Un video suelto se agota en seis semanas. El primer mes construimos la base, el segundo afinamos el tono y el tercero ya sabemos qué funciona en tu mercado.",
+    a: "El bloque de coberturas se ejecuta como jornada en tu planta, obra o showroom, con los mismos entregables, 1 video, hasta 3 entrevistas y más de 15 fotos. No pierdes el mes.",
   },
 ];
 
@@ -458,20 +479,22 @@ export default function LandingEnergia() {
         <div className="container-base relative mx-auto max-w-5xl">
           <motion.p
             className="mb-6 font-brand text-xs uppercase tracking-[0.28em] text-brand-blue"
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, ease: EASE }}
           >
-            Para el canal de energía · Perú · Colombia · Chile
+            Agencia de marketing y publicidad con IA para empresas de energía solar
           </motion.p>
 
           <motion.h1
-            className="font-display text-4xl font-bold leading-[1.05] tracking-tight text-cream md:text-7xl"
-            initial={{ opacity: 0, y: 30 }}
+            className="font-display text-[1.65rem] font-bold leading-[1.1] tracking-tight text-cream md:text-6xl md:leading-[1.05]"
+            initial={{ y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EASE, delay: 0.08 }}
           >
             Convertimos proyectos
+            <br />
+            de energía solar
             <br />
             en casos de éxito
             <br />
@@ -480,33 +503,32 @@ export default function LandingEnergia() {
 
           <motion.p
             className="mt-8 max-w-2xl font-body text-lg leading-relaxed text-muted md:text-xl"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EASE, delay: 0.18 }}
           >
-            Videocasos y piezas comerciales potenciadas con IA que ponen al frente tus
-            capacidades reales y tus resultados medibles. El alcance que una ficha técnica
-            no te da.
+            Creamos casos de éxito en video e imágenes con IA para que tu equipo de ventas muestre el reto, la
+            solución y el resultado de cada proyecto que ya instalaste.
           </motion.p>
 
           <motion.div
             className="mt-12"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EASE, delay: 0.28 }}
           >
-            <Cta sub="20 minutos, sin compromiso. Sales con un mapa de piezas aunque no trabajemos juntos." />
+            <Cta sub="Una reunión de 30 minutos. Te llevas la lista de piezas que te convienen, trabajemos juntos o no." />
           </motion.div>
 
           <motion.p
             className="mt-14 font-body text-sm text-muted"
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, ease: EASE, delay: 0.4 }}
           >
-            Clientes activos:{" "}
+            Hemos trabajado con{" "}
             <span className="text-cream">
-              WIN Internet · Livoltek · Wellmax · Smart System Perú
+              Hexing Group, Livoltek, WIN Internet y Wellmax
             </span>
           </motion.p>
         </div>
@@ -521,8 +543,7 @@ export default function LandingEnergia() {
           className="container-base mx-auto mt-8 max-w-5xl px-6 text-center font-body text-sm text-muted"
           {...fadeUp}
         >
-          Piezas para clientes de energía e industria: voceros técnicos, producto generado
-          con IA y registro en obra.
+          Voceros técnicos, producto generado con IA y cobertura de feria.
         </motion.p>
       </section>
 
@@ -531,8 +552,8 @@ export default function LandingEnergia() {
         <div className="container-base mx-auto max-w-6xl">
           <Head
             n="01 · El sistema"
-            title="Dos bloques, todos los meses."
-            sub="Uno construye tu autoridad todo el año. El otro convierte cada feria y cada obra en material para tu equipo comercial."
+            title="Videocasos y cobertura de ferias para vender con pruebas"
+            sub="Con los videocasos muestras lo que ya hiciste. Con la cobertura, cada feria y cada obra se vuelven material para tu equipo comercial."
           />
 
           <div className="grid gap-5 lg:grid-cols-2">
@@ -585,7 +606,7 @@ export default function LandingEnergia() {
             className="mb-6 text-center font-brand text-xs uppercase tracking-[0.28em] text-brand-blue"
             {...fadeUp}
           >
-            Míralo en 3 minutos
+            Míralo en video
           </motion.p>
 
           <motion.div className="lp-vsl-wrap !mt-0" {...fadeUp}>
@@ -620,11 +641,10 @@ export default function LandingEnergia() {
             <span className="text-brand-blue">potenciadas con IA.</span>
           </motion.h2>
           <motion.p className="mx-auto mt-8 max-w-2xl font-body text-base leading-relaxed text-muted md:text-lg" {...fadeUp}>
-            Grabamos tu operación como es —tu planta, tu obra, tu equipo, tu producto
-            instalado— y eso{" "}
-            <strong className="font-semibold text-cream">se complementa con IA generativa</strong>:
-            el corte por dentro del equipo, la escala real, el plano que ninguna cámara
-            podía tomar.
+            Grabamos tu operación como es, con tu planta, tu obra, tu equipo y tu producto
+            instalado. Después{" "}
+            <strong className="font-semibold text-cream">la inteligencia artificial suma lo que falta</strong>,
+            como el corte por dentro del equipo o la toma que ninguna cámara podía hacer.
           </motion.p>
 
           {/* El método dibujado. Un diagrama propio lo explica mejor que un
@@ -639,15 +659,15 @@ export default function LandingEnergia() {
       <section className="border-b border-cream/10 px-6 py-20 md:py-28">
         <div className="container-base mx-auto max-w-5xl">
           <Head
-            n="03 · Por qué pasa"
-            title="Cuatro formas de perder un proyecto que ya te habías ganado."
+            n="03 · Para qué sirve"
+            title="Cuatro momentos en que un caso de éxito te ayuda a vender."
           />
           <div className="grid gap-px overflow-hidden rounded-2xl border border-cream/10 bg-cream/10 sm:grid-cols-2">
             {PROBLEMAS.map((p, i) => (
               <motion.div
                 key={p.t}
                 className="group relative overflow-hidden bg-surface p-7 transition-colors duration-300 hover:bg-surface-2 md:p-9"
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0, margin: "-60px" }}
                 transition={{ duration: 0.6, ease: EASE, delay: i * 0.07 }}
@@ -679,7 +699,7 @@ export default function LandingEnergia() {
       {TESTIMONIOS.length > 0 && (
         <section className="border-b border-cream/10 px-6 py-20 md:py-28">
           <div className="container-base mx-auto max-w-5xl">
-            <Head n="04 · Clientes" title="Lo que dicen los que ya trabajan así." />
+            <Head n="04 · Clientes" title="Autoridad digital y nuevos negocios, lo que destacan Livoltek y WIN" />
 
             {/* Baraja superpuesta: las tarjetas se pisan entre sí y cada una
                 está algo girada, como fichas dejadas sobre una mesa. Al pasar
@@ -727,6 +747,37 @@ export default function LandingEnergia() {
         </section>
       )}
 
+      {/* ── CASOS ── Roberth pidió el 25-dic-2026 contar aquí Livoltek y Wellmax. ── */}
+      <section className="border-b border-cream/10 px-6 py-20 md:py-28">
+        <div className="container-base mx-auto max-w-5xl">
+          <Head
+            n="Casos de éxito"
+            title="Un videojuego, un stand y videos con IA que explican productos técnicos"
+            sub="Un producto técnico se vende mejor cuando se entiende en una feria, en una reunión o en un video."
+          />
+          <div className="grid gap-5 md:grid-cols-3">
+            {CASOS_ENERGIA.map((c) => (
+              <motion.a
+                key={c.t}
+                href={c.href}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-cream/10 bg-surface transition-colors duration-300 hover:border-brand-blue/50"
+                {...fadeUp}
+              >
+                <span className="relative block aspect-[4/3] overflow-hidden bg-surface-2">
+                  <Image src={c.img} alt={c.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
+                </span>
+                <span className="flex flex-1 flex-col p-6">
+                  <span className="font-brand text-[11px] uppercase tracking-[0.2em] text-brand-blue">{c.marca}</span>
+                  <span className="mt-3 block font-display text-lg font-semibold text-cream">{c.t}</span>
+                  <span className="mt-3 block font-body text-sm leading-relaxed text-muted">{c.d}</span>
+                  <span className="mt-auto block pt-5 font-body text-sm text-cream underline decoration-brand-blue underline-offset-4">Leer el caso</span>
+                </span>
+              </motion.a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── A QUIÉN LE HABLAMOS ──────────────────────────────
           Baja de posición: reconocer al lector ayuda, pero después de haberle
           mostrado el trabajo y el sistema. ── */}
@@ -736,7 +787,7 @@ export default function LandingEnergia() {
             className="mb-8 text-center font-brand text-[11px] uppercase tracking-[0.3em] text-muted"
             {...fadeUp}
           >
-            Trabajamos con
+            Pensado para
           </motion.p>
           <motion.div className="flex flex-wrap justify-center gap-3" {...fadeUp}>
             {[
@@ -761,7 +812,7 @@ export default function LandingEnergia() {
             {...fadeUp}
           >
             Si vendes equipos técnicos que alguien tiene que instalar y mantener, hablamos
-            tu idioma. No hacemos moda, ni restaurantes, ni retail.
+            tu idioma.
           </motion.p>
         </div>
       </section>
@@ -802,7 +853,7 @@ export default function LandingEnergia() {
       {/* ── FILTRO ───────────────────────────────────────── */}
       <section className="border-b border-cream/10 px-6 py-20 md:py-28">
         <div className="container-base mx-auto max-w-5xl">
-          <Head n="05 · Filtro" title="Esto no es para todos." />
+          <Head n="05 · Filtro" title="Para qué empresas de energía solar funciona mejor" />
           <div className="grid gap-8 md:grid-cols-2">
             <motion.div className="rounded-2xl border border-brand-blue/25 bg-surface p-8" {...fadeUp}>
               <h3 className="font-display text-lg font-bold text-brand-blue">Sí es para ti si</h3>
@@ -832,7 +883,7 @@ export default function LandingEnergia() {
                   "Buscas community management o diseño de posts diarios.",
                   "No hay nadie disponible para hablar frente a cámara.",
                   "Necesitas aprobación de un comité de cinco personas por pieza.",
-                  "Solo quieres “verse activo” en redes sin un objetivo comercial.",
+                  "Solo quieres “verte activo” en redes sin un objetivo comercial.",
                 ].map((l) => (
                   <li
                     key={l}
@@ -863,7 +914,7 @@ export default function LandingEnergia() {
             <p className="mt-4 max-w-2xl font-body text-base leading-relaxed text-muted">
               Cambia según cuántas piezas necesitas al mes, si hay ferias en tu calendario y
               cuántas sedes u obras hay que cubrir. Cada bloque también se contrata por
-              separado. En el diagnóstico cerramos el alcance y te llega la propuesta con el
+              separado. En la reunión cerramos el alcance y te llega la propuesta con el
               monto.
             </p>
             <div className="mt-8">
@@ -876,7 +927,7 @@ export default function LandingEnergia() {
       {/* ── FAQ ──────────────────────────────────────────── */}
       <section className="border-b border-cream/10 px-6 py-20 md:py-28">
         <div className="container-base mx-auto max-w-3xl">
-          <Head n="06 · Preguntas" title="Lo que siempre preguntan." />
+          <Head n="06 · Preguntas" title="Cuánto cuesta, cómo usamos la IA y qué necesitamos de ti" />
           <div className="space-y-px overflow-hidden rounded-2xl border border-cream/10 bg-cream/10">
             {FAQ.map((f) => (
               <details key={f.q} className="group bg-surface">
@@ -913,13 +964,13 @@ export default function LandingEnergia() {
             className="font-display text-3xl font-bold leading-[1.12] tracking-tight text-cream md:text-5xl"
             {...fadeUp}
           >
-            El próximo proyecto grande
+            Tu próximo cliente quiere ver
             <br />
-            ya está siendo cotizado.
+            lo que ya instalaste.
           </motion.h2>
           <motion.p className="mx-auto mt-6 max-w-xl font-body text-base leading-relaxed text-muted md:text-lg" {...fadeUp}>
-            No lo gana el que tiene el mejor equipo, sino el que lo sabe demostrar. Agenda
-            20 minutos: sales con el mapa de piezas, trabajemos juntos o no.
+            Muestra lo que ya instalaste con un caso de éxito que tu equipo pueda enviar. Agenda una
+            reunión de 30 minutos y revisamos juntos por qué proyecto empezar.
           </motion.p>
           <motion.div className="mt-10 flex justify-center" {...fadeUp}>
             <Cta />

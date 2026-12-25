@@ -5,15 +5,17 @@ import { SITE } from "@/lib/constants";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "IA Visual System — Sistema audiovisual para el sector energía | RESUELTO",
+  title: "Casos de éxito para empresas de energía solar | RESUELTO",
   description:
-    "Convertimos tus proyectos en casos de éxito: videocasos, coberturas de feria e imágenes potenciadas con IA para distribuidores, EPC e integradores de energía en Perú, Colombia y Chile.",
-  alternates: { canonical: "https://www.resueltoagency.com/energia" },
+    "Contamos tus proyectos solares en video, con cobertura de feria e imágenes hechas con IA. Para distribuidores e instaladores de Perú, Colombia y Chile.",
+  // Antes era /energia, solo por correo. Roberth pidió el 25-dic-2026 que entre a la
+  // web y sirva para pauta. /energia redirige aquí y los enlaces enviados siguen vivos.
+  alternates: { canonical: "https://www.resueltoagency.com/casos-de-exito-energia-solar" },
   openGraph: {
-    title: "Convertimos proyectos en casos de éxito que venden por ti.",
+    title: "Convertimos proyectos de energía solar en casos de éxito que venden por ti",
     description:
-      "IA Visual System: videocasos y piezas comerciales potenciadas con IA para el canal de energía. Tus capacidades, tus resultados y tu impacto, contados como se merecen.",
-    url: "https://www.resueltoagency.com/energia",
+      "Videos de tus proyectos solares, cobertura de feria e imágenes hechas con IA.",
+    url: "https://www.resueltoagency.com/casos-de-exito-energia-solar",
   },
 };
 

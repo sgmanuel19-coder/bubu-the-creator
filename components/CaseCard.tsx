@@ -148,7 +148,7 @@ function StatBar({ label, value, isGreen, delay, trigger }: {
 function AnimCounter({ end, suffix, isGreen, trigger }: {
   end: number; suffix: string; isGreen: boolean; trigger: boolean;
 }) {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(end);
   const started = useRef(false);
 
   if (trigger && !started.current) {
@@ -245,7 +245,7 @@ export function CaseCard({ caso, index, forceColor }: {
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 28 }}
+      initial={{ y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       onMouseEnter={() => setHovered(true)}

@@ -17,7 +17,7 @@ const FAQ_SPOT = DETALLE["spot-publicitario-ia"].faq.map((q) => {
   if (q.p.includes("televisión"))
     return { ...q, r: "Depende de los requisitos técnicos y de contenido de cada canal. Nosotros lo entregamos también en formato para TV. Conviene pedirle al canal sus requisitos antes de producir." };
   if (q.p.includes("genéricos"))
-    return { ...q, r: "Los produce cuando no hay dirección. Por eso nada se genera sin un guion y unas imágenes clave aprobados, y cada escena se corrige hasta que calza con las demás." };
+    return { ...q, r: "Los produce cuando no hay dirección. Por eso no producimos ninguna escena sin tu aprobación del guion y las imágenes clave, y cada escena se corrige hasta que calza con las demás." };
   return q;
 });
 
@@ -35,7 +35,7 @@ const CAMBIOS_SERVICIO: Record<string, Partial<Servicio>> = {
     proceso: [
       { paso: "Dirección", texto: "Concepto, guion y estilo visual. Nada se produce sin el guion y las imágenes clave aprobados." },
       { paso: "Producción", texto: "Creamos cada escena con IA y la corregimos hasta que calza con las demás." },
-      { paso: "Acabado", texto: "Edición, color, sonido y exportación por formato. Se entrega el paquete completo, no piezas sueltas." },
+      { paso: "Acabado", texto: "Edición, color, sonido y exportación por formato. Recibes juntas todas las versiones de tu spot." },
     ],
   },
 };
@@ -46,8 +46,8 @@ export function servicioExterior(s: Servicio): Servicio {
 
 const CAMBIOS: Record<string, Cambios> = {
   "spot-publicitario-ia": {
-    h1: "Productora audiovisual:",
-    h1Acento: "spots publicitarios y videos con inteligencia artificial",
+    h1: "Productora audiovisual con IA",
+    h1Acento: "para spots y videos publicitarios, sin set ni rodaje",
     tituloSeo: "Spot publicitario con inteligencia artificial para empresas",
     descripcionSeo:
       "Comerciales con IA para tu marca, sin set ni rodaje. El guion se aprueba antes de producir y la fecha de entrega va por escrito en la propuesta, con formatos para TV y redes.",
@@ -55,7 +55,7 @@ const CAMBIOS: Record<string, Cambios> = {
       "Hacemos comerciales con IA para tu marca, sin set ni rodaje. El guion y las imágenes de cada escena se aprueban antes de producir, y la fecha de entrega va por escrito en la propuesta, con formatos para TV y redes.",
     pregunta: "¿Y si un spot publicitario no gusta cuando ya está grabado?",
     sin: [
-      { miedo: "Pagar un rodaje completo", porque: "Los actores, la locación y el equipo se pagan antes de ver una sola toma.", como: "Cada escena se crea con IA y la dirige nuestro equipo." },
+      { miedo: "Pagar un rodaje completo", porque: "Los actores, la locación y el equipo se pagan aunque el spot dure 15 segundos.", como: "Cada escena se crea con IA y la dirige nuestro equipo." },
       { miedo: "Recibir un video con IA que se ve genérico", porque: "Pasa cuando se juntan clips sueltos sin un guion detrás.", como: "Primero se aprueban el guion y las imágenes de cada escena. Recién ahí producimos." },
       { miedo: "Un spot sin contenido que lo acompañe", porque: "El presupuesto se va en un solo video y el resto del mes no hay nada.", como: "Si se contrata, las publicaciones del mes salen con el mismo estilo del spot." },
     ],
@@ -63,13 +63,13 @@ const CAMBIOS: Record<string, Cambios> = {
     tambien: {
       titulo: "Video corporativo, institucional y publicitario con IA",
       texto:
-        "Hacemos publicidad con IA para empresas: el video publicitario con IA de una campaña, el video corporativo que presenta a la empresa y el video institucional que explica qué hace. También se puede mostrar lo que una cámara no alcanza, como el interior de un equipo o la escala de una obra.",
+        "Hacemos publicidad con IA para empresas, como el video publicitario con IA de una campaña, el video corporativo que presenta a la empresa y el video institucional que explica qué hace. También se puede mostrar lo que una cámara no alcanza, como el interior de un equipo o la escala de una obra.",
     },
     titulos: {
       video: { h2: "Cómo hacemos un spot publicitario con IA" },
       oferta: { h2: "Producción de spots publicitarios, de la idea al video final", texto: "Escribimos el guion, creamos las escenas, ponemos el sonido y entregamos el video en cada formato." },
-      prueba: { h2: "Spots y videos publicitarios: casos y piezas", texto: "Trabajos para WIN, Livoltek y Wellmax, y más piezas." },
-      decision: { h2: "Solo el spot, spot con contenido del mes o a medida", texto: "Tres puntos de partida que se ajustan a cada proyecto." },
+      prueba: { h2: "El comercial con IA de WIN para el Mundial y otros videos publicitarios", texto: "Qué necesitaba cada marca y cómo quedó." },
+      decision: { h2: "Empieza con un spot o súmale el contenido del mes", texto: "Tres puntos de partida que se ajustan a cada proyecto." },
     },
     cierre: "¿Cómo destacar cuando la competencia vende lo mismo?",
     oferta: "Un spot aprobado antes de producirlo",
@@ -91,12 +91,33 @@ const CAMBIOS: Record<string, Cambios> = {
       tipo: "reel",
       piezas: [
         { src: "/videos/comercial-12.mp4", poster: "/images/portfolio/posters/comercial-12.jpg", etiqueta: "WIN Internet" },
-        { src: "/videos/comercial-13.mp4", poster: "/images/portfolio/posters/comercial-13.jpg", etiqueta: "Proyecto propio" },
-        { src: "/videos/comercial-11.mp4", poster: "/images/portfolio/posters/comercial-11.jpg", etiqueta: "Proyecto propio" },
+        { src: "/videos/comercial-13.mp4", poster: "/images/portfolio/posters/comercial-13.jpg", etiqueta: "Espacio, pieza propia" },
+        { src: "/videos/comercial-11.mp4", poster: "/images/portfolio/posters/comercial-11.jpg", etiqueta: "Botas, pieza propia" },
         { src: "/videos/comercial-01.mp4", poster: "/images/portfolio/posters/comercial-01.jpg", etiqueta: "Acceso Smart Perú" },
       ],
     },
   },
+};
+
+CAMBIOS["diseno-paginas-web"] = {
+  h1: "Diseño de páginas web para empresas",
+  h1Acento: "que quieren atraer clientes y vender más",
+  tituloSeo: "Diseño de páginas web para empresas",
+  descripcionSeo: "Páginas web para empresas, con estrategia, textos, diseño, programación, SEO y medición.",
+  bajada:
+    "Creamos páginas web para que los clientes encuentren a la empresa, entiendan lo que ofrece y pidan una cotización. Somos una agencia de marketing y publicidad con IA y nos encargamos de todo el diseño web, desde la estrategia y los textos hasta la programación, el SEO y la medición.",
+  titulos: {
+    video: { h2: "¿Por qué hay webs bonitas que nadie encuentra? La respuesta está en «La puerta pintada»" },
+    oferta: { h2: "Una página web que se convierte en una herramienta más para el equipo de ventas", texto: "Muestra lo que vende la empresa, ayuda a elegir y recibe el pedido a cualquier hora." },
+    prueba: { h2: "Páginas web que hicimos para distintos rubros", texto: "Un caso completo y otros diseños, cada uno pensado para cómo compra su cliente." },
+    decision: { h2: "Empezar con una sola página o con la web completa", texto: "Tres puntos de partida que se ajustan a cada proyecto." },
+  },
+  tambien: {
+    titulo: "Diseño web con un solo equipo",
+    texto: "Un mismo equipo escribe, diseña y programa la página. No hace falta llevar mensajes de un proveedor a otro.",
+  },
+  pregunta: "¿Cómo lograr que una página web traiga clientes?",
+  cierre: "Una buena página web trabaja junto al equipo de ventas. Conversemos sobre la siguiente.",
 };
 
 export const SLUGS_EXTERIOR = Object.keys(CAMBIOS);

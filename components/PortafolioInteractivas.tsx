@@ -34,7 +34,7 @@ const PROYECTOS: Proyecto[] = [
     estado: "vendido",
     badge: "Caso real · Vendido y en uso",
     nombre: "Livoltek · Solar Island",
-    linea: "El visitante arma un sistema solar con los equipos de Livoltek para encender cuatro casas.",
+    linea: "El visitante instala los equipos de Livoltek hasta encender cuatro casas.",
     formato: "vertical",
     media: [
       { tipo: "video", src: "livoltek-juego.mp4", poster: "livoltek-juego.jpg", label: "El juego" },

@@ -2,12 +2,14 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { SITE } from "@/lib/constants";
+import { SITE } from "@/lib/nuevos/constants";
+import { H1_CASO, PARA_CASO, RESUMEN_CASO, SERVICIOS_CASO, SUBTITULOS, TITULO_RESULTADO } from "@/lib/nuevos/casos";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import FinalCTA from "@/components/FinalCTA";
-import { SERVICIOS } from "@/lib/servicios";
+import FinalCTA from "@/components/nuevos/FinalCTA";
+import { SERVICIOS } from "@/lib/nuevos/servicios";
 import { jsonLd } from "@/lib/jsonld";
+import BarraMovil from "@/components/nuevos/BarraMovil";
 
 // ─── Static params ────────────────────────────────────────────────────────────
 export function generateStaticParams() {
@@ -19,70 +21,61 @@ export function generateStaticParams() {
 // (datos de SITE.proof.cases). Si falta un caso, se arma con cliente y sector.
 const SEO_CASO: Record<string, { title: string; description: string }> = {
   wellmax: {
-    title: "Caso Wellmax: video de producto y UGC con IA | RESUELTO",
-    description: "Wellmax, marca de iluminación LED, produce video de producto, UGC y storytelling con IA, sin rodajes. Así funciona su sistema de contenido.",
+    title: "Videos de producto con IA para Wellmax | RESUELTO",
+    description: "Wellmax vende iluminación LED y publica video de producto e historias de marca hechos con IA, sin rodajes. Mira qué necesitaba y qué hicimos.",
   },
   "resuelto-ia": {
-    title: "Caso propio: automatización y contenido con IA | RESUELTO",
-    description: "Nuestro laboratorio: automatizaciones en N8N, bot de WhatsApp con IA y piezas audiovisuales generadas con IA, en operación continua.",
+    title: "Automatización y contenido con IA, caso propio | RESUELTO",
+    description: "Automatizaciones, un bot de WhatsApp y piezas hechas con IA. Lo probamos en Resuelto antes de proponértelo.",
   },
   "win-internet": {
-    title: "Caso WIN Internet: +2.5M vistas en TikTok | RESUELTO",
-    description: "Más de 3 años con WIN Internet: +2.5M vistas orgánicas al año en TikTok y +99 piezas publicadas. Cómo se volvió autoridad digital en telecom.",
+    title: "Contenido para TikTok, caso WIN Internet | RESUELTO",
+    description: "Más de 3 años con WIN Internet, +2.5M vistas al año en TikTok, sin pauta, y +99 piezas. Lee qué necesitaba la marca y qué hicimos.",
   },
   "wong-cencosud": {
-    title: "Caso Wong Cencosud: +300 piezas de contenido | RESUELTO",
-    description: "Año y medio de producción ágil para Wong (Cencosud): lanzamientos premium, campañas de temporada y +300 piezas de contenido con pauta.",
+    title: "+300 piezas de contenido para Wong | RESUELTO",
+    description: "Año y medio de contenido para Wong (Cencosud), con lanzamientos de productos, campañas de temporada y +300 piezas para redes.",
   },
   redondos: {
-    title: "Caso Redondos: campaña navideña con +2.5M vistas | RESUELTO",
-    description: "Campaña navideña de Redondos con Stefano Peschiera: +150K vistas y +5,000 comentarios en 24 horas, y +2.5M de vistas en toda la campaña.",
+    title: "Campaña navideña para Redondos, +2.5M vistas | RESUELTO",
+    description: "Campaña navideña de Redondos con Stefano Peschiera, con +150K vistas y +5,000 comentarios en 24 horas, y +2.5M de vistas en toda la campaña.",
+  },
+  "hexing-group": {
+    title: "Marketing y publicidad con IA para Hexing Group | RESUELTO",
+    description: "SEO, videos con IA, coberturas, un videojuego y una demostración para Hexing, Livoltek y Z-Link, tres marcas de energía y agua.",
   },
   livoltek: {
-    title: "Caso Livoltek: video B2B con IA para energía | RESUELTO",
-    description: "Video caso de Livoltek en ExpoSolar 2025, cobertura del evento y fake podcast, con IA para explicar tecnología solar en ferias y ventas B2B.",
+    title: "Video con IA para energía solar, caso Livoltek | RESUELTO",
+    description: "Un video con IA que explica un sistema de energía solar, la cobertura de ExpoSolar 2025 y 2026 y un videojuego para el stand de Livoltek.",
+  },
+  "andet-solar": {
+    title: "Página web con catálogo y SEO, caso ANDET Solar | RESUELTO",
+    description: "Una web de más de 50 páginas para vender equipos solares. Pasó de 0 a 70 clics orgánicos al mes desde Google en las primeras semanas.",
   },
   "manana-me-caso": {
-    title: "Caso Mañana Me Caso: redes para una película | RESUELTO",
-    description: "Cobertura del rodaje de Mañana Me Caso: detrás de cámaras con elenco e influencers y cientos de miles de vistas orgánicas en redes.",
+    title: "Redes para una película, caso Mañana Me Caso | RESUELTO",
+    description: "Cobertura del rodaje de Mañana Me Caso, con detrás de cámaras con elenco e influencers y cientos de miles de vistas en redes, sin pauta.",
   },
-};
-
-// Remate del H1: qué se hizo, con las palabras con las que se busca. El nombre
-// del cliente solo («Wellmax») no le dice nada a Google ni a quien no lo conoce.
-const H1_CASO: Record<string, string> = {
-  wellmax: "video de producto y UGC con IA",
-  "resuelto-ia": "automatización y contenido con IA",
-  "win-internet": "contenido para TikTok con +2.5M vistas al año",
-  "wong-cencosud": "+300 piezas de contenido para retail",
-  redondos: "campaña navideña con +2.5M vistas",
-  livoltek: "video B2B con IA para energía solar",
-  "manana-me-caso": "redes sociales para una película",
 };
 
 // Video del caso ya publicado en la portada (CasosReel).
+const TITULO_IA: Record<string, string> = {
+  livoltek: "Un sistema completo de energía solar en un solo video",
+  "win-internet": "IA para planificar el contenido de cada mes",
+  wellmax: "La IA genera los videos y nuestro equipo los corrige",
+};
+
 const VIDEO_CASO: Record<string, string> = {
   wellmax: "/videos/casos/wellmax",
   "win-internet": "/videos/casos/win-huawei",
   livoltek: "/videos/casos/livoltek-hexing",
+  "hexing-group": "/videos/casos/zlink",
 };
 
-// Servicios que intervinieron, para enlazar cada caso con su página.
-const SERVICIOS_CASO: Record<string, string[]> = {
-  wellmax: ["spot-publicitario-ia"],
-  "resuelto-ia": ["spot-publicitario-ia", "capacitacion-ia"],
-  "win-internet": ["spot-publicitario-ia"],
-  "wong-cencosud": ["spot-publicitario-ia"],
-  redondos: ["spot-publicitario-ia"],
-  livoltek: ["spot-publicitario-ia", "eventos-corporativos"],
-  "manana-me-caso": ["spot-publicitario-ia", "eventos-corporativos"],
-};
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const caso = SITE.proof.cases.find((c) => c.slug === slug);
   if (!caso) return {};
@@ -106,23 +99,19 @@ export async function generateMetadata({
 }
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
-export default async function CasoPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function CasoPage({ params }: Props) {
   const { slug } = await params;
   const caso = SITE.proof.cases.find((c) => c.slug === slug);
   if (!caso) notFound();
 
   const extra = caso as unknown as { status?: string; iaCategories?: string[] };
   const IA_LABEL: Record<string, string> = {
-    "video-producto": "Video Producto IA",
-    "ugc": "UGC IA",
-    "storytelling": "Storytelling IA",
-    "estrategia": "Estrategia IA",
-    "generativo": "Generativo / Visual IA",
-    "automatizacion": "Automatización IA",
+    "video-producto": "Video de producto con IA",
+    "ugc": "Videos estilo usuario (UGC)",
+    "storytelling": "Historias de marca",
+    "estrategia": "Plan de contenido",
+    "generativo": "Imagen y video con IA",
+    "automatizacion": "Automatización",
   };
 
   const index = SITE.proof.cases.indexOf(caso);
@@ -132,8 +121,8 @@ export default async function CasoPage({
 
   const video = VIDEO_CASO[caso.slug];
   const servicios = (SERVICIOS_CASO[caso.slug] ?? [])
-    .map((id) => SERVICIOS.find((s) => s.id === id))
-    .filter((s) => s !== undefined);
+    .map(({ id, que }) => ({ id, que, title: SERVICIOS.find((s) => s.id === id)?.title }))
+    .filter((s) => s.title);
   const BASE = "https://www.resueltoagency.com";
   const datos = [
     {
@@ -176,12 +165,12 @@ export default async function CasoPage({
           <div className="flex items-center gap-2 mb-8">
             <Link
               href="/casos"
-              className="inline-flex items-center font-display text-[0.68rem] tracking-widest uppercase text-muted hover:text-cream transition-colors"
+              className="inline-flex items-center font-display text-xs tracking-widest uppercase text-muted hover:text-cream transition-colors"
             >
               ← Portafolio
             </Link>
             <span className="text-muted/30">/</span>
-            <span className="font-display text-[0.68rem] tracking-widest uppercase" style={{ color: accentHex }}>
+            <span className="font-display text-xs tracking-widest uppercase" style={{ color: accentHex }}>
               {caso.client}
             </span>
           </div>
@@ -191,13 +180,18 @@ export default async function CasoPage({
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-5">
                 {extra.status === "activo" && (
-                  <span className="inline-flex items-center gap-1.5 font-display font-bold text-[0.65rem] tracking-widest uppercase px-3 py-1.5 rounded"
+                  <span className="inline-flex items-center gap-1.5 font-display font-bold text-xs tracking-widest uppercase px-3 py-1.5 rounded"
                     style={{ color: "#1A80FF", background: "rgba(26,128,255,0.1)", border: "1px solid rgba(26,128,255,0.4)" }}>
                     <span className="w-1.5 h-1.5 rounded-full bg-neon-green animate-pulse" /> Cliente activo
                   </span>
                 )}
+                {caso.era === "tradicional" && (
+                  <span className="inline-block font-display font-bold text-xs tracking-widest uppercase px-3 py-1.5 rounded border border-white/20 text-cream">
+                    Trabajo anterior del equipo, en agencias y productoras, antes de Resuelto
+                  </span>
+                )}
                 <span
-                  className="inline-block font-display font-bold text-[0.65rem] tracking-widest uppercase px-3 py-1.5 rounded"
+                  className="inline-block font-display font-bold text-xs tracking-widest uppercase px-3 py-1.5 rounded"
                   style={{
                     color: accentHex,
                     background: `rgba(${accentRgb},0.08)`,
@@ -212,24 +206,23 @@ export default async function CasoPage({
                 className="font-display font-extrabold tracking-tighter leading-[1.05] text-cream mb-6"
                 style={{ fontSize: "clamp(2.2rem, 5vw, 4.2rem)" }}
               >
-                {caso.client}
-                {H1_CASO[caso.slug] && <span className="sr-only">: </span>}
+                <span className="block text-[0.78em] leading-[1.1]">{H1_CASO[caso.slug] ?? caso.client}</span>{" "}
                 {H1_CASO[caso.slug] && (
-                  <span className="mt-4 block text-[0.45em] font-bold leading-[1.2] tracking-tight" style={{ color: accentHex }}>
-                    {H1_CASO[caso.slug]}
+                  <span className="mt-4 block text-[0.5em] font-bold leading-[1.2] tracking-tight" style={{ color: accentHex }}>
+                    {PARA_CASO[caso.slug] ?? `para ${caso.client}`}
                   </span>
                 )}
               </h1>
 
               <p className="font-body text-muted text-base lg:text-lg leading-relaxed max-w-xl mb-5">
-                {caso.problem}
+                {RESUMEN_CASO[caso.slug] ?? caso.problem}
               </p>
 
               {extra.iaCategories && extra.iaCategories.length > 0 && (
                 <div className="flex flex-wrap gap-2">
                   {extra.iaCategories.map((c) => (
                     <span key={c}
-                      className="text-[11px] font-display font-semibold px-3 py-1.5 rounded-lg"
+                      className="text-xs font-display font-semibold px-3 py-1.5 rounded-lg"
                       style={{ background: "rgba(26,128,255,0.08)", border: "1px solid rgba(26,128,255,0.22)", color: "rgba(120,180,255,0.95)" }}>
                       {IA_LABEL[c] ?? c}
                     </span>
@@ -260,7 +253,7 @@ export default async function CasoPage({
               ) : (
                 <Image
                   src={caso.image}
-                  alt={`Piezas producidas para ${caso.client}`}
+                  alt={caso.slug === "andet-solar" ? "Página de inicio de la web de ANDET Solar" : `Piezas producidas para ${caso.client}`}
                   fill
                   className="object-cover"
                   sizes="(max-width: 768px) 100vw, 50vw"
@@ -293,9 +286,9 @@ export default async function CasoPage({
                 borderColor: `rgba(${accentRgb},0.12)`,
               }}
             >
-              <span className="font-display font-bold text-[0.62rem] tracking-widest uppercase mb-3 block" style={{ color: accentHex }}>
-                01 · El problema
-              </span>
+              <h2 className="font-display font-bold text-lg leading-snug tracking-tight mb-3" style={{ color: accentHex }}>
+                {SUBTITULOS[caso.slug]?.[0] ?? `Qué necesitaba ${caso.client}`}
+              </h2>
               <p className="font-body text-muted text-sm leading-relaxed">
                 {caso.problem}
               </p>
@@ -309,9 +302,9 @@ export default async function CasoPage({
                 borderColor: `rgba(${accentRgb},0.18)`,
               }}
             >
-              <span className="font-display font-bold text-[0.62rem] tracking-widest uppercase mb-3 block" style={{ color: accentHex }}>
-                02 · La solución
-              </span>
+              <h2 className="font-display font-bold text-lg leading-snug tracking-tight mb-3" style={{ color: accentHex }}>
+                {SUBTITULOS[caso.slug]?.[1] ?? "Qué hicimos"}
+              </h2>
               <p className="font-body text-muted text-sm leading-relaxed">
                 {caso.solution}
               </p>
@@ -325,9 +318,9 @@ export default async function CasoPage({
                 borderColor: `rgba(${accentRgb},0.3)`,
               }}
             >
-              <span className="font-display font-bold text-[0.62rem] tracking-widest uppercase mb-3 block" style={{ color: accentHex }}>
-                03 · El resultado
-              </span>
+              <h2 className="font-display font-bold text-lg leading-snug tracking-tight mb-3" style={{ color: accentHex }}>
+                {SUBTITULOS[caso.slug]?.[2] ?? TITULO_RESULTADO[caso.slug] ?? "Qué se logró"}
+              </h2>
               <p className="font-body text-cream text-sm leading-relaxed font-medium">
                 {caso.result}
               </p>
@@ -343,14 +336,13 @@ export default async function CasoPage({
                 borderColor: `rgba(${accentRgb},0.15)`,
               }}
             >
-              <span className="text-xl flex-shrink-0">🤖</span>
               <div>
-                <span
-                  className="font-display font-bold text-[0.62rem] tracking-widest uppercase block mb-1.5"
+                <h2
+                  className="font-display font-bold text-lg leading-snug tracking-tight mb-1.5"
                   style={{ color: accentHex }}
                 >
-                  IA en este caso
-                </span>
+                  {TITULO_IA[caso.slug] ?? "Dónde usamos inteligencia artificial"}
+                </h2>
                 <p className="font-body text-muted text-sm leading-relaxed">
                   {caso.iaRole}
                 </p>
@@ -364,14 +356,14 @@ export default async function CasoPage({
       {servicios.length > 0 && (
         <section className="pb-14">
           <div className="container-base">
-            <h2 className="font-display text-2xl font-extrabold tracking-tight text-cream mb-5">Servicios de este caso</h2>
+            <h2 className="font-display text-2xl font-extrabold tracking-tight text-cream mb-5">{["livoltek", "hexing-group"].includes(caso.slug) ? "Haz que tu producto técnico se entienda en tu próxima feria" : "Servicios para lograr algo así en tu empresa"}</h2>
             <ul className="space-y-3">
               {servicios.map((s) => (
                 <li key={s.id} className="font-body text-muted leading-relaxed">
                   <Link href={`/servicios/${s.id}`} className="font-semibold text-cream underline decoration-[#1A80FF] underline-offset-4">
                     {s.title}
                   </Link>
-                  : {s.tagline}
+                  <span className="block first-letter:uppercase">{s.que}</span>
                 </li>
               ))}
             </ul>
@@ -413,8 +405,9 @@ export default async function CasoPage({
         </div>
       </section>
 
-      <FinalCTA />
+      <FinalCTA slug={caso.slug} />
       <Footer />
+      <BarraMovil />
     </main>
   );
 }

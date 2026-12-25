@@ -81,7 +81,8 @@ const MINIMO_GENERAL = 1500;
 
 /** Pasos de la barra para un servicio, desde su precio mínimo. */
 export function presupuestosPara(key: ServicioKey | undefined): Presupuesto[] {
-  const minimo = (key && MINIMO_USD[key]) ?? MINIMO_GENERAL;
+  // Sin servicio elegido, la barra empieza en el precio publicado más bajo.
+  const minimo = key ? MINIMO_USD[key] ?? MINIMO_GENERAL : PASOS_USD[0];
   return PRESUPUESTOS.filter((p) => parseInt(p.id, 10) >= minimo);
 }
 
@@ -140,6 +141,7 @@ const OTRAS: { prefijo: string; key: string }[] = [
   { prefijo: "/masterclass", key: "academy" },
   { prefijo: "/empezar", key: "academy" },
   { prefijo: "/energia", key: "venta_visual" },
+  { prefijo: "/casos-de-exito-energia-solar", key: "venta_visual" },
   { prefijo: "/produccion-ia", key: "produccion_ia" },
 ];
 

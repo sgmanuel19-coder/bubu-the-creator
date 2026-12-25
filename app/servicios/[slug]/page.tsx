@@ -1,28 +1,15 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { IBM_Plex_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ServicioDetalle from "@/components/ServicioDetalle";
-import ServicioDetalleNuevo from "@/components/nuevos/ServicioDetalle";
-import { SERVICIOS as SERVICIOS_BASE } from "@/lib/servicios";
-import { SERVICIOS as SERVICIOS_NUEVOS } from "@/lib/nuevos/servicios";
+import ServicioDetalle from "@/components/nuevos/ServicioDetalle";
+import { SERVICIOS } from "@/lib/nuevos/servicios";
 import { guiasDe } from "@/lib/guias";
-import { DETALLE as DETALLE_BASE, type DetalleServicio } from "@/lib/servicios-detalle";
-import { DETALLE as DETALLE_NUEVO, type DetalleServicio as DetalleNuevo } from "@/lib/nuevos/servicios-detalle";
+import { DETALLE, type DetalleServicio } from "@/lib/nuevos/servicios-detalle";
 
-// Los servicios con texto aprobado usan lib/nuevos; los demás siguen igual.
-const serviciosDe = (slug: string) => (DETALLE_NUEVO[slug] ? SERVICIOS_NUEVOS : SERVICIOS_BASE);
-const detalleDe = (slug: string) => DETALLE_NUEVO[slug] ?? DETALLE_BASE[slug];
-
-// Mono técnica de la capa de metadatos (folio, niveles, órdenes). Se carga
-// solo en estas páginas: el resto del sitio no la paga.
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-plex-mono",
-  display: "swap",
-});
+// Una sola plantilla para los ocho servicios (24-dic-2026). La anterior se
+// borró: era la que dejaba páginas con otra letra.
+const detalleDe = (slug: string) => DETALLE[slug];
 
 const BASE = "https://www.resueltoagency.com";
 
@@ -43,12 +30,12 @@ function paraPublico<T extends DetalleServicio>(d: T): T {
 }
 
 export function generateStaticParams() {
-  return SERVICIOS_BASE.filter((s) => DETALLE_BASE[s.id]).map((s) => ({ slug: s.id }));
+  return SERVICIOS.filter((s) => DETALLE[s.id]).map((s) => ({ slug: s.id }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const s = serviciosDe(slug).find((x) => x.id === slug);
+  const s = SERVICIOS.find((x) => x.id === slug);
   const d = detalleDe(slug);
   if (!s || !d) return {};
   const url = `${BASE}/servicios/${s.id}`;
@@ -66,7 +53,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ServicioPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const SERVICIOS = serviciosDe(slug);
   const i = SERVICIOS.findIndex((x) => x.id === slug);
   const revision = process.env.VERCEL_ENV !== "production";
   const base = detalleDe(slug);
@@ -74,7 +60,6 @@ export default async function ServicioPage({ params }: { params: Promise<{ slug:
   const d = revision ? base : paraPublico(base);
 
   const s = SERVICIOS[i];
-  const siguiente = SERVICIOS[(i + 1) % SERVICIOS.length];
   const url = `${BASE}/servicios/${s.id}`;
 
   // Datos estructurados: el servicio, sus preguntas frecuentes y la ruta.
@@ -110,23 +95,17 @@ export default async function ServicioPage({ params }: { params: Promise<{ slug:
 
   const props = {
     s,
-    total: SERVICIOS.length,
-    siguiente,
     revision,
     guias: guiasDe(s.id).map(({ slug, titulo, resumen }) => ({ slug, titulo, resumen })),
   };
 
   return (
-    <main className={`relative ${mono.variable}`}>
+    <main className="relative">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Navbar />
       {/* `revision`: borradores, casos sin autorización y pendientes solo se
           ven en local y en las previews de Vercel. En producción no salen. */}
-      {DETALLE_NUEVO[slug] ? (
-        <ServicioDetalleNuevo {...props} d={d as DetalleNuevo} />
-      ) : (
-        <ServicioDetalle {...props} d={d} />
-      )}
+      <ServicioDetalle {...props} d={d} />
       <Footer />
     </main>
   );

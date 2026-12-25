@@ -611,7 +611,7 @@ export const SITE = {
       {
         slug: "resuelto-ia",
         image: "/images/portfolio/PORTAFOLIO MAS MARCAS.png",
-        client: "RESUELTO · Marca personal",
+        client: "RESUELTO · Nuestra marca",
         sector: "Automatización & IA aplicada",
         era: "ia",
         industry: "servicios",
