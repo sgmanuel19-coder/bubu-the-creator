@@ -8,12 +8,15 @@ import { jsonLd } from "@/lib/jsonld";
 import { SITE } from "@/lib/constants";
 import BarraMovil from "@/components/nuevos/BarraMovil";
 
-// Primero cómo se hace, después cuánto cuesta.
-const NOTICIAS = [...GUIAS].reverse();
+// Lo más nuevo primero. En la misma fecha se respeta el orden de la lista:
+// la serie de videos como está escrita y las guías anteriores de la última a la primera.
+const NOTICIAS = [...GUIAS.filter((g) => g.soloNoticias), ...GUIAS.filter((g) => !g.soloNoticias).reverse()].sort((a, b) =>
+  b.publicado.localeCompare(a.publicado),
+);
 const BASE = "https://www.resueltoagency.com";
 const title = "Noticias de marketing y publicidad con IA | RESUELTO";
 const description =
-  "Cómo se hace un spot con IA, cuánto cuestan un spot y una página web, y cuándo conviene tercerizar el marketing de tu empresa.";
+  "SEO y respuestas de la IA, publicidad y video con IA, ferias y precios. Artículos con fuentes para decidir el marketing de tu empresa.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -40,10 +43,9 @@ export default function NoticiasPage() {
       <div className="container-base gu-indice">
         <h1>Noticias de marketing y publicidad con IA</h1>
         <p className="gu-bajada">
-          Para dueños y jefes de marketing, aquí explicamos el marketing y la publicidad con IA, cómo se hace un spot, qué herramientas usamos en cada paso y cuánto
-          cuestan un spot y una página web. También abrimos debates del rubro, como tercerizar o no todo tu
-          marketing. Todo lo escribe el mismo
-          equipo que hace la estrategia, produce las piezas y mide las campañas, con las fuentes al final.
+          Para dueños y jefes de marketing, aquí explicamos el marketing y la publicidad con IA. Vemos cómo aparecer en Google y en las
+          respuestas de la IA, qué video le conviene a tu producto, cómo atraer visitas a tu stand y cuánto cuestan un spot y una página web.
+          Todo lo escribe el mismo equipo que hace la estrategia, produce las piezas y mide las campañas, con las fuentes al final.
         </p>
         <div className="gu-lista">
           {NOTICIAS.map((g) => (
