@@ -16,6 +16,8 @@
 //   · Solo piezas de clientes que ya están publicadas en /casos.
 // ============================================================
 
+import { GUIAS_SERIE } from "./guias-serie";
+
 export type Bloque =
   | { tipo: "p"; texto: string }
   | { tipo: "lista"; items: { t?: string; d: string }[]; orden?: boolean }
@@ -32,6 +34,7 @@ export type Guia = {
   publicado: string; // ISO
   actualizado: string; // ISO
   servicio: string; // id de /servicios
+  soloNoticias?: boolean; // no se lista en la página del servicio
   tema?: string; // etiqueta de la tarjeta en /noticias
   cierre?: { h2: string; texto: string }; // cuando el artículo habla de todo el marketing y no de un solo servicio
   relacionadas: string[]; // slugs de otras guías
@@ -42,7 +45,10 @@ export type Guia = {
   fuentes: { nombre: string; url: string; fecha: string }[];
 };
 
+// Los artículos de la serie van primero para que los tres últimos, que son los que
+// muestra la portada, sigan siendo los mismos.
 export const GUIAS: Guia[] = [
+  ...GUIAS_SERIE,
   {
     slug: "cuanto-cuesta-un-spot-publicitario",
     titulo: "¿Cuánto cuesta un spot publicitario con IA, sin rodaje?",
@@ -622,7 +628,7 @@ export const GUIAS: Guia[] = [
 ];
 
 export const guiaPor = (slug: string) => GUIAS.find((g) => g.slug === slug);
-export const guiasDe = (servicio: string) => GUIAS.filter((g) => g.servicio === servicio);
+export const guiasDe = (servicio: string) => GUIAS.filter((g) => g.servicio === servicio && !g.soloNoticias);
 
 /** Minutos de lectura, a 200 palabras por minuto. */
 export function minutosDe(g: Guia): number {
