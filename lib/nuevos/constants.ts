@@ -29,7 +29,7 @@ const CASO_HEXING: Caso = {
         solution: "Trabajamos con las tres marcas. Para Livoltek cubrimos ExpoSolar 2025 y 2026, creamos el videojuego de su stand y trabajamos el posicionamiento SEO de su web en el Perú. Para Z-Link cubrimos Expo Agua 2026 y pusimos en marcha una demostración con medidores de agua funcionando. Para Hexing nos encargamos del stand del XII CEDELEF en Cusco y de un video de sus medidores hecho con IA.",
         // Dato: «Leads comerciales SEO» 3 (may) a 18 (ago), SEM 0. Reporte de marketing
         // de Livoltek, agosto de 2025. Roberth aprobó usarlo aquí, con fechas, el 25-dic-2026.
-        result: "Entre mayo y agosto de 2025, los contactos comerciales que llegaron desde Google a la web de Livoltek en el Perú pasaron de 3 a 18 al mes, sin pagar anuncios en Google. El mismo equipo acompañó a las tres marcas en cuatro ferias entre 2025 y 2026.",
+        result: "Entre mayo y agosto de 2025, los contactos comerciales que llegaron desde buscadores a la web de Livoltek en el Perú pasaron de 3 a 18 al mes, sin pagar anuncios en Google. El mismo equipo acompañó a las tres marcas en cuatro ferias entre 2025 y 2026.",
       };
 
 // Textos de los casos en palabras del cliente. Solo cifras que ya estaban en el

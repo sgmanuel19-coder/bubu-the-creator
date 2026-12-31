@@ -33,7 +33,7 @@ export const RESUMEN_CASO: Record<string, string> = {
   "win-internet": "Somos una agencia de marketing y publicidad con IA. Desde hace más de tres años creamos contenido para el TikTok de WIN Internet, para que la gente entienda su servicio. Lo mismo podemos hacer por tu empresa si vendes un servicio difícil de explicar o de diferenciar.",
   "wong-cencosud": "Año y medio de contenido para lanzamientos de productos y campañas de temporada de Wong.",
   redondos: "Una campaña navideña con el medallista olímpico Stefano Peschiera y un calendario de adviento sorteado en redes.",
-  "hexing-group": "Somos una agencia de marketing y publicidad con IA. Un solo equipo se encargó del SEO, los videos con IA, las coberturas, un videojuego y una demostración para Hexing, Livoltek y Z-Link. Entre mayo y agosto de 2025, los contactos comerciales que llegaron desde Google a la web de Livoltek en el Perú pasaron de 3 a 18 al mes.",
+  "hexing-group": "Somos una agencia de marketing y publicidad con IA. Un solo equipo se encargó del SEO, los videos con IA, las coberturas, un videojuego y una demostración para Hexing, Livoltek y Z-Link. Entre mayo y agosto de 2025, los contactos comerciales que llegaron desde buscadores a la web de Livoltek en el Perú pasaron de 3 a 18 al mes.",
   livoltek: "Creamos un video con IA que explica por dentro un sistema de energía solar, algo que una cámara no puede filmar. También cubrimos la participación de Livoltek en ExpoSolar 2025 y 2026, y para esta última creamos el videojuego de su stand. Somos una agencia de marketing y publicidad con IA, y un mismo equipo hizo la idea, el video, la cobertura y el videojuego, para que un producto técnico se entienda en una feria, en una reunión o en redes.",
   "andet-solar": "La web de una marca nueva de equipos solares, donde el cliente encuentra su equipo, calcula cuál necesita y pide su cotización.",
   "manana-me-caso": "La cobertura del rodaje de una película, para despertar interés en redes antes del estreno.",
@@ -49,7 +49,7 @@ export const TITULO_RESULTADO: Record<string, string> = {
 
 // Subtítulos propios: dicen qué pasó, no «problema, solución, resultado».
 export const SUBTITULOS: Record<string, [string, string, string]> = {
-  "hexing-group": ["Un producto técnico tiene que entenderse en pocos minutos", "Un solo equipo trabajó para tres marcas de energía y agua", "Más contactos desde Google y cuatro ferias"],
+  "hexing-group": ["Un producto técnico tiene que entenderse en pocos minutos", "Un solo equipo trabajó para tres marcas de energía y agua", "Más contactos desde buscadores y cuatro ferias"],
   livoltek: ["Explicar tecnología solar de forma sencilla", "Un video con IA muestra lo que la cámara no puede filmar", "Material para seguir vendiendo después de la feria"],
   "win-internet": ["Muchas marcas de internet hablan de velocidad", "Una serie que enseña sobre internet", "+2.5M vistas al año en TikTok"],
   wellmax: ["Un catálogo amplio para mostrar todo el mes", "Videos de producto con IA, corregidos por personas", "Contenido todo el mes, sin rodajes"],
