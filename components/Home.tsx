@@ -274,30 +274,6 @@ export default function Home({
 
       </header>
 
-      {/* ── CASOS DE ÉXITO ── */}
-      <section className="container-base hm-section">
-        <div className="hm-section-head">
-          <div>
-            <span className="hm-eyebrow">Casos de éxito</span>
-            <h2>
-              <LineReveal>Spots con IA y campañas</LineReveal>{" "}
-              <LineReveal delay={0.12}><span className="hm-grad">que hicimos para WIN, Hexing y Wellmax</span></LineReveal>
-            </h2>
-          </div>
-          <p>Elige una pieza para verla o <a href="/casos#casos-de-exito" className="text-cream underline decoration-[#1A80FF] underline-offset-4">lee los casos</a>, con lo que necesitaba cada cliente.</p>
-        </div>
-        <CasosReel />
-        <p className="hm-clientes-title">Nuestros clientes</p>
-        <div className="hm-clientes" aria-label="Nuestros clientes">
-          {CLIENTES.map((l) => (
-            <span key={l.name} className="hm-cliente">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={l.src} alt={l.name} loading="lazy" style={{ "--h": `${logoAlto(l)}px` } as React.CSSProperties} />
-            </span>
-          ))}
-        </div>
-      </section>
-
       {/* ── VSL — Video Sales Letter ── */}
       <section className="container-base hm-section hm-vsl-section">
         <motion.div
@@ -330,6 +306,30 @@ export default function Home({
           <span className="hm-cred-ag">Parte de nuestro equipo trabajó en TBWA y Fahrenheit DDB</span>
         </motion.div>
 
+      </section>
+
+      {/* ── CASOS DE ÉXITO ── */}
+      <section className="container-base hm-section">
+        <div className="hm-section-head">
+          <div>
+            <span className="hm-eyebrow">Casos de éxito</span>
+            <h2>
+              <LineReveal>Spots con IA y campañas</LineReveal>{" "}
+              <LineReveal delay={0.12}><span className="hm-grad">que hicimos para WIN, Hexing y Wellmax</span></LineReveal>
+            </h2>
+          </div>
+          <p>Elige una pieza para verla o <a href="/casos#casos-de-exito" className="text-cream underline decoration-[#1A80FF] underline-offset-4">lee los casos</a>, con lo que necesitaba cada cliente.</p>
+        </div>
+        <CasosReel />
+        <p className="hm-clientes-title">Nuestros clientes</p>
+        <div className="hm-clientes" aria-label="Nuestros clientes">
+          {CLIENTES.map((l) => (
+            <span key={l.name} className="hm-cliente">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={l.src} alt={l.name} loading="lazy" style={{ "--h": `${logoAlto(l)}px` } as React.CSSProperties} />
+            </span>
+          ))}
+        </div>
       </section>
 
       {/* ── SERVICIOS: CÓMO NOS DIFERENCIAMOS ── */}
