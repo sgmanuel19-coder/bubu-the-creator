@@ -308,16 +308,8 @@ export default function Home({
           className="hm-vsl-wrap"
         >
           <div className="hm-vsl-frame">
-            {/* VSL de la home (2 min, papel cortado). La general de 11 min sigue en /servicios */}
-            <video
-              src="/videos/vsl/vsl-12-home.mp4"
-              poster="/images/vsl/vsl-12-home.jpg"
-              title="Resuelto · Hacemos ver lo que no se puede filmar"
-              controls
-              playsInline
-              preload="none"
-              onPlay={() => eventoMeta("ViewContent", { contentName: "Inicio · VSL general" })}
-            />
+            {/* "Qué hacemos" en YouTube: el iframe carga solo al dar play (página liviana) */}
+            <VslYoutube id="Ez5gqVSqSdU" title="Resuelto · Qué hacemos" />
           </div>
         </motion.div>
 
@@ -401,5 +393,35 @@ export default function Home({
         </div>
       </section>
     </div>
+  );
+}
+
+/* YouTube liviano: miniatura + botón; el iframe recién se monta al hacer clic */
+function VslYoutube({ id, title }: { id: string; title: string }) {
+  const [on, setOn] = useState(false);
+  if (on) {
+    return (
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+        title={title}
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allowFullScreen
+      />
+    );
+  }
+  return (
+    <button
+      type="button"
+      className="hm-vsl-yt"
+      aria-label={`Reproducir: ${title}`}
+      onClick={() => {
+        setOn(true);
+        eventoMeta("ViewContent", { contentName: "Inicio · VSL general" });
+      }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`} alt="" loading="eager" />
+      <span className="hm-vsl-yt-play" aria-hidden="true" />
+    </button>
   );
 }
