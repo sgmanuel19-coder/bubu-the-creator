@@ -57,11 +57,11 @@ export const GUIAS: Guia[] = [
       "Un spot con IA, sin set ni rodaje, parte de USD 1,500. Mira qué incluye, qué sube el precio y cuánto cuesta uno tradicional.",
     resumen: "Cuánto cuesta, qué incluye, qué sube el precio y en qué se diferencia de un spot tradicional.",
     respuesta:
-      "Un spot publicitario hecho con IA, sin set ni rodaje, parte de USD 1,500 más impuestos en Resuelto. Incluye la idea, el guion, la producción, el sonido y las versiones para TV y redes. Nada se graba: cada escena se crea con IA y la dirige nuestro equipo. Aparte va la pauta, que es lo que pagas para que el anuncio se vea.",
+      "Un spot publicitario hecho con IA, sin set ni rodaje, parte de USD 1,500 más impuestos en Resuelto. Incluye la idea, el guion, la producción, el sonido y las versiones para TV y redes. No hay filmación. Cada escena se crea con IA y la dirige nuestro equipo. Aparte va la pauta, que es lo que pagas para que el anuncio se vea. Si la necesitas, el mismo equipo lleva la campaña en Google, Meta y TikTok y te explica los resultados.",
     publicado: "2026-12-23",
-    actualizado: "2026-12-23",
+    actualizado: "2026-12-31",
     servicio: "spot-publicitario-ia",
-    relacionadas: ["como-se-hace-un-spot-publicitario-con-ia"],
+    relacionadas: ["como-se-hace-un-spot-publicitario-con-ia", "video-con-ia-o-video-real"],
     video: {
       src: "/videos/comercial-07.mp4",
       poster: "/images/portfolio/posters/comercial-07.jpg",
@@ -73,7 +73,7 @@ export const GUIAS: Guia[] = [
       {
         h2: "¿Qué incluye un spot con IA desde USD 1,500?",
         bloques: [
-          { tipo: "p", texto: "Una pieza terminada y lista para publicarse, no un clip suelto. Esto es lo que entra:" },
+          { tipo: "p", texto: "Una pieza terminada y lista para publicarse, pensada para la empresa que lanza un producto, presenta un servicio o abre una campaña. Esto es lo que entra." },
           {
             tipo: "lista",
             items: [
@@ -102,27 +102,27 @@ export const GUIAS: Guia[] = [
         ],
       },
       {
-        h2: "¿Por qué cuesta menos que un spot tradicional?",
+        h2: "¿Por qué puede costar menos que un spot tradicional?",
         bloques: [
           {
             tipo: "p",
             texto:
-              "Porque no pagas lo que rodea a una filmación: cámaras, set, locación, permisos, casting ni traslados. Pagas la dirección, es decir, la idea y el criterio para que cada escena quede bien.",
+              "Porque no pagas lo que rodea a una filmación, como cámaras, set, locación, permisos, casting y traslados. Pagas la dirección, es decir, la idea y el criterio para que cada escena quede bien.",
           },
           {
             tipo: "p",
             texto:
-              "También cambia lo que puedes contar. Para Acceso Smart hicimos un comercial de 40 segundos con la misma escena en cuatro épocas, desde la prehistoria hasta hoy, y los mismos dos personajes. No hubo un solo día de rodaje.",
+              "También cambia lo que puedes contar. Para Acceso Smart hicimos un comercial de 40 segundos con la misma escena en cuatro épocas, de 2026 hacia atrás hasta la prehistoria, y los mismos dos personajes. No hubo un solo día de rodaje.",
           },
         ],
       },
       {
-        h2: "¿Cuánto cuesta un spot tradicional, con rodaje?",
+        h2: "¿Cuánto cuesta un spot publicitario con rodaje?",
         bloques: [
           {
             tipo: "p",
             texto:
-              "Depende del país, de los actores y de los días de filmación. Como referencia, esto es lo que publican dos empresas en el Perú. En otro país los montos cambian:",
+              "Depende de los actores, las locaciones y los días de filmación. Dos empresas del Perú publican referencias de 2026. Una observa en el mercado rangos de S/ 18,000 a S/ 350,000 por la producción, y la otra publica de USD 5,000 a USD 40,000. En otro país los montos cambian.",
           },
           {
             tipo: "tabla",
@@ -145,7 +145,7 @@ export const GUIAS: Guia[] = [
           {
             tipo: "p",
             texto:
-              "Un spot con IA no necesita rodaje. Si además quieres mostrar tu planta, tu equipo o el testimonio de un cliente, es un servicio aparte y también lo hacemos: vamos a grabar a donde lo necesites y completamos lo filmado con escenas hechas con IA, como el interior de una máquina o la escala de una obra. Se cotiza según el lugar.",
+              "Un spot con IA no necesita rodaje. Si además quieres mostrar tu planta, tu equipo o el testimonio de un cliente, es un servicio aparte y también lo hacemos. Vamos a grabar a donde lo necesites y completamos lo filmado con escenas hechas con IA, como el interior de una máquina o la escala de una obra. Se cotiza según el lugar.",
           },
         ],
       },
@@ -155,11 +155,11 @@ export const GUIAS: Guia[] = [
           {
             tipo: "lista",
             items: [
-              { d: "Un spot terminado que puedas ver, no una lista de clips." },
+              { d: "Un spot terminado que puedas ver completo." },
               { d: "Cómo van a mantener igual a tu producto y a tu personaje en todas las escenas." },
               { d: "El precio con partidas separadas y si incluye impuestos." },
               { d: "Cuántas rondas de cambios entran y cuánto cuesta la siguiente." },
-              { d: "Qué versiones recibes: 30, 15 y 6 segundos, horizontal y vertical." },
+              { d: "Qué versiones recibes, por ejemplo de 30, 15 y 6 segundos, en horizontal y en vertical." },
               { d: "Por cuánto tiempo y en qué medios puedes usar la imagen, la voz y la música." },
               { d: "Las fechas de guion aprobado, primera versión y entrega final." },
             ],
@@ -343,14 +343,15 @@ export const GUIAS: Guia[] = [
     titulo: "¿Cómo se hace un spot publicitario con inteligencia artificial?",
     tituloSeo: "Cómo hacer un spot publicitario con IA, paso a paso",
     descripcion:
-      "Los cinco pasos de un spot con IA, qué herramienta sirve para cada parte, cuánto demora, cuándo no basta y qué pide YouTube.",
-    resumen: "Los cinco pasos, qué herramienta sirve para cada parte y cuándo no basta con la IA.",
+      "Los cinco pasos para hacer un spot con IA, un guion de 30 segundos como ejemplo, cuánto dura y qué herramienta sirve para cada parte.",
+    resumen: "Los cinco pasos, un guion de 30 segundos como ejemplo, qué herramienta sirve para cada parte y cuándo no basta con la IA.",
     respuesta:
-      "Un spot con IA se hace sin set ni rodaje, en cinco pasos: la idea y el guion, el storyboard (el comercial dibujado en viñetas), la generación de cada toma, o escena corta, con IA, la edición con color y sonido, y las versiones para cada canal. En Resuelto parte de USD 1,500 más IGV, y la fecha de entrega va por escrito en la propuesta. La herramienta importa menos de lo que parece: lo que más se nota es si cada toma se dibujó antes de generar la primera imagen.",
+      "Un spot publicitario con IA se hace en cinco pasos, sin set ni rodaje. Son la idea y el guion, el storyboard (el comercial dibujado en viñetas), la generación de cada toma, o escena corta, con IA, la edición con color y sonido, y las versiones para cada canal. La herramienta importa menos de lo que parece. Lo que más se nota es si cada toma se dibujó antes de generar la primera imagen. Sirve para lanzar un producto, presentar un servicio o explicar algo difícil de filmar. Más abajo tienes un guion de 30 segundos como ejemplo.",
     publicado: "2026-12-23",
-    actualizado: "2026-12-23",
+    actualizado: "2026-12-31",
     servicio: "spot-publicitario-ia",
-    relacionadas: ["cuanto-cuesta-un-spot-publicitario"],
+    relacionadas: ["cuanto-cuesta-un-spot-publicitario", "video-con-ia-o-video-real", "publicidad-con-ia-ejemplos"],
+    caso: { titulo: "El caso de Wellmax, contenido de marca hecho con IA", href: "/casos/wellmax" },
     video: {
       src: "/videos/resuelto-set-que-no-existe.mp4",
       poster: "/images/portfolio/posters/resuelto-set-que-no-existe.jpg",
@@ -366,7 +367,7 @@ export const GUIAS: Guia[] = [
           {
             tipo: "p",
             texto:
-              "Todo empieza con una frase: qué tiene que recordar quien lo vea. De ahí sale el guion, segundo a segundo. En 30 segundos entra una sola idea. Si tu guion tiene tres, tienes tres spots.",
+              "Todo empieza por decidir qué tiene que recordar quien lo vea. Eso se escribe en una frase, y de ahí sale el guion, segundo a segundo. En 30 segundos entra una sola idea. Si hay tres, conviene hacer tres piezas.",
           },
           { tipo: "h3", texto: "2. El storyboard, toma por toma" },
           {
@@ -378,20 +379,62 @@ export const GUIAS: Guia[] = [
           {
             tipo: "p",
             texto:
-              "Cada toma se genera por separado y se repite hasta que calza con la anterior: la misma cara, la misma ropa, el mismo producto. En nuestros spots suele ser la parte más larga. La IA cambia detalles entre una toma y otra, y un logo deformado basta para arruinar la pieza.",
+              "Cada toma se genera por separado y se repite hasta que calza con la anterior, con la misma cara, la misma ropa y el mismo producto. La IA cambia detalles entre una toma y otra, y un logo deformado basta para arruinar la pieza.",
           },
           { tipo: "h3", texto: "4. La edición, el color y el sonido" },
           {
             tipo: "p",
             texto:
-              "Aquí deja de parecer una suma de clips. Se ajusta el ritmo, se iguala el color entre tomas y se construye el sonido: ambiente, efectos, música y locución. Mira un comercial sin sonido y vas a notar cuánto aporta.",
+              "Aquí deja de parecer una suma de clips. Se ajusta el ritmo, se iguala el color entre tomas y se construye el sonido con ambiente, efectos, música y locución.",
           },
           { tipo: "h3", texto: "5. Las versiones para cada canal" },
           {
             tipo: "p",
             texto:
-              "El mismo spot sale en horizontal para TV y YouTube, y en vertical para reels y TikTok. Lo mejor es pensarlo desde el storyboard: si una toma se arma solo para horizontal, al pasarla a vertical puede cortar la cara del personaje.",
+              "El mismo spot sale en horizontal para TV y YouTube, y en vertical para reels y TikTok. Lo mejor es pensarlo desde el storyboard. Si una toma se arma solo para horizontal, al pasarla a vertical puede cortar la cara del personaje.",
           },
+        ],
+      },
+      {
+        h2: "Ejemplo de guion para un spot publicitario de 30 segundos",
+        bloques: [
+          {
+            tipo: "p",
+            texto:
+              "Este ejemplo es inventado. Vende un termo y tiene una sola idea, que el café sigue caliente al final del día.",
+          },
+          {
+            tipo: "tabla",
+            titulo: "Guion de 30 segundos, toma por toma",
+            cabeza: ["Segundos", "Qué se ve", "Qué se escucha"],
+            filas: [
+              ["0 a 5", "Amanece. Una ingeniera llena su termo y sale de casa.", "El café al caer y una puerta que se cierra."],
+              ["5 a 12", "Mediodía en una obra. El termo sigue cerrado junto a su casco.", "Viento y máquinas."],
+              ["12 a 20", "Cae la tarde y llueve. Ella sube a la camioneta, cansada.", "La lluvia sobre el techo."],
+              ["20 a 26", "Abre el termo y sale vapor.", "Locutor: «Doce horas después»."],
+              ["26 a 30", "El termo en primer plano, con el logo.", "Locutor: «Sigue caliente»."],
+            ],
+          },
+          {
+            tipo: "p",
+            texto:
+              "El locutor dice cinco palabras y las imágenes cuentan el resto. Con IA, cada fila se arma primero como imagen fija, con la misma ingeniera y el mismo termo. Para la versión de 6 segundos bastan el vapor y la frase final.",
+          },
+        ],
+      },
+      {
+        h2: "¿Cuánto dura un spot publicitario?",
+        bloques: [
+          { tipo: "p", texto: "Depende de dónde va a salir. Para los anuncios de YouTube, la ayuda de Google Ads da estas medidas." },
+          {
+            tipo: "lista",
+            items: [
+              { t: "Bumper.", d: "Dura entre 5 y 6 segundos y no se puede omitir. Entra una imagen y una frase." },
+              { t: "Anuncio que no se puede omitir.", d: "El máximo va de 15 a 60 segundos, según el tipo de campaña." },
+              { t: "Anuncio que se puede omitir.", d: "No tiene un máximo, aunque Google recomienda menos de 3 minutos. La opción de saltarlo aparece a los 5 segundos, así que lo más importante va antes." },
+            ],
+          },
+          { tipo: "p", texto: "Para televisión, pregúntale al canal qué duraciones acepta antes de cerrar el guion." },
         ],
       },
       {
@@ -415,6 +458,21 @@ export const GUIAS: Guia[] = [
         ],
       },
       {
+        h2: "Qué hace la IA y qué hace el equipo que dirige el spot",
+        bloques: [
+          {
+            tipo: "p",
+            texto:
+              "La IA genera las imágenes, el movimiento y, si se quiere, la voz y la música. La idea, el guion, la selección de cada toma, la corrección del producto y la edición los dirige una persona. Con Wellmax, una marca de iluminación LED, hacemos con IA sus videos de producto y sus historias de marca. Nuestro equipo escribe el guion, selecciona y corrige.",
+          },
+          {
+            tipo: "p",
+            texto:
+              "El spot es una parte de la campaña. En Resuelto el mismo equipo también define la estrategia, lleva los anuncios y te explica los resultados.",
+          },
+        ],
+      },
+      {
         h2: "¿Cuánto demora y cuánto cuesta un spot con IA?",
         bloques: [
           {
@@ -434,9 +492,9 @@ export const GUIAS: Guia[] = [
           {
             tipo: "lista",
             items: [
-              { t: "Cuando lo que vende es una persona real.", d: "El testimonio de un cliente o la palabra de tu gerente se graban, y también lo hacemos. Una cara inventada diciendo que confía en ti hace lo contrario de lo que buscas." },
+              { t: "Cuando lo que vende es una persona real.", d: "El testimonio de un cliente o la palabra de tu gerente se graban, y también lo hacemos. Una cara inventada diciendo que confía en ti no convence." },
               { t: "Cuando el producto tiene que verse exacto.", d: "Un plato de tu carta o el acabado de un mueble. Ahí conviene fotografiar el producto real y usar IA solo para el entorno." },
-              { t: "Cuando todavía no hay idea.", d: "Generar es rápido y por eso tienta empezar por ahí. Sin guion vas a tener muchas imágenes bonitas y ningún spot." },
+              { t: "Cuando todavía no hay idea.", d: "Generar es rápido y por eso tienta empezar por ahí. Primero va el guion." },
             ],
           },
         ],
@@ -463,15 +521,16 @@ export const GUIAS: Guia[] = [
       },
       {
         p: "¿Se nota que un spot fue hecho con IA?",
-        r: "Se nota cuando no hubo dirección: caras que cambian, manos raras, tomas que no se conectan. Se nota mucho menos cuando hay guion, storyboard y una edición cuidada.",
+        r: "Se nota cuando no hubo dirección. Aparecen caras que cambian, manos raras y tomas que no se conectan. Se nota mucho menos cuando hay guion, storyboard y una edición cuidada.",
       },
       {
         p: "¿Sirve la IA para el video de un producto industrial?",
-        r: "Sí, sobre todo para mostrar lo que una cámara no puede: el interior de un equipo, un corte técnico o cómo encajan las partes de un sistema. Lo técnico lo tiene que revisar alguien de tu empresa antes de publicar.",
+        r: "Sí, sobre todo para mostrar lo que una cámara no puede, como el interior de un equipo, un corte técnico o cómo encajan las partes de un sistema. Lo técnico lo tiene que revisar alguien de tu empresa antes de publicar.",
       },
     ],
     fuentes: [
       { nombre: "Ayuda de YouTube, cómo divulgar el uso de contenido alterado o generado por IA", url: "https://support.google.com/youtube/answer/14328491?hl=es-419", fecha: "consultado en diciembre de 2026" },
+      { nombre: "Ayuda de Google Ads, acerca de los formatos de anuncios de video", url: "https://support.google.com/google-ads/answer/2375464?hl=es-419", fecha: "consultado en diciembre de 2026" },
     ],
   },
   {
