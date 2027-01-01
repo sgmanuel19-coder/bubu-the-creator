@@ -716,6 +716,32 @@ export default function ServicioDetalle({
         </Plegable>
         </div>
 
+        {d.ampliacion && (
+          <div className="sd-block">
+            <div data-reveal>
+              <h2 className="sd-h3">{d.ampliacion.titulo}</h2>
+              <p className="sd-desc" style={{ maxWidth: 760, marginTop: 18, marginBottom: 32 }}>{d.ampliacion.texto}</p>
+            </div>
+            <div className={`sd-cmp sd-cmp-${d.ampliacion.columnas.length}`}>
+              {d.ampliacion.columnas.map((c, k) => (
+                <div key={c.nombre} className="sd-cmp-col" data-reveal style={{ "--d": `${k * 110}ms` } as React.CSSProperties}>
+                  <span className="sd-mono">{c.cuando}</span>
+                  <b>{c.nombre}</b>
+                  <ul>{c.puntos.map((pt) => <li key={pt}>{pt}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+            {d.ampliacion.nota && <p className="sd-cmp-nota" data-reveal>{d.ampliacion.nota}</p>}
+            {d.ampliacion.enlace && (
+              <p className="sd-desc" style={{ marginTop: 22 }} data-reveal>
+                <Link href={d.ampliacion.enlace.href} style={{ color: "var(--sd-cream)", textDecoration: "underline", textUnderlineOffset: 4 }}>
+                  {d.ampliacion.enlace.texto}
+                </Link>
+              </p>
+            )}
+          </div>
+        )}
+
         {d.tambien && (
           <div className="sd-block" data-reveal>
             <h2 className="sd-h3">{d.tambien.titulo}</h2>
