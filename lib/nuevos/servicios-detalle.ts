@@ -135,6 +135,14 @@ export type DetalleServicio = {
   destacado?: Destacado;
   // Párrafo que responde a las búsquedas cercanas al servicio.
   tambien?: { titulo: string; texto: string };
+  // Sección a la vista con tres columnas y un enlace (hoy, GEO en la página de SEO).
+  ampliacion?: {
+    titulo: string;
+    texto: string;
+    columnas: { nombre: string; cuando: string; puntos: string[] }[];
+    nota?: string;
+    enlace?: { texto: string; href: string };
+  };
   prometemos: string[];
   noPrometemos: { pregunta: string; respuesta: string };
   noEsPara: string;
@@ -246,6 +254,42 @@ const PROPIOS: Record<string, DetalleServicio> = {
       texto:
         "Como consultores analizamos tu web, definimos la estrategia y acompañamos a tu equipo con un plan de trabajo. Como agencia nos encargamos también de las mejoras técnicas, el contenido y la medición. En los dos casos te explicamos lo que encontramos y qué significa cada dato.",
     },
+    ampliacion: {
+      titulo: "Agencia SEO y GEO, para aparecer en Google y en la IA",
+      texto:
+        "En diciembre de 2026 le preguntamos diez veces a la IA de Google qué empresa de uniformes industriales recomendaba y nos dio 20 nombres distintos. El GEO busca que esas respuestas, y las de ChatGPT o Gemini, nombren a tu empresa. Como agencia SEO y GEO, lo incluimos en tu posicionamiento. Usamos IA para analizar las búsquedas y comparar tu web con las que aparecen primero, y nuestro equipo revisa cada resultado y define la estrategia.",
+      columnas: [
+        {
+          cuando: "Estrategia",
+          nombre: "Las preguntas de tu cliente",
+          puntos: [
+            "Elegimos las preguntas que haría quien busca lo que vendes",
+            "Las hacemos varias veces en ChatGPT, Gemini y Google",
+            "Analizamos si te nombran, qué dicen de ti y a quién más recomiendan",
+          ],
+        },
+        {
+          cuando: "Contenido",
+          nombre: "Información que la IA puede usar",
+          puntos: [
+            "Páginas que responden esas preguntas con datos propios de tu empresa",
+            "Los mismos servicios, dirección y horario en tu web y en tu ficha de Google",
+            "Correcciones técnicas para que los buscadores lean bien tu web",
+          ],
+        },
+        {
+          cuando: "Reporte",
+          nombre: "Resultados que entiendes",
+          puntos: [
+            "Repetimos las mismas preguntas cada mes",
+            "Comparamos en cuántas respuestas aparece tu empresa",
+            "Te explicamos qué cambió y qué vamos a mejorar",
+          ],
+        },
+      ],
+      nota: "Ninguna agencia controla lo que responde una IA, y la misma pregunta puede dar nombres distintos. Por eso miramos varias respuestas antes de sacar conclusiones.",
+      enlace: { texto: "Mira la prueba que hicimos con la IA de Google", href: "/noticias/seo-y-geo-aparecer-en-la-ia" },
+    },
     prometemos: [
       "Un diagnóstico técnico y un mapa de búsquedas por escrito",
       "Cada búsqueda importante asignada a una página",
@@ -295,6 +339,7 @@ const PROPIOS: Record<string, DetalleServicio> = {
         incluye: [
           "Auditoría técnica de tu web",
           "Mapa de las búsquedas que hace tu cliente antes de comprar",
+          "Revisión de cómo aparece tu empresa en las respuestas de la IA",
           "Plan priorizado: qué se corrige y en qué orden",
           "Reunión de lectura del diagnóstico",
         ],
@@ -309,6 +354,7 @@ const PROPIOS: Record<string, DetalleServicio> = {
           "Páginas o contenidos que falten para cada búsqueda",
           "Medición de visitas que terminan en contacto",
           "Cada mes, qué búsquedas subieron, con los datos de Google",
+          "Cada mes, en cuántas de las respuestas de IA que revisamos aparece tu empresa",
         ],
         recomendado: true,
       },
@@ -347,6 +393,10 @@ const PROPIOS: Record<string, DetalleServicio> = {
       {
         p: "¿Cómo sé si el SEO está funcionando?",
         r: "Cada mes ves en Search Console y Analytics qué búsquedas suben, cuántas visitas llegan desde Google y cuántas terminan en un contacto.",
+      },
+      {
+        p: "¿Hacen GEO o SEO para ChatGPT y otras herramientas de IA?",
+        r: "Sí. En el diagnóstico revisamos cómo apareces hoy, y en el posicionamiento mensual lo trabajamos y lo medimos en ChatGPT, Gemini y Google. Google explica que prepararse para las respuestas con IA de su buscador sigue siendo SEO, así que ese trabajo sirve para sus resultados de siempre y para sus respuestas con IA.",
       },
     ],
     relacionados: {
